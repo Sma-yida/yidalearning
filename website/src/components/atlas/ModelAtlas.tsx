@@ -125,7 +125,7 @@ export default function ModelAtlas() {
   const metricValue = (entry: Evaluation) => metric === 'cost' ? entry.cost! : metric === 'time' ? entry.minutes! : entry.score;
   const biggest = Math.max(...ranking.map(metricValue), 1);
 
-  return <div className="atlas-page">
+  return <div className="atlas-page" aria-busy={!ready} inert={!ready}>
     <header className="atlas-hero"><div className="atlas-hero-copy"><div className="atlas-eyebrow"><span className="atlas-live-dot" /> YIDA FIELD NOTES <span>/</span> VOL. {atlas.edition}</div>
       <h1>模型图鉴<span>看懂名字背后的关系。</span></h1>
       <p>谁研发了它，擅长做什么，又该怎么看它的成绩。<br className="atlas-desktop-break" />把不断变化的 AI 世界，整理成一张随时可查的地图。</p>
