@@ -12,7 +12,7 @@ export const models = new Map(data.models.map(model => [model.id, model]));
 export const sources = new Map(data.sources.map(source => [source.id, source]));
 export const evaluations: Evaluation[] = data.evaluations;
 export const weightsLabel: Record<string, string> = {
-  closed: '服务提供', open: '开放权重', planned: '计划开放权重', unverified: '权重状态待核对',
+  closed: '未开放权重', open: '开放权重', planned: '计划开放权重', unverified: '权重状态待核对',
 };
 export const accessLabel: Record<string, string> = { available: '已提供', restricted: '受限访问', preview: '预览版' };
 export function getEvaluation(id: string, metric = 'aa') {
@@ -21,6 +21,6 @@ export function getEvaluation(id: string, metric = 'aa') {
 export function matchesModel(model: Model, query: string) {
   const company = companies.get(model.companyId)!;
   const text = [model.name, model.family, model.tagline, ...model.aliases, company.name, company.english,
-    company.family, ...company.products].join(' ').toLocaleLowerCase();
+    company.family, ...company.products.map(product => product.name)].join(' ').toLocaleLowerCase();
   return query.trim().toLocaleLowerCase().split(/\s+/).every(word => text.includes(word));
 }

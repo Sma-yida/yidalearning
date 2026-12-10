@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "checkedAt": "2026-12-10",
   "edition": "001",
   "scope": "首期覆盖 18 家主要机构与代表型号；持续扩充，不声称穷尽全部公司和历史版本。",
@@ -13,13 +13,86 @@
       "region": "global",
       "family": "GPT",
       "products": [
-        "ChatGPT",
-        "Codex"
+        {
+          "name": "ChatGPT",
+          "kind": "助手",
+          "description": "聊天、文件与工作任务"
+        },
+        {
+          "name": "Codex",
+          "kind": "开发工具",
+          "description": "代码与软件任务"
+        }
       ],
-      "mnemonic": "OpenAI 是研发公司；GPT 是模型；ChatGPT 和 Codex 是使用入口。",
       "sourceIds": [
         "openai"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "研发通用人工智能，并通过 ChatGPT、Codex 和 API 提供模型与工具。",
+        "assessment": "综合模型与工作工具生态是重点。Astra、Sol、Terra 的区别在任务定位；不能只按版本数字判断适合程度。",
+        "people": [
+          {
+            "name": "Sam Altman",
+            "role": "联合创始人、CEO"
+          },
+          {
+            "name": "Greg Brockman",
+            "role": "联合创始人"
+          }
+        ],
+        "series": [
+          {
+            "name": "GPT",
+            "role": "通用与推理",
+            "naming": "数字标记版本；Astra、Sol、Terra、Luna 区分任务定位。",
+            "modelIds": [
+              "gpt-62-astra",
+              "gpt-62-sol",
+              "gpt-61-terra",
+              "gpt-6-luna"
+            ]
+          },
+          {
+            "name": "GPT Image",
+            "role": "图像生成",
+            "naming": "Image 标记图像模型，不能与语言模型按版本数字比较。",
+            "modelIds": [
+              "gpt-image-26"
+            ]
+          },
+          {
+            "name": "gpt-oss",
+            "role": "开放权重",
+            "naming": "oss 是开放权重分支；120b 是型号中的参数规模标记。",
+            "modelIds": [
+              "gpt-oss"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-17",
+            "title": "GPT-6.2 Astra 发布",
+            "sourceIds": [
+              "openai"
+            ]
+          },
+          {
+            "date": "2026-11-17",
+            "title": "GPT-6.2 Sol 发布",
+            "sourceIds": [
+              "openai"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "openai",
+          "openai-company",
+          "openai-leadership"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "anthropic",
@@ -30,13 +103,95 @@
       "region": "global",
       "family": "Claude",
       "products": [
-        "Claude",
-        "Claude Code"
+        {
+          "name": "Claude",
+          "kind": "助手",
+          "description": "对话与工作任务"
+        },
+        {
+          "name": "Claude Code",
+          "kind": "开发工具",
+          "description": "在代码项目中执行任务"
+        }
       ],
-      "mnemonic": "先记 Claude，再区分 Haiku、Sonnet、Opus，以及 Fable / Mythos。",
       "sourceIds": [
         "anthropic"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "开发 Claude 系列，研究可靠、可解释、可控的 AI 系统。",
+        "assessment": "本期收录的 Fable 在两套独立指数中表现突出，但成本与耗时也高。Claude Code 等工具体验要与底层模型成绩分开看。",
+        "people": [
+          {
+            "name": "Dario Amodei",
+            "role": "联合创始人、CEO"
+          },
+          {
+            "name": "Daniela Amodei",
+            "role": "联合创始人、总裁"
+          },
+          {
+            "name": "Jared Kaplan",
+            "role": "联合创始人"
+          }
+        ],
+        "series": [
+          {
+            "name": "Fable / Mythos",
+            "role": "高能力与访问分级",
+            "naming": "在 5.2 这一代，两者使用相同底层模型。Fable 面向一般用户；Mythos 面向通过网络安全或生命科学验证计划的机构。5.2 是版本号。",
+            "modelIds": [
+              "fable-52",
+              "mythos-52"
+            ]
+          },
+          {
+            "name": "Opus",
+            "role": "复杂任务",
+            "naming": "Claude 是品牌，Opus 是复杂任务取向的系列，5.5 表示版本。",
+            "modelIds": [
+              "opus-55"
+            ]
+          },
+          {
+            "name": "Sonnet",
+            "role": "通用工作",
+            "naming": "Claude 是品牌，Sonnet 是通用工作系列，5.5 表示版本。",
+            "modelIds": [
+              "sonnet-55"
+            ]
+          },
+          {
+            "name": "Haiku",
+            "role": "轻量任务",
+            "naming": "Claude 是品牌，Haiku 是效率取向的系列，5.5 表示版本。",
+            "modelIds": [
+              "haiku-55"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-09",
+            "title": "Claude Fable 5.2 发布",
+            "sourceIds": [
+              "anthropic"
+            ]
+          },
+          {
+            "date": "2026-11-09",
+            "title": "Claude Mythos 5.2 发布",
+            "sourceIds": [
+              "anthropic"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "anthropic",
+          "anthropic-company"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "google",
@@ -47,15 +202,76 @@
       "region": "global",
       "family": "Gemini",
       "products": [
-        "Gemini",
-        "AI Studio",
-        "Antigravity"
+        {
+          "name": "Gemini",
+          "kind": "助手",
+          "description": "Google 的 AI 应用入口"
+        },
+        {
+          "name": "AI Studio",
+          "kind": "开发平台",
+          "description": "试用模型与开发 API 应用"
+        },
+        {
+          "name": "Antigravity",
+          "kind": "开发工具",
+          "description": "智能体开发环境"
+        }
       ],
-      "mnemonic": "Gemini 同时是模型与应用名；Nano Banana、Veo 是不同创作方向。",
       "sourceIds": [
         "google",
         "neon"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 研究部门",
+        "intro": "Google DeepMind 负责前沿模型与研究，Gemini 同时连接 Google 的应用与开发者生态。",
+        "assessment": "研究覆盖语言、多模态与科学问题。Gemini、图像与视频模型应分任务比较，产品集成也是其重要优势。",
+        "people": [
+          {
+            "name": "Koray Kavukcuoglu",
+            "role": "Google DeepMind 高级副总裁、Google 首席 AI 架构师"
+          },
+          {
+            "name": "Demis Hassabis",
+            "role": "Google DeepMind 主席、Alphabet 首席科学家"
+          }
+        ],
+        "series": [
+          {
+            "name": "Gemini",
+            "role": "通用多模态",
+            "naming": "4 是代际；Neon、Carbon、Hydrogen 是不同定位的型号。",
+            "modelIds": [
+              "gemini-neon",
+              "gemini-carbon",
+              "gemini-hydrogen"
+            ]
+          },
+          {
+            "name": "Nano Banana",
+            "role": "图像生成",
+            "naming": "Google 图像模型品牌，数字区分代际。",
+            "modelIds": [
+              "nano-banana-3"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-18",
+            "title": "Gemini 4 Neon 发布",
+            "sourceIds": [
+              "neon"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "google",
+          "neon",
+          "google-leadership"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "moonshot",
@@ -66,12 +282,51 @@
       "region": "china",
       "family": "Kimi",
       "products": [
-        "Kimi"
+        {
+          "name": "Kimi",
+          "kind": "助手",
+          "description": "对话、文件和智能体任务"
+        }
       ],
-      "mnemonic": "月之暗面 = Moonshot AI；Kimi 是品牌；K3.1 Pro 是具体模型。",
       "sourceIds": [
         "moonshot"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "月之暗面于 2023 年成立，自研基础模型，向用户提供 Kimi 与 API 服务。",
+        "assessment": "从长文本产品扩展到代码和智能体任务。公司、Kimi 品牌与 K 系列的具体版本，需要分层辨认。",
+        "people": [
+          {
+            "name": "杨植麟",
+            "role": "创始人"
+          }
+        ],
+        "series": [
+          {
+            "name": "Kimi",
+            "role": "通用与智能体",
+            "naming": "K 系列是 Kimi 模型；版本号与 Pro 后缀共同标识具体型号。",
+            "modelIds": [
+              "kimi-k31"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-10-23",
+            "title": "Kimi K3.1 Pro 发布",
+            "sourceIds": [
+              "moonshot"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "moonshot",
+          "moonshot-company",
+          "moonshot-founder"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "deepseek",
@@ -82,12 +337,50 @@
       "region": "china",
       "family": "DeepSeek",
       "products": [
-        "DeepSeek"
+        {
+          "name": "DeepSeek",
+          "kind": "助手",
+          "description": "对话与推理入口"
+        }
       ],
-      "mnemonic": "公司和产品都常叫 DeepSeek；使用时还要确认 Flash / Pro 的具体版本。",
       "sourceIds": [
         "deepseek"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "深度求索开发 DeepSeek 模型，并提供对话产品、API 与开放模型研究成果。",
+        "assessment": "值得关注推理、代码及部署效率。Flash、Pro 是型号定位，某个版本开放权重不代表整个系列都相同。",
+        "people": [
+          {
+            "name": "梁文锋",
+            "role": "创始人"
+          }
+        ],
+        "series": [
+          {
+            "name": "DeepSeek",
+            "role": "通用与推理",
+            "naming": "V 表示版本系列；Flash 是效率取向型号；1017 是发布修订标记。",
+            "modelIds": [
+              "deepseek-flash"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-10-17",
+            "title": "DeepSeek V4.1 Flash 1017 发布",
+            "sourceIds": [
+              "deepseek"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "deepseek",
+          "deepseek-founder"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "alibaba",
@@ -98,13 +391,74 @@
       "region": "china",
       "family": "Qwen · 通义千问",
       "products": [
-        "千问",
-        "阿里云百炼"
+        {
+          "name": "千问",
+          "kind": "助手",
+          "description": "面向用户的千问应用"
+        },
+        {
+          "name": "阿里云百炼",
+          "kind": "开发平台",
+          "description": "模型调用与应用开发"
+        }
       ],
-      "mnemonic": "Qwen 是模型家族，千问是使用入口；Max 与 Image 的任务不同。",
       "sourceIds": [
         "qwen"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型团队",
+        "intro": "阿里巴巴研发 Qwen（通义千问）系列，通过千问应用与阿里云提供服务。",
+        "assessment": "模型、云服务与应用共同构成生态。Max、开放权重型号、图像模型的可用方式和用途不同。",
+        "people": [
+          {
+            "name": "吴泳铭",
+            "role": "阿里巴巴集团 CEO；负责集团 AI 战略"
+          },
+          {
+            "name": "Qwen 团队",
+            "role": "模型研发"
+          }
+        ],
+        "series": [
+          {
+            "name": "Qwen",
+            "role": "通用多模态",
+            "naming": "Qwen 即通义千问；数字为版本，Max 表示该产品线的旗舰档。",
+            "modelIds": [
+              "qwen4-max"
+            ]
+          },
+          {
+            "name": "Qwen Image",
+            "role": "图像生成",
+            "naming": "Image 标记图像模型分支，版本独立迭代。",
+            "modelIds": [
+              "qwen-image"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-16",
+            "title": "Qwen4-Max 发布",
+            "sourceIds": [
+              "qwen"
+            ]
+          },
+          {
+            "date": "2026-09-20",
+            "title": "Qwen-Image-2.1 发布",
+            "sourceIds": [
+              "qwen"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "qwen",
+          "alibaba-strategy"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "bytedance",
@@ -115,14 +469,67 @@
       "region": "china",
       "family": "Seed · 豆包",
       "products": [
-        "豆包",
-        "TRAE",
-        "即梦"
+        {
+          "name": "豆包",
+          "kind": "助手",
+          "description": "对话与多模态交互"
+        },
+        {
+          "name": "TRAE",
+          "kind": "开发工具",
+          "description": "AI 编程"
+        },
+        {
+          "name": "即梦",
+          "kind": "创作工具",
+          "description": "图像与视频创作"
+        }
       ],
-      "mnemonic": "Seed 做基础模型；Seedance 做视频；Seedream 做图像。",
       "sourceIds": [
         "seed"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型团队",
+        "intro": "ByteDance Seed 研发语言、视觉、视频等基础模型，支持字节跳动的 AI 应用。",
+        "assessment": "产品覆盖对话、编程和视觉创作。Seed、Seedance、Seedream 的名字相近，任务类型相差很大。",
+        "people": [
+          {
+            "name": "Seed 团队",
+            "role": "基础模型与多模态研究"
+          }
+        ],
+        "series": [
+          {
+            "name": "Seed",
+            "role": "通用多模态",
+            "naming": "Seed 是基础模型系列；Pro 为型号后缀。",
+            "modelIds": [
+              "seed21"
+            ]
+          },
+          {
+            "name": "Seedance",
+            "role": "视频生成",
+            "naming": "Seedance 是视频模型系列。",
+            "modelIds": [
+              "seedance25"
+            ]
+          },
+          {
+            "name": "Seedream",
+            "role": "图像生成",
+            "naming": "Seedream 是图像模型系列。",
+            "modelIds": [
+              "seedream55"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "seed"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "zhipu",
@@ -133,13 +540,51 @@
       "region": "china",
       "family": "GLM",
       "products": [
-        "智谱清言",
-        "ZCode"
+        {
+          "name": "智谱清言",
+          "kind": "助手",
+          "description": "对话与工作任务"
+        },
+        {
+          "name": "ZCode",
+          "kind": "开发工具",
+          "description": "AI 编程"
+        }
       ],
-      "mnemonic": "智谱 / Z.ai 是厂商；GLM 是模型；ZCode 是编程产品。",
       "sourceIds": [
         "glm"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "智谱起源于清华大学的技术成果转化，研发 GLM 模型并提供开发者与企业服务。",
+        "assessment": "通用模型、编程工具与模型服务构成主要路线。GLM-5.4 的服务可用性和权重开放进度应分别记录。",
+        "people": [
+          {
+            "name": "张鹏",
+            "role": "核心团队（2024 年官方介绍）"
+          },
+          {
+            "name": "刘德兵",
+            "role": "核心团队（2024 年官方介绍）"
+          }
+        ],
+        "series": [
+          {
+            "name": "GLM",
+            "role": "通用与代码",
+            "naming": "GLM 是智谱模型家族，数字区分版本。",
+            "modelIds": [
+              "glm54"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "glm",
+          "zhipu-company"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "minimax",
@@ -150,14 +595,77 @@
       "region": "china",
       "family": "MiniMax M / H / Speech",
       "products": [
-        "MiniMax Code",
-        "海螺"
+        {
+          "name": "MiniMax Code",
+          "kind": "开发工具",
+          "description": "代码与开发任务"
+        },
+        {
+          "name": "海螺",
+          "kind": "创作工具",
+          "description": "视频创作"
+        }
       ],
-      "mnemonic": "M 系列处理通用任务，H 系列创作视频与图像，Speech 处理语音。",
       "sourceIds": [
         "minimax",
         "minimax-models"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "研发语言、视频、语音等基础模型，并运营编程、创作及 AI 交互产品。",
+        "assessment": "多模态产品线较完整。M4 是本期重点，但官方计划开放权重与实际可下载权重是两个状态。",
+        "people": [
+          {
+            "name": "闫俊杰",
+            "role": "创始人、CEO、CTO"
+          },
+          {
+            "name": "耘烨祎",
+            "role": "执行董事、COO"
+          }
+        ],
+        "series": [
+          {
+            "name": "MiniMax M",
+            "role": "通用与智能体",
+            "naming": "M 系列用于通用、多模态和工具任务。",
+            "modelIds": [
+              "minimax-m4"
+            ]
+          },
+          {
+            "name": "MiniMax H",
+            "role": "视觉创作",
+            "naming": "H 系列面向图像与视频生成。",
+            "modelIds": [
+              "minimax-h3"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-12-07",
+            "title": "开放日：介绍 M4 与研发组织调整",
+            "sourceIds": [
+              "minimax-update"
+            ]
+          },
+          {
+            "date": "2026-12-04",
+            "title": "MiniMax M4 发布",
+            "sourceIds": [
+              "minimax"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "minimax",
+          "minimax-models",
+          "minimax-team",
+          "minimax-update"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "tencent",
@@ -168,15 +676,62 @@
       "region": "china",
       "family": "混元 · Hy",
       "products": [
-        "元宝",
-        "WorkBuddy",
-        "CodeBuddy"
+        {
+          "name": "元宝",
+          "kind": "助手",
+          "description": "腾讯 AI 助手"
+        },
+        {
+          "name": "WorkBuddy",
+          "kind": "工作工具",
+          "description": "办公与任务执行"
+        },
+        {
+          "name": "CodeBuddy",
+          "kind": "开发工具",
+          "description": "AI 编程"
+        }
       ],
-      "mnemonic": "混元是模型品牌；元宝、WorkBuddy、CodeBuddy 是不同产品入口。",
       "sourceIds": [
         "tencent",
         "tencent-flash"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型团队",
+        "intro": "腾讯研发混元模型，向云服务、元宝及工作与编程产品提供 AI 能力。",
+        "assessment": "应用生态与企业场景是重要观察维度。Hy4 与 flash 面向不同的质量、延迟与成本取舍。",
+        "people": [
+          {
+            "name": "混元团队",
+            "role": "基础模型研发"
+          }
+        ],
+        "series": [
+          {
+            "name": "混元 Hy",
+            "role": "通用多模态",
+            "naming": "Hy 对应混元，flash 是效率取向分支。",
+            "modelIds": [
+              "hy4",
+              "hy4-flash"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-16",
+            "title": "Tencent Hy4 flash 发布",
+            "sourceIds": [
+              "tencent-flash"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "tencent",
+          "tencent-flash"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "meta",
@@ -187,12 +742,65 @@
       "region": "global",
       "family": "Muse / Llama",
       "products": [
-        "Muse"
+        {
+          "name": "Muse",
+          "kind": "助手",
+          "description": "个人 AI 工作入口"
+        },
+        {
+          "name": "Muse Code",
+          "kind": "开发工具",
+          "description": "企业平台中的编程产品"
+        },
+        {
+          "name": "Meta Business Agent",
+          "kind": "企业助手",
+          "description": "企业任务与业务入口"
+        }
       ],
-      "mnemonic": "阅读新文章要留意 Muse；Llama 是同公司的另一条模型家族。",
       "sourceIds": [
         "meta"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 研究部门",
+        "intro": "Meta Superintelligence Labs 开发 Muse 系列，Meta 同时推进个人助手和企业 AI 平台。",
+        "assessment": "产品分发与用户场景规模突出。Muse 与 Llama 属于不同模型路线，不能把 Llama 的开放政策直接套给 Muse。",
+        "people": [
+          {
+            "name": "Mark Zuckerberg",
+            "role": "创始人、CEO"
+          },
+          {
+            "name": "Meta Superintelligence Labs",
+            "role": "Muse 模型研发"
+          }
+        ],
+        "series": [
+          {
+            "name": "Muse",
+            "role": "通用与智能体",
+            "naming": "Muse 是新模型家族；Wonder 与 Full 是具体型号标识。",
+            "modelIds": [
+              "muse-wonder"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-09-28",
+            "title": "发布 Meta Enterprise Platform",
+            "sourceIds": [
+              "meta-enterprise"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "meta",
+          "meta-enterprise",
+          "meta-lab"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "mistral",
@@ -203,13 +811,55 @@
       "region": "global",
       "family": "Mistral",
       "products": [
-        "Le Chat",
-        "Vibe"
+        {
+          "name": "Le Chat",
+          "kind": "助手",
+          "description": "Mistral 聊天入口"
+        },
+        {
+          "name": "Vibe",
+          "kind": "开发工具",
+          "description": "编程工具"
+        }
       ],
-      "mnemonic": "Mistral Large 4 的别名是 Le Chonk；Le Chat 是聊天产品。",
       "sourceIds": [
         "mistral"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "法国 AI 公司，研发模型、开发工具与企业系统，强调可控部署和开放模型。",
+        "assessment": "欧洲企业与主权 AI 是其鲜明方向。模型能力之外，部署控制权和数据环境也是选型理由。",
+        "people": [
+          {
+            "name": "Arthur Mensch",
+            "role": "联合创始人、CEO"
+          },
+          {
+            "name": "Guillaume Lample",
+            "role": "联合创始人、首席科学家"
+          },
+          {
+            "name": "Timothée Lacroix",
+            "role": "联合创始人、CTO"
+          }
+        ],
+        "series": [
+          {
+            "name": "Mistral",
+            "role": "通用多模态",
+            "naming": "Large 表示产品线；Large 4 又称 Le Chonk，Le Chat 则是应用。",
+            "modelIds": [
+              "mistral-large4"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "mistral",
+          "mistral-company"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "xai",
@@ -220,13 +870,46 @@
       "region": "global",
       "family": "Grok",
       "products": [
-        "Grok",
-        "Grok Build"
+        {
+          "name": "Grok",
+          "kind": "助手",
+          "description": "对话与信息查询"
+        },
+        {
+          "name": "Grok Build",
+          "kind": "开发工具",
+          "description": "应用构建"
+        }
       ],
-      "mnemonic": "认模型名 Grok；当前官方文档使用 SpaceXSI 品牌，新闻仍常写 xAI。",
       "sourceIds": [
         "grok"
-      ]
+      ],
+      "profile": {
+        "type": "模型研发机构",
+        "intro": "Grok 系列的研发方；当前模型文档以 SpaceXSI 品牌提供模型与工具服务。",
+        "assessment": "Grok 的产品、检索工具与基础模型需分别看待。本期收录 Grok 4.7，使用时确认推理配置与工具接入。",
+        "people": [
+          {
+            "name": "Grok 研发团队",
+            "role": "模型与工具服务"
+          }
+        ],
+        "series": [
+          {
+            "name": "Grok",
+            "role": "通用与工具",
+            "naming": "Grok 是模型家族；4.7 是版本，推理档位需另行指定。",
+            "modelIds": [
+              "grok47"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "grok"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "baidu",
@@ -237,13 +920,54 @@
       "region": "china",
       "family": "ERNIE · 文心",
       "products": [
-        "文心",
-        "千帆"
+        {
+          "name": "文心",
+          "kind": "助手",
+          "description": "对话与中文工作任务"
+        },
+        {
+          "name": "千帆",
+          "kind": "开发平台",
+          "description": "企业模型与应用服务"
+        }
       ],
-      "mnemonic": "ERNIE 是文心模型的英文名；千帆是模型服务平台。",
       "sourceIds": [
         "baidu"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型团队",
+        "intro": "百度研发 ERNIE（文心）系列，并通过文心产品与千帆平台提供服务。",
+        "assessment": "中文应用与企业服务是主要观察场景。Flash Preview 的速度定位和预览状态需要一起考虑。",
+        "people": [
+          {
+            "name": "文心团队",
+            "role": "ERNIE 模型研发"
+          }
+        ],
+        "series": [
+          {
+            "name": "ERNIE",
+            "role": "通用多模态",
+            "naming": "ERNIE 对应文心；Flash 是效率定位，Preview 标记预览状态。",
+            "modelIds": [
+              "ernie55"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-11-11",
+            "title": "ERNIE 5.5 Flash Preview 发布",
+            "sourceIds": [
+              "baidu"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "baidu"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "stepfun",
@@ -254,12 +978,62 @@
       "region": "china",
       "family": "Step",
       "products": [
-        "Step Code"
+        {
+          "name": "Step Code",
+          "kind": "开发工具",
+          "description": "编程任务"
+        }
       ],
-      "mnemonic": "阶跃星辰是公司；Step 是模型系列；版本号区分迭代。",
       "sourceIds": [
         "step"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "阶跃星辰研发基础与多模态模型，同时推进手机、汽车等终端 AI 应用。",
+        "assessment": "既做模型也重视终端落地。Step 5 的综合任务能力与端云应用应按各自场景评估。",
+        "people": [
+          {
+            "name": "印奇",
+            "role": "董事长"
+          },
+          {
+            "name": "姜大昕",
+            "role": "CEO"
+          },
+          {
+            "name": "张祥雨",
+            "role": "首席科学家"
+          },
+          {
+            "name": "朱亦博",
+            "role": "CTO"
+          }
+        ],
+        "series": [
+          {
+            "name": "Step",
+            "role": "通用与智能体",
+            "naming": "Step 是阶跃星辰模型系列，数字表示版本。",
+            "modelIds": [
+              "step5"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-12-01",
+            "title": "Step 5 发布",
+            "sourceIds": [
+              "step"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "step",
+          "step-team"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "xiaomi",
@@ -270,13 +1044,43 @@
       "region": "china",
       "family": "MiMo",
       "products": [
-        "MiMo Desktop"
+        {
+          "name": "MiMo Desktop",
+          "kind": "工作工具",
+          "description": "桌面智能体入口"
+        }
       ],
-      "mnemonic": "MiMo 是小米的模型家族；Pro、Flash 是不同型号。",
       "sourceIds": [
         "mimo",
         "mimo-update"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型团队",
+        "intro": "小米 MiMo 团队研发基础模型，提供 API、桌面工作入口与相关研究。",
+        "assessment": "工具调用和工作任务值得关注。已公开的工具循环问题及修正记录，是评估可靠性的具体依据。",
+        "people": [
+          {
+            "name": "MiMo 团队",
+            "role": "模型与智能体研究"
+          }
+        ],
+        "series": [
+          {
+            "name": "MiMo",
+            "role": "通用与智能体",
+            "naming": "V2.6 是版本，Pro 是型号后缀。",
+            "modelIds": [
+              "mimo26"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "mimo",
+          "mimo-update"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "amazon",
@@ -287,13 +1091,51 @@
       "region": "global",
       "family": "Ergo",
       "products": [
-        "Amazon Bedrock",
-        "Kiro"
+        {
+          "name": "Amazon Bedrock",
+          "kind": "开发平台",
+          "description": "托管自研与第三方模型"
+        },
+        {
+          "name": "Kiro",
+          "kind": "开发工具",
+          "description": "AI 开发环境"
+        }
       ],
-      "mnemonic": "Ergo 是模型；Bedrock 是服务平台，里面还提供其他公司的模型。",
       "sourceIds": [
         "amazon"
-      ]
+      ],
+      "profile": {
+        "type": "科技公司 · 模型与云服务",
+        "intro": "亚马逊同时开发基础模型、AI 芯片和云服务，通过 Bedrock 等产品提供能力。",
+        "assessment": "模型与云基础设施结合紧密。Bedrock 包含多家厂商的模型，不能把平台上的全部型号算作亚马逊自研。",
+        "people": [
+          {
+            "name": "Peter DeSantis",
+            "role": "基础模型、芯片与量子计算业务负责人"
+          },
+          {
+            "name": "Pieter Abbeel",
+            "role": "前沿基础模型研究负责人"
+          }
+        ],
+        "series": [
+          {
+            "name": "Ergo",
+            "role": "文本与工具",
+            "naming": "Ergo 是亚马逊模型名；Bedrock 是提供模型的平台。",
+            "modelIds": [
+              "ergo"
+            ]
+          }
+        ],
+        "events": [],
+        "sourceIds": [
+          "amazon",
+          "amazon-team"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "cohere",
@@ -304,13 +1146,67 @@
       "region": "global",
       "family": "Command",
       "products": [
-        "North",
-        "Model Vault"
+        {
+          "name": "North",
+          "kind": "工作平台",
+          "description": "企业工作与检索"
+        },
+        {
+          "name": "Model Vault",
+          "kind": "部署服务",
+          "description": "企业模型部署"
+        }
       ],
-      "mnemonic": "Command 生成回答；Embed 与 Rerank 分别负责表示与检索排序。",
       "sourceIds": [
         "cohere"
-      ]
+      ],
+      "profile": {
+        "type": "独立研究机构",
+        "intro": "加拿大 AI 公司，面向企业开发基础模型、检索组件及工作平台。",
+        "assessment": "企业检索、多语言和部署控制是特色。Command、Embed、Rerank 分别承担生成、向量表示和排序任务。",
+        "people": [
+          {
+            "name": "Aidan Gomez",
+            "role": "联合创始人、CEO"
+          },
+          {
+            "name": "Nick Frosst",
+            "role": "联合创始人"
+          },
+          {
+            "name": "Ivan Zhang",
+            "role": "联合创始人"
+          },
+          {
+            "name": "Joelle Pineau",
+            "role": "首席 AI 官"
+          }
+        ],
+        "series": [
+          {
+            "name": "Command",
+            "role": "企业生成与检索",
+            "naming": "Command 是生成模型系列；A+ 是型号标识，Embed / Rerank 是其他任务分支。",
+            "modelIds": [
+              "command-a-plus"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "date": "2026-05-20",
+            "title": "Command A+ 发布",
+            "sourceIds": [
+              "cohere"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "cohere",
+          "cohere-company"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     }
   ],
   "models": [
@@ -319,7 +1215,7 @@
       "companyId": "openai",
       "name": "GPT-6.2 Astra",
       "family": "GPT",
-      "tagline": "复杂任务的深度选手",
+      "tagline": "复杂推理与专业任务",
       "summary": "官方定位：面向困难项目、代码与专业工作。",
       "assessment": "适合先攻克难题，再评估是否值得投入更多推理时间。",
       "caution": "最高推理档的评测耗时不能代表日常对话速度。",
@@ -337,14 +1233,24 @@
       "releaseDate": "2026-11-17",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GPT-6.2",
+          "meaning": "家族与版本"
+        },
+        {
+          "token": "Astra",
+          "meaning": "复杂推理与专业任务"
+        }
+      ]
     },
     {
       "id": "gpt-62-sol",
       "companyId": "openai",
       "name": "GPT-6.2 Sol",
       "family": "GPT",
-      "tagline": "日常工作与智能体",
+      "tagline": "编程与日常任务",
       "summary": "官方定位：兼顾日常编码、任务执行与规模化使用。",
       "assessment": "可以作为日常起点，再用真实任务与 Astra 比较。",
       "caution": "模型能力还会受到工具、推理档位和应用配置影响。",
@@ -361,7 +1267,17 @@
       "releaseDate": "2026-11-17",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GPT-6.2",
+          "meaning": "家族与版本"
+        },
+        {
+          "token": "Sol",
+          "meaning": "编程与日常任务"
+        }
+      ]
     },
     {
       "id": "gpt-61-terra",
@@ -385,14 +1301,24 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GPT-6.1",
+          "meaning": "家族与版本"
+        },
+        {
+          "token": "Terra",
+          "meaning": "视觉理解与电脑操作"
+        }
+      ]
     },
     {
       "id": "gpt-6-luna",
       "companyId": "openai",
       "name": "GPT-6 Luna",
       "family": "GPT",
-      "tagline": "聚焦任务与批量工作",
+      "tagline": "高频与批量任务",
       "summary": "官方定位：面向高频、聚焦任务的高效型号。",
       "assessment": "大量简单任务可先考虑这一档，再检查复杂任务成功率。",
       "caution": "高效定位不等于所有任务都更便宜，需计算重试成本。",
@@ -408,7 +1334,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GPT-6",
+          "meaning": "家族与版本"
+        },
+        {
+          "token": "Luna",
+          "meaning": "高频与批量任务"
+        }
+      ]
     },
     {
       "id": "gpt-image-26",
@@ -430,7 +1366,21 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GPT Image",
+          "meaning": "图像模型"
+        },
+        {
+          "token": "2.6",
+          "meaning": "版本"
+        },
+        {
+          "token": "Sunburst",
+          "meaning": "型号名"
+        }
+      ]
     },
     {
       "id": "gpt-oss",
@@ -453,7 +1403,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "gpt-oss",
+          "meaning": "开放权重分支"
+        },
+        {
+          "token": "120b",
+          "meaning": "参数规模标记"
+        }
+      ]
     },
     {
       "id": "fable-52",
@@ -478,7 +1438,21 @@
       "aliases": [
         "Fable"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Claude",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "Fable",
+          "meaning": "访问配置"
+        },
+        {
+          "token": "5.2",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "mythos-52",
@@ -486,7 +1460,7 @@
       "name": "Claude Mythos 5.2",
       "family": "Claude",
       "tagline": "可信访问计划中的配置",
-      "summary": "官方说明它与 Fable 共享底层模型，安全限制与开放范围不同。",
+      "summary": "与 Fable 5.2 使用相同底层模型，面向通过网络安全或生命科学验证计划的机构。",
       "assessment": "先理解访问资格与应用边界，再比较适用性。",
       "caution": "受限访问；不能直接拿 Fable 的榜单分数当作 Mythos 分数。",
       "scenarios": [
@@ -503,7 +1477,21 @@
       "aliases": [
         "Mythos"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Claude",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "Mythos",
+          "meaning": "访问配置"
+        },
+        {
+          "token": "5.2",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "opus-55",
@@ -527,7 +1515,21 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Claude",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "Opus",
+          "meaning": "产品系列"
+        },
+        {
+          "token": "5.5",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "sonnet-55",
@@ -550,7 +1552,21 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Claude",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "Sonnet",
+          "meaning": "产品系列"
+        },
+        {
+          "token": "5.5",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "haiku-55",
@@ -573,7 +1589,21 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Claude",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "Haiku",
+          "meaning": "产品系列"
+        },
+        {
+          "token": "5.5",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "gemini-neon",
@@ -598,7 +1628,21 @@
       "releaseDate": "2026-11-18",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Gemini",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "4",
+          "meaning": "代际"
+        },
+        {
+          "token": "Neon",
+          "meaning": "型号名"
+        }
+      ]
     },
     {
       "id": "gemini-carbon",
@@ -623,7 +1667,21 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Gemini",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "4",
+          "meaning": "代际"
+        },
+        {
+          "token": "Carbon",
+          "meaning": "型号名"
+        }
+      ]
     },
     {
       "id": "gemini-hydrogen",
@@ -648,7 +1706,21 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Gemini",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "4",
+          "meaning": "代际"
+        },
+        {
+          "token": "Hydrogen",
+          "meaning": "型号名"
+        }
+      ]
     },
     {
       "id": "nano-banana-3",
@@ -671,7 +1743,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Nano Banana",
+          "meaning": "模型品牌"
+        },
+        {
+          "token": "3",
+          "meaning": "版本"
+        }
+      ]
     },
     {
       "id": "kimi-k31",
@@ -700,7 +1782,17 @@
         "月之暗面",
         "Moonshot"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Kimi",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "K3.1 Pro",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "deepseek-flash",
@@ -725,7 +1817,17 @@
       "releaseDate": "2026-10-17",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "DeepSeek",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "V4.1 Flash 1017",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "qwen4-max",
@@ -752,7 +1854,17 @@
         "通义千问",
         "千问"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Qwen",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "4-Max",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "qwen-image",
@@ -775,7 +1887,17 @@
       "releaseDate": "2026-09-20",
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Qwen Image",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Qwen-Image-2.1",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "seed21",
@@ -801,7 +1923,17 @@
       "aliases": [
         "豆包"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Seed",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "2.1 Pro",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "seedance25",
@@ -823,7 +1955,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Seedance",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "2.5",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "seedream55",
@@ -845,7 +1987,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Seedream",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "5.5",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "glm54",
@@ -869,7 +2021,17 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "GLM",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "5.4",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "minimax-m4",
@@ -893,7 +2055,17 @@
       "releaseDate": "2026-12-04",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "MiniMax M",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "4",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "minimax-h3",
@@ -915,7 +2087,17 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "MiniMax H",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "3",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "hy4",
@@ -939,7 +2121,17 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "混元 Hy",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Tencent Hy4",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "hy4-flash",
@@ -963,7 +2155,17 @@
       "releaseDate": "2026-11-16",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "混元 Hy",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Tencent Hy4 flash",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "muse-wonder",
@@ -987,7 +2189,17 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Muse",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Wonder Full",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "mistral-large4",
@@ -1014,7 +2226,17 @@
         "Le Chonk",
         "ML4"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Mistral",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Large 4",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "grok47",
@@ -1038,7 +2260,17 @@
       "releaseDate": null,
       "context": "500K",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Grok",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "4.7",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "ernie55",
@@ -1064,7 +2296,17 @@
       "aliases": [
         "文心"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "ERNIE",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "5.5 Flash Preview",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "step5",
@@ -1088,7 +2330,17 @@
       "releaseDate": "2026-12-01",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Step",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "5",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "mimo26",
@@ -1115,7 +2367,17 @@
       "aliases": [
         "小米"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "MiMo",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "V2.6 Pro",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "ergo",
@@ -1139,7 +2401,17 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Ergo",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "Amazon",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     },
     {
       "id": "command-a-plus",
@@ -1163,7 +2435,17 @@
       "releaseDate": "2026-05-20",
       "context": "128K",
       "aliases": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "naming": [
+        {
+          "token": "Command",
+          "meaning": "模型系列"
+        },
+        {
+          "token": "A+",
+          "meaning": "版本 / 型号标识"
+        }
+      ]
     }
   ],
   "evaluations": [
@@ -1626,62 +2908,125 @@
       "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
       "kind": "official",
       "checkedAt": "2026-12-10"
-    }
-  ],
-  "glossary": [
-    {
-      "id": "kimi",
-      "term": "月之暗面 ≠ 一个模型",
-      "short": "Moonshot → Kimi → K3.1 Pro",
-      "explanation": "月之暗面（Moonshot AI）是研发公司；Kimi 是产品与模型品牌；K3.1 Pro 是具体版本。看到新闻中的名字，先问它属于哪一层。",
-      "companyId": "moonshot",
-      "modelIds": [
-        "kimi-k31"
-      ],
-      "sourceIds": [
-        "moonshot"
-      ]
     },
     {
-      "id": "fable",
-      "term": "Fable 和 Mythos 是什么？",
-      "short": "同一底层模型，不同访问配置",
-      "explanation": "在 5.2 这一代，Anthropic 明确说明 Fable 与 Mythos 使用相同底层模型。Fable 面向一般用户，Mythos 通过可信访问计划提供，安全限制有所不同。不要把它们记成两家公司，也不要自动互换评测分数。",
-      "companyId": "anthropic",
-      "modelIds": [
-        "fable-52",
-        "mythos-52"
-      ],
-      "sourceIds": [
-        "anthropic"
-      ]
+      "id": "openai-company",
+      "label": "OpenAI · 公司与组织",
+      "url": "https://openai.com/our-structure/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
     },
     {
-      "id": "product",
-      "term": "ChatGPT、GPT、Codex 怎么分？",
-      "short": "公司 → 模型 → 使用入口",
-      "explanation": "OpenAI 是公司，GPT 是模型家族；ChatGPT 是应用，Codex 是编程产品。应用还会增加搜索、文件、工具和流程，因此同一个模型放到不同产品中，体验也会变化。",
-      "companyId": "openai",
-      "modelIds": [
-        "gpt-62-astra",
-        "gpt-62-sol"
-      ],
-      "sourceIds": [
-        "openai"
-      ]
+      "id": "openai-leadership",
+      "label": "OpenAI · Altman 与 Brockman",
+      "url": "https://openai.com/index/review-completed-altman-brockman-to-continue-to-lead-openai/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
     },
     {
-      "id": "chonk",
-      "term": "Le Chonk 是哪一家？",
-      "short": "Mistral Large 4 的别名",
-      "explanation": "Le Chonk 指 Mistral Large 4，来自 Mistral AI。Le Chat 则是 Mistral 的聊天产品。两个名字相近，但分别对应模型与应用。",
-      "companyId": "mistral",
-      "modelIds": [
-        "mistral-large4"
-      ],
-      "sourceIds": [
-        "mistral"
-      ]
+      "id": "anthropic-company",
+      "label": "Anthropic · 管理与创始团队",
+      "url": "https://investor.anthropic.com/leadership-governance/co-founders-executives/default.aspx",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "google-leadership",
+      "label": "Google · DeepMind 组织调整",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "moonshot-company",
+      "label": "月之暗面 · 公司介绍",
+      "url": "https://www.moonshot.cn/about/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "moonshot-founder",
+      "label": "清华大学 · 杨植麟与月之暗面",
+      "url": "https://www.tsinghua.edu.cn/info/1175/112786.htm",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "deepseek-founder",
+      "label": "浙江大学 · 梁文锋",
+      "url": "https://zdpx.zju.edu.cn/news1.aspx?fl=301&id=52646",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "alibaba-strategy",
+      "label": "阿里巴巴 · 2026 AI 路线",
+      "url": "https://home.alibabagroup.com/en-US/document-2039431633571938304",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "zhipu-company",
+      "label": "智谱 · 团队与技术起源",
+      "url": "https://www.zhipuai.cn/zh/news/48",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "minimax-team",
+      "label": "MiniMax · 管理团队",
+      "url": "https://ir.minimax.io/zh/corporate-information/management",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "minimax-update",
+      "label": "MiniMax · 2026 开放日",
+      "url": "https://www.minimax.io/news/dare-to-dream",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "meta-enterprise",
+      "label": "Meta · 企业平台发布",
+      "url": "https://about.fb.com/news/2026/09/launching-meta-enterprise-platform/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "meta-lab",
+      "label": "Meta · Muse 与 MSL",
+      "url": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "mistral-company",
+      "label": "Mistral · 公司与创始团队",
+      "url": "https://mistral.ai/about/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "step-team",
+      "label": "阶跃星辰 · 核心管理团队",
+      "url": "https://www.stepfun.com/news/yin-qi-chairman",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "amazon-team",
+      "label": "Amazon · AI 组织调整",
+      "url": "https://www.aboutamazon.com/news/company-news/andy-jassy-peter-desantis-amazon-leadership-update",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "cohere-company",
+      "label": "Cohere · 公司与团队",
+      "url": "https://cohere.com/about",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
     }
   ],
   "scenarios": [
@@ -1770,6 +3115,11 @@
     }
   ],
   "updateLog": [
+    {
+      "date": "2026-12-10",
+      "title": "补充公司档案与模型命名",
+      "details": "增加官方概况、编辑判断、已核对的代表人物、产品与系列关系；评测仍使用 12 月 10 日快照。"
+    },
     {
       "date": "2026-12-10",
       "title": "建立第一期模型图鉴",
