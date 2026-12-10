@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, GitCompareArrows } from 'lucide-react';
 import { companies, getEvaluation, accessLabel, weightsLabel, type Model } from '../../lib/model-atlas';
-import { Brand } from './AtlasDetails';
+import { Brand } from './AtlasSources';
 export const metrics = {aa:'AA 智能指数',arena:'Agent Arena',cost:'AA 任务成本',time:'AA 任务耗时'};
 export type Metric = keyof typeof metrics;
 export function value(model:Model,metric:Metric){const e=getEvaluation(model.id,metric==='arena'?'arena':'aa');return metric==='cost'?e?.cost:metric==='time'?e?.minutes:e?.score;}

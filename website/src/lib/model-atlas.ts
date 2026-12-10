@@ -7,6 +7,7 @@ export type Evaluation = {
   sourceId: string; checkedAt: string; cost?: number | null; minutes?: number | null;
 };
 export const atlas = data;
+export const news = data.news.slice().sort((a,b)=>b.date.localeCompare(a.date));
 export const companies = new Map(data.companies.map(company => [company.id, company]));
 export const models = new Map(data.models.map(model => [model.id, model]));
 export const sources = new Map(data.sources.map(source => [source.id, source]));

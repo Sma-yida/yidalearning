@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { ArrowLeft, ArrowUpRight, Focus, Minus, Plus } from 'lucide-react';
+import { ArrowUpRight, Focus, Minus, Plus } from 'lucide-react';
 import { atlas, companies, type Company, type Model } from '../../lib/model-atlas';
 
 const WIDTH = 1000, HEIGHT = 650;
@@ -53,7 +53,7 @@ function MobileMap({company,matching,choose,openModel}:{company?:Company;matchin
 }
 
 
-export default function AtlasMap({ companyId, matching, choose, openModel, openCompany }: { companyId:string; matching:Model[]; choose:(id:string)=>void; openModel:(id:string)=>void; openCompany:(id:string)=>void }) {
+export default function AtlasMap({ companyId, matching, choose, openModel }: { companyId:string; matching:Model[]; choose:(id:string)=>void; openModel:(id:string)=>void }) {
   const company=companies.get(companyId);
   const viewport=useRef<HTMLDivElement>(null), plane=useRef<HTMLDivElement>(null);
   const camera=useRef({x:0,y:0,scale:1});
@@ -67,13 +67,12 @@ export default function AtlasMap({ companyId, matching, choose, openModel, openC
   function down(event:PointerEvent<HTMLDivElement>){if((event.target as Element).closest('button')||event.button!==0)return;gesture.current={x:event.clientX,y:event.clientY,startX:camera.current.x,startY:camera.current.y,id:event.pointerId};event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.classList.add('dragging');}
   function move(event:PointerEvent<HTMLDivElement>){const g=gesture.current;if(!g||g.id!==event.pointerId)return;camera.current={...camera.current,x:g.startX+event.clientX-g.x,y:g.startY+event.clientY-g.y};cancelAnimationFrame(frame.current);frame.current=requestAnimationFrame(paint);}
   function up(event:PointerEvent<HTMLDivElement>){gesture.current=null;event.currentTarget.classList.remove('dragging');if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}
-  return <section className={'atlas-map-layout '+(company?'has-inspector':'')} aria-label="公司与模型关系地图">
-    <div className="atlas-map-board"><div className="map-board-head"><div>{company?<><button onClick={()=>choose('all')}><ArrowLeft size={14}/>全部机构</button><span>/</span><strong>{company.name}</strong></>:<strong>机构版图</strong>}</div><span>{company?'模型谱系':atlas.companies.length+' 家机构'}<i/>关系布局</span></div>
+  return <section className="atlas-map-layout" aria-label="公司与模型关系地图">
+    <div className="atlas-map-board">{!company&&<div className="map-board-head"><div><strong>机构版图</strong></div><span>{atlas.companies.length} 家机构<i/>关系布局</span></div>}
       <MobileMap company={company} matching={matching} choose={choose} openModel={openModel}/><div className="atlas-map-viewport" ref={viewport} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={()=>{gesture.current=null;viewport.current?.classList.remove('dragging');}}>
         <div className="atlas-map-plane" ref={plane}><MemoGraph company={company} matching={matching} choose={choose} openModel={openModel}/></div>
       </div>
       <div className="map-board-foot"><span><i className="map-legend-dot"/>机构{company?' → 系列 → 型号':' · 点击展开'}<small>拖动平移</small></span><div className="map-controls"><button onClick={()=>zoomBy(.8)} aria-label="缩小地图"><Minus size={15}/></button><output aria-label="地图缩放">{zoom}%</output><button onClick={()=>zoomBy(1.25)} aria-label="放大地图"><Plus size={15}/></button><button onClick={fit} aria-label="复位地图"><Focus size={16}/></button></div></div>
     </div>
-    {company&&<aside className="atlas-company-peek"><div className="peek-company-mark" style={{'--brand':company.color} as CSSProperties}>{company.mark}</div><span className="atlas-eyebrow">{company.profile.type}</span><h2>{company.name}</h2><p className="peek-english">{company.english}</p><p>{company.profile.intro}</p><div className="peek-assessment"><h3>当前观察</h3><p>{company.profile.assessment}</p></div><div className="peek-products"><h3>主要产品</h3><p>{company.products.map(p=>p.name).join(' · ')}</p></div><button className="atlas-primary" onClick={()=>openCompany(company.id)}>公司档案<ArrowUpRight size={15}/></button><small>核对于 {company.profile.checkedAt}</small></aside>}
   </section>;
 }

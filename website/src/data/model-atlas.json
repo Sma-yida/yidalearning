@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "checkedAt": "2026-12-10",
   "edition": "001",
   "scope": "首期覆盖 18 家主要机构与代表型号；持续扩充，不声称穷尽全部公司和历史版本。",
@@ -16,12 +16,28 @@
         {
           "name": "ChatGPT",
           "kind": "助手",
-          "description": "聊天、文件与工作任务"
+          "description": "聊天、文件与工作任务",
+          "assessment": "日常问答、资料和成品文档放在一起，适合当主入口。",
+          "tradeoff": "套餐、模式和工具可用性会影响体验，别把应用名称当成固定型号。",
+          "sourceIds": [
+            "openai",
+            "openai-company",
+            "openai-leadership"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Codex",
           "kind": "开发工具",
-          "description": "代码与软件任务"
+          "description": "代码与软件任务",
+          "assessment": "有代码仓库时更有价值，能围绕文件、运行和验证推进工作。",
+          "tradeoff": "改完仍要审查和测试；选哪个模型会明显影响等待与费用。",
+          "sourceIds": [
+            "openai",
+            "openai-company",
+            "openai-leadership"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -30,22 +46,40 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "研发通用人工智能，并通过 ChatGPT、Codex 和 API 提供模型与工具。",
-        "assessment": "综合模型与工作工具生态是重点。Astra、Sol、Terra 的区别在任务定位；不能只按版本数字判断适合程度。",
+        "assessment": "第一梯队，强在把复杂工作做完整。",
         "people": [
           {
             "name": "Sam Altman",
-            "role": "联合创始人、CEO"
+            "role": "联合创始人、CEO",
+            "bio": "OpenAI 联合创始人，主要负责公司战略、资源组织与产品商业化，推动研究能力通过 ChatGPT、Codex 和 API 面向用户。",
+            "x": "https://x.com/sama",
+            "sourceIds": [
+              "openai",
+              "openai-company",
+              "openai-leadership",
+              "person-sama"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Greg Brockman",
-            "role": "联合创始人"
+            "role": "联合创始人",
+            "bio": "联合创办 OpenAI，参与技术组织建设与研究工程化；和 Altman 一起推动研究走向可用产品。",
+            "x": "https://x.com/gdb",
+            "sourceIds": [
+              "openai",
+              "openai-company",
+              "openai-leadership",
+              "person-gdb"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
           {
             "name": "GPT",
             "role": "通用与推理",
-            "naming": "数字标记版本；Astra、Sol、Terra、Luna 区分任务定位。",
+            "naming": "Astra、Sol、Terra、Luna 可以借“星辰、太阳、地球、月亮”的字面意象记忆；这只是词义辅助，不代表官方能力排序。数字标记版本，后缀区分任务定位。",
             "modelIds": [
               "gpt-62-astra",
               "gpt-62-sol",
@@ -91,7 +125,38 @@
           "openai-company",
           "openai-leadership"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Astra 的 AA 指数为 62，与 Neon 同分、低于 Fable 的 65；谈不上所有场景公认第一。",
+          "strength": "ChatGPT、Codex、API 连成了完整工具生态。写代码、做文档、操作界面都能在同一套工作流里完成。",
+          "tradeoff": "旗舰档值得留给难题；简单任务未必需要付出同样的等待。模型升级也不保证每个人都更喜欢它的输出风格。",
+          "sourceIds": [
+            "openai-62",
+            "aa",
+            "arena"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "openai"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": [
+          {
+            "title": "将 GPT-6.2 引入 Daybreak",
+            "window": "未给出具体日期",
+            "note": "官方计划扩展面向安全防御的访问渠道；下一代通用型号仍未公布。",
+            "sourceIds": [
+              "openai-62"
+            ]
+          }
+        ]
       }
     },
     {
@@ -106,12 +171,26 @@
         {
           "name": "Claude",
           "kind": "助手",
-          "description": "对话与工作任务"
+          "description": "对话与工作任务",
+          "assessment": "复杂材料和难题值得在这里试，型号梯度比较清楚。",
+          "tradeoff": "旗舰档不必每次都用，先考虑额度和任务难度。",
+          "sourceIds": [
+            "anthropic",
+            "anthropic-company"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Claude Code",
           "kind": "开发工具",
-          "description": "在代码项目中执行任务"
+          "description": "在代码项目中执行任务",
+          "assessment": "适合直接在项目里改代码，比复制粘贴片段更顺手。",
+          "tradeoff": "长任务会持续消耗额度；工具权限和测试环境也要配好。",
+          "sourceIds": [
+            "anthropic",
+            "anthropic-company"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -120,19 +199,37 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "开发 Claude 系列，研究可靠、可解释、可控的 AI 系统。",
-        "assessment": "本期收录的 Fable 在两套独立指数中表现突出，但成本与耗时也高。Claude Code 等工具体验要与底层模型成绩分开看。",
+        "assessment": "难题表现很强，旗舰的时间与费用也很实在。",
         "people": [
           {
             "name": "Dario Amodei",
-            "role": "联合创始人、CEO"
+            "role": "联合创始人、CEO",
+            "bio": "曾在 OpenAI 领导 GPT-2、GPT-3 的研发，也是人类反馈强化学习的共同发明者之一；后来共同创办 Anthropic。",
+            "x": null,
+            "sourceIds": [
+              "dario-bio"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Daniela Amodei",
-            "role": "联合创始人、总裁"
+            "role": "联合创始人、总裁",
+            "bio": "共同创办 Anthropic，主要推动组织、运营与商业化，让研究团队能够持续交付和服务客户。",
+            "x": null,
+            "sourceIds": [
+              "anthropic-leadership"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Jared Kaplan",
-            "role": "联合创始人"
+            "role": "联合创始人、首席科学家",
+            "bio": "从理论物理转向 AI，研究缩放规律：模型、数据和算力增加时，性能如何变化；现领导 Anthropic 技术研究。",
+            "x": null,
+            "sourceIds": [
+              "anthropic-leadership"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -148,7 +245,7 @@
           {
             "name": "Opus",
             "role": "复杂任务",
-            "naming": "Claude 是品牌，Opus 是复杂任务取向的系列，5.5 表示版本。",
+            "naming": "Opus 的字面义是“作品”，常见于音乐作品编号。在 Claude 中，它是复杂任务取向的系列；5.5 是版本号。",
             "modelIds": [
               "opus-55"
             ]
@@ -156,7 +253,7 @@
           {
             "name": "Sonnet",
             "role": "通用工作",
-            "naming": "Claude 是品牌，Sonnet 是通用工作系列，5.5 表示版本。",
+            "naming": "Sonnet 是“十四行诗”。在 Claude 中，它是通用工作系列；文学名称便于记忆，不能跨版本直接当作能力排名。",
             "modelIds": [
               "sonnet-55"
             ]
@@ -164,7 +261,7 @@
           {
             "name": "Haiku",
             "role": "轻量任务",
-            "naming": "Claude 是品牌，Haiku 是效率取向的系列，5.5 表示版本。",
+            "naming": "Haiku 是“俳句”，一种短诗。Claude 用它标识效率取向的系列；短小的意象有助于记住定位，不是技术规格。",
             "modelIds": [
               "haiku-55"
             ]
@@ -190,7 +287,29 @@
           "anthropic",
           "anthropic-company"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Fable 5.2 在本期收录的 AA 与 Agent Arena 配置中领先。这个结论有范围，不等于所有任务冠军。",
+          "strength": "复杂代码、长任务和研究是值得优先试的方向；Claude Code 把能力接进了真实项目。",
+          "tradeoff": "本期 AA 的 Fable Max 配置单任务成本、耗时都明显高于 Astra。Mythos 还需要访问资格。",
+          "sourceIds": [
+            "anthropic",
+            "aa",
+            "arena"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "anthropic"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -205,17 +324,41 @@
         {
           "name": "Gemini",
           "kind": "助手",
-          "description": "Google 的 AI 应用入口"
+          "description": "Google 的 AI 应用入口",
+          "assessment": "已经使用 Google 工具时是自然入口，多模态内容方便集中处理。",
+          "tradeoff": "应用内功能、地区和套餐要分别看，不能用品牌名推断全部能力。",
+          "sourceIds": [
+            "google",
+            "neon",
+            "google-leadership"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "AI Studio",
           "kind": "开发平台",
-          "description": "试用模型与开发 API 应用"
+          "description": "试用模型与开发 API 应用",
+          "assessment": "试模型和验证 API 想法很直接，适合开发前做小实验。",
+          "tradeoff": "实验环境的额度与正式 API 约束应分开核对。",
+          "sourceIds": [
+            "google",
+            "neon",
+            "google-leadership"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Antigravity",
           "kind": "开发工具",
-          "description": "智能体开发环境"
+          "description": "智能体开发环境",
+          "assessment": "适合围绕代码与研究任务尝试智能体工作流。",
+          "tradeoff": "要同时验收产物与过程，不能只看一次演示。",
+          "sourceIds": [
+            "google",
+            "neon",
+            "google-leadership"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -225,15 +368,33 @@
       "profile": {
         "type": "科技公司 · 研究部门",
         "intro": "Google DeepMind 负责前沿模型与研究，Gemini 同时连接 Google 的应用与开发者生态。",
-        "assessment": "研究覆盖语言、多模态与科学问题。Gemini、图像与视频模型应分任务比较，产品集成也是其重要优势。",
+        "assessment": "多模态与创作工具齐全，值得和 OpenAI、Claude 并排选。",
         "people": [
           {
             "name": "Koray Kavukcuoglu",
-            "role": "Google DeepMind 高级副总裁、Google 首席 AI 架构师"
+            "role": "Google DeepMind 高级副总裁、Google 首席 AI 架构师",
+            "bio": "长期参与 DeepMind 的深度学习研究与技术领导工作，负责将模型研究与 Google 的 AI 系统结合。",
+            "x": "https://x.com/koraykv",
+            "sourceIds": [
+              "google",
+              "neon",
+              "google-leadership",
+              "person-koraykv"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Demis Hassabis",
-            "role": "Google DeepMind 主席、Alphabet 首席科学家"
+            "role": "Google DeepMind 主席、Alphabet 首席科学家",
+            "bio": "共同创办 DeepMind，带队推进 AlphaGo、AlphaFold 等项目；代表了把 AI 用于科学发现的研究路线。",
+            "x": "https://x.com/demishassabis",
+            "sourceIds": [
+              "google",
+              "neon",
+              "google-leadership",
+              "person-demishassabis"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -263,6 +424,13 @@
             "sourceIds": [
               "neon"
             ]
+          },
+          {
+            "date": "2026-12-08",
+            "title": "Nano Banana 3 正式发布",
+            "sourceIds": [
+              "nano3-release"
+            ]
           }
         ],
         "sourceIds": [
@@ -270,7 +438,32 @@
           "neon",
           "google-leadership"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Neon 的 AA 指数与 Astra 同为 62；Carbon、Neon 在 Agent Arena 也很靠前。",
+          "strength": "从 Gemini 到 Nano Banana、Veo，文字、图片、视频有各自的模型和工具入口。",
+          "tradeoff": "系列和产品入口多，容易把应用功能当成所有型号都支持的能力；选型要看具体档位。",
+          "sourceIds": [
+            "google",
+            "neon",
+            "nano3-release",
+            "aa",
+            "arena"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "google",
+            "neon"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -285,7 +478,15 @@
         {
           "name": "Kimi",
           "kind": "助手",
-          "description": "对话、文件和智能体任务"
+          "description": "对话、文件和智能体任务",
+          "assessment": "读长材料和连续做任务可以先从这个入口试，使用门槛低。",
+          "tradeoff": "长上下文不是全文都能准确记住，关键结论仍需回到原文。",
+          "sourceIds": [
+            "moonshot",
+            "moonshot-company",
+            "moonshot-founder"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -294,11 +495,19 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "月之暗面于 2023 年成立，自研基础模型，向用户提供 Kimi 与 API 服务。",
-        "assessment": "从长文本产品扩展到代码和智能体任务。公司、Kimi 品牌与 K 系列的具体版本，需要分层辨认。",
+        "assessment": "国内值得重点跟踪的通用与智能体团队。",
         "people": [
           {
             "name": "杨植麟",
-            "role": "创始人"
+            "role": "创始人",
+            "bio": "清华校友、月之暗面创始人，研究语言模型与长文本建模；带队将相关研究做成 Kimi。",
+            "x": null,
+            "sourceIds": [
+              "moonshot",
+              "moonshot-company",
+              "moonshot-founder"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -325,7 +534,28 @@
           "moonshot-company",
           "moonshot-founder"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "K3.1 Pro 在本期 AA 为 47，与 M4 同分；和最高分的闭源旗舰仍有差距。",
+          "strength": "Kimi 把长材料处理与执行工作任务放在同一入口，阅读研究材料时很容易用起来。",
+          "tradeoff": "同分不代表体验一样；本期 Kimi Pro 的 AA 耗时和任务成本高于 M4，要看你愿不愿意等。",
+          "sourceIds": [
+            "moonshot",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "moonshot"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -340,7 +570,14 @@
         {
           "name": "DeepSeek",
           "kind": "助手",
-          "description": "对话与推理入口"
+          "description": "对话与推理入口",
+          "assessment": "想快速试国产模型、再接 API，很容易找到对应路径。",
+          "tradeoff": "网页体验不能直接代表你在本地部署的表现。",
+          "sourceIds": [
+            "deepseek",
+            "deepseek-founder"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -349,11 +586,18 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "深度求索开发 DeepSeek 模型，并提供对话产品、API 与开放模型研究成果。",
-        "assessment": "值得关注推理、代码及部署效率。Flash、Pro 是型号定位，某个版本开放权重不代表整个系列都相同。",
+        "assessment": "适合把成本和自主部署放在前面的开发者。",
         "people": [
           {
             "name": "梁文锋",
-            "role": "创始人"
+            "role": "创始人",
+            "bio": "DeepSeek 创始人，从量化与计算基础设施走向基础模型研究，推动团队探索高效率训练与开放模型。",
+            "x": null,
+            "sourceIds": [
+              "deepseek",
+              "deepseek-founder"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -379,7 +623,28 @@
           "deepseek",
           "deepseek-founder"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Flash 1017 强调工程效率；本期未收录同口径独立分数，暂不硬排全球名次。",
+          "strength": "权重可下载，官方同时提供 API 和配套工具；比较容易纳入自建的开发流程。",
+          "tradeoff": "别名会滚动更新；复现结果要记住完整型号。开放权重也不意味着本地部署没有算力成本。",
+          "sourceIds": [
+            "deepseek",
+            "deepseek-release"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "deepseek"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -394,12 +659,26 @@
         {
           "name": "千问",
           "kind": "助手",
-          "description": "面向用户的千问应用"
+          "description": "面向用户的千问应用",
+          "assessment": "中文资料和办公任务值得纳入日常候选。",
+          "tradeoff": "应用和 API 的型号、功能并不总是同步。",
+          "sourceIds": [
+            "qwen",
+            "alibaba-strategy"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "阿里云百炼",
           "kind": "开发平台",
-          "description": "模型调用与应用开发"
+          "description": "模型调用与应用开发",
+          "assessment": "已有阿里云项目时，接入和管理模型比较顺手。",
+          "tradeoff": "平台能力丰富，也要花时间弄清配额、费用和模型差异。",
+          "sourceIds": [
+            "qwen",
+            "alibaba-strategy"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -408,15 +687,29 @@
       "profile": {
         "type": "科技公司 · 模型团队",
         "intro": "阿里巴巴研发 Qwen（通义千问）系列，通过千问应用与阿里云提供服务。",
-        "assessment": "模型、云服务与应用共同构成生态。Max、开放权重型号、图像模型的可用方式和用途不同。",
+        "assessment": "模型与云平台都很全，企业接入省事。",
         "people": [
           {
             "name": "吴泳铭",
-            "role": "阿里巴巴集团 CEO；负责集团 AI 战略"
+            "role": "阿里巴巴集团 CEO；负责集团 AI 战略",
+            "bio": "从集团层面推动阿里巴巴的 AI 战略与云基础设施投入，属于公司战略与资源组织角色。",
+            "x": null,
+            "sourceIds": [
+              "qwen",
+              "alibaba-strategy"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Qwen 团队",
-            "role": "模型研发"
+            "role": "模型研发",
+            "bio": "负责千问模型家族的研发与发布，覆盖语言、多模态及不同规模的模型；这里记录团队贡献，不猜测具体负责人。",
+            "x": null,
+            "sourceIds": [
+              "qwen",
+              "alibaba-strategy"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -457,7 +750,29 @@
           "qwen",
           "alibaba-strategy"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Qwen4-Max 的本期 AA 为 43；产品覆盖广不等于通用能力榜第一。",
+          "strength": "中文工作、云上应用和开放模型生态可以一起看，适合已经在阿里云的团队。",
+          "tradeoff": "Max 与开放权重系列是两回事；图像、语言型号也不能只比数字大小。",
+          "sourceIds": [
+            "qwen",
+            "alibaba-strategy",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "qwen"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -472,17 +787,35 @@
         {
           "name": "豆包",
           "kind": "助手",
-          "description": "对话与多模态交互"
+          "description": "对话与多模态交互",
+          "assessment": "大众日常使用的入口，适合轻量问答和内容任务。",
+          "tradeoff": "应用品牌不代表背后永远使用同一个 Seed 型号。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "TRAE",
           "kind": "开发工具",
-          "description": "AI 编程"
+          "description": "AI 编程",
+          "assessment": "主要价值在把 AI 接进开发过程，适合用自己的仓库试。",
+          "tradeoff": "不要只看补全效果，还要看跨文件改动与测试成功率。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "即梦",
           "kind": "创作工具",
-          "description": "图像与视频创作"
+          "description": "图像与视频创作",
+          "assessment": "图片、视频创作可优先试，出样片很直观。",
+          "tradeoff": "成片要反复检查文字、动作和角色一致性。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -491,11 +824,17 @@
       "profile": {
         "type": "科技公司 · 模型团队",
         "intro": "ByteDance Seed 研发语言、视觉、视频等基础模型，支持字节跳动的 AI 应用。",
-        "assessment": "产品覆盖对话、编程和视觉创作。Seed、Seedance、Seedream 的名字相近，任务类型相差很大。",
+        "assessment": "创作侧尤其值得看，不能只盯着聊天模型。",
         "people": [
           {
             "name": "Seed 团队",
-            "role": "基础模型与多模态研究"
+            "role": "基础模型与多模态研究",
+            "bio": "字节跳动基础模型研究团队，覆盖 Seed 通用模型、Seedance 视频和 Seedream 图像等方向。",
+            "x": null,
+            "sourceIds": [
+              "seed"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -528,7 +867,27 @@
         "sourceIds": [
           "seed"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Seed、Seedance、Seedream 分别走通用、视频、图像路线；本期没有一张能把它们通排的榜。",
+          "strength": "豆包、TRAE、即梦提供不同入口，做内容和写代码都能找到对应产品。",
+          "tradeoff": "演示作品往往是精选结果。视频和图像要亲自比较文字、动作、角色一致性与修改成本。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -543,12 +902,26 @@
         {
           "name": "智谱清言",
           "kind": "助手",
-          "description": "对话与工作任务"
+          "description": "对话与工作任务",
+          "assessment": "适合直接体验智谱的助手与工作能力。",
+          "tradeoff": "应用体验与 GLM API 的能力边界要分开看。",
+          "sourceIds": [
+            "glm",
+            "zhipu-company"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "ZCode",
           "kind": "开发工具",
-          "description": "AI 编程"
+          "description": "AI 编程",
+          "assessment": "想把 GLM 接进工程任务时，这个入口更相关。",
+          "tradeoff": "对现有项目的理解和可靠修改，需要真实仓库验证。",
+          "sourceIds": [
+            "glm",
+            "zhipu-company"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -557,15 +930,29 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "智谱起源于清华大学的技术成果转化，研发 GLM 模型并提供开发者与企业服务。",
-        "assessment": "通用模型、编程工具与模型服务构成主要路线。GLM-5.4 的服务可用性和权重开放进度应分别记录。",
+        "assessment": "偏工程与工具执行，适合国内开发者认真试。",
         "people": [
           {
             "name": "张鹏",
-            "role": "核心团队（2024 年官方介绍）"
+            "role": "核心团队（2024 年官方介绍）",
+            "bio": "智谱早期核心团队成员，参与把语言模型研究推进到公司产品与产业应用。这里沿用 2024 年官方介绍，不据此推断当前职务。",
+            "x": null,
+            "sourceIds": [
+              "glm",
+              "zhipu-company"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "刘德兵",
-            "role": "核心团队（2024 年官方介绍）"
+            "role": "核心团队（2024 年官方介绍）",
+            "bio": "智谱早期核心团队成员，参与模型与技术体系建设。当前岗位以新的公司披露为准。",
+            "x": null,
+            "sourceIds": [
+              "glm",
+              "zhipu-company"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -583,7 +970,37 @@
           "glm",
           "zhipu-company"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "GLM-5.4 的本期 AA 为 42；更适合按任务成功率选，不宜只看发布会排名。",
+          "strength": "视觉、代码和工具执行放在同一模型里，能覆盖更完整的工程任务。",
+          "tradeoff": "本期权重仍标记为计划开放；有开放传统不等于这一版已经能下载。",
+          "sourceIds": [
+            "glm",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "glm"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": [
+          {
+            "title": "GLM-5.4 权重开放",
+            "window": "未给出具体日期",
+            "note": "官方计划在安全加固后开放。",
+            "sourceIds": [
+              "glm"
+            ]
+          }
+        ]
       }
     },
     {
@@ -598,12 +1015,30 @@
         {
           "name": "MiniMax Code",
           "kind": "开发工具",
-          "description": "代码与开发任务"
+          "description": "代码与开发任务",
+          "assessment": "适合尝试完整网站和较长代码任务，能直观看到 M4 的工作过程。",
+          "tradeoff": "长演示不等于稳定成功；先用一个能验收的小项目试。",
+          "sourceIds": [
+            "minimax",
+            "minimax-models",
+            "minimax-team",
+            "minimax-update"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "海螺",
           "kind": "创作工具",
-          "description": "视频创作"
+          "description": "视频创作",
+          "assessment": "偏视频创作，适合从镜头和素材出发比较效果。",
+          "tradeoff": "不同模型与套餐的限制要分开看，别套用语言模型分数。",
+          "sourceIds": [
+            "minimax",
+            "minimax-models",
+            "minimax-team",
+            "minimax-update"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -613,15 +1048,33 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "研发语言、视频、语音等基础模型，并运营编程、创作及 AI 交互产品。",
-        "assessment": "多模态产品线较完整。M4 是本期重点，但官方计划开放权重与实际可下载权重是两个状态。",
+        "assessment": "M4 是本期值得试的国内旗舰，成本表现有吸引力。",
         "people": [
           {
             "name": "闫俊杰",
-            "role": "创始人、CEO、CTO"
+            "role": "创始人、CEO、CTO",
+            "bio": "MiniMax 创始人，兼任 CEO 与 CTO，带领基础模型研发及技术路线；近期公开复盘了从 M3 到 M4 的研发调整。",
+            "x": null,
+            "sourceIds": [
+              "minimax",
+              "minimax-models",
+              "minimax-team",
+              "minimax-update"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "耘烨祎",
-            "role": "执行董事、COO"
+            "role": "执行董事、COO",
+            "bio": "MiniMax 联合创业团队的运营负责人，负责公司运营与商业发展，让模型研发和产品业务形成配合。",
+            "x": null,
+            "sourceIds": [
+              "minimax",
+              "minimax-models",
+              "minimax-team",
+              "minimax-update"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -664,7 +1117,39 @@
           "minimax-team",
           "minimax-update"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "AA 为 47、Agent Arena 为 1206；与顶尖闭源旗舰仍有距离。",
+          "strength": "长工程、3D 与代码生成是官方重点展示方向；AA 任务成本低于同分的 Kimi Pro。",
+          "tradeoff": "开放权重还在等安全评估。官方长任务演示也不能当作每次都能复现的承诺。",
+          "sourceIds": [
+            "minimax",
+            "aa",
+            "arena"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "minimax",
+            "minimax-models"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": [
+          {
+            "title": "M4 权重开放",
+            "window": "官方目标：发布后的数周内",
+            "note": "需完成内部与第三方安全评估；这是开放计划，不是 M5 的发布时间。",
+            "sourceIds": [
+              "minimax"
+            ]
+          }
+        ]
       }
     },
     {
@@ -679,17 +1164,38 @@
         {
           "name": "元宝",
           "kind": "助手",
-          "description": "腾讯 AI 助手"
+          "description": "腾讯 AI 助手",
+          "assessment": "适合把腾讯系服务里的资料和日常任务集中处理。",
+          "tradeoff": "工具接入会影响答案，不能只归因于模型本身。",
+          "sourceIds": [
+            "tencent",
+            "tencent-flash"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "WorkBuddy",
           "kind": "工作工具",
-          "description": "办公与任务执行"
+          "description": "办公与任务执行",
+          "assessment": "偏工作流程执行，适合有明确产物的办公任务。",
+          "tradeoff": "能自动操作不等于自动正确，重要步骤要可验收。",
+          "sourceIds": [
+            "tencent",
+            "tencent-flash"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "CodeBuddy",
           "kind": "开发工具",
-          "description": "AI 编程"
+          "description": "AI 编程",
+          "assessment": "开发者可以用同一仓库与其他代码助手对照。",
+          "tradeoff": "记下实际调用的模型与配置，产品名本身无法解释结果。",
+          "sourceIds": [
+            "tencent",
+            "tencent-flash"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -699,11 +1205,18 @@
       "profile": {
         "type": "科技公司 · 模型团队",
         "intro": "腾讯研发混元模型，向云服务、元宝及工作与编程产品提供 AI 能力。",
-        "assessment": "应用生态与企业场景是重要观察维度。Hy4 与 flash 面向不同的质量、延迟与成本取舍。",
+        "assessment": "优势是产品接入，纯能力仍要看具体型号。",
         "people": [
           {
             "name": "混元团队",
-            "role": "基础模型研发"
+            "role": "基础模型研发",
+            "bio": "负责腾讯混元基础模型，将模型能力接入元宝、工作与代码工具；团队贡献横跨研究和产品落地。",
+            "x": null,
+            "sourceIds": [
+              "tencent",
+              "tencent-flash"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -730,7 +1243,30 @@
           "tencent",
           "tencent-flash"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Hy4 本期 AA 为 35；元宝、WorkBuddy 的体验还取决于工具和资料接入。",
+          "strength": "从助手到工作智能体、代码工具有完整入口，常用腾讯服务的人上手路径清楚。",
+          "tradeoff": "不能拿应用里的搜索和文件功能证明基础模型更强；免费活动也要看期限。",
+          "sourceIds": [
+            "tencent",
+            "tencent-flash",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "tencent",
+            "tencent-flash"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -745,17 +1281,41 @@
         {
           "name": "Muse",
           "kind": "助手",
-          "description": "个人 AI 工作入口"
+          "description": "个人 AI 工作入口",
+          "assessment": "值得跟踪的个人 AI 产品，优先看能否解决自己的高频任务。",
+          "tradeoff": "用户讨论和留存消息不能替代可靠的模型评测。",
+          "sourceIds": [
+            "meta",
+            "meta-enterprise",
+            "meta-lab"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Muse Code",
           "kind": "开发工具",
-          "description": "企业平台中的编程产品"
+          "description": "企业平台中的编程产品",
+          "assessment": "偏代码工作的入口，适合与通用 Muse 应用区分使用。",
+          "tradeoff": "产品能力不要自动套用到 Llama 或其他 Meta 模型。",
+          "sourceIds": [
+            "meta",
+            "meta-enterprise",
+            "meta-lab"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Meta Business Agent",
           "kind": "企业助手",
-          "description": "企业任务与业务入口"
+          "description": "企业任务与业务入口",
+          "assessment": "企业业务流程比闲聊更适合它的定位。",
+          "tradeoff": "部署前要核实资料权限、系统连接与任务边界。",
+          "sourceIds": [
+            "meta",
+            "meta-enterprise",
+            "meta-lab"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -764,15 +1324,31 @@
       "profile": {
         "type": "科技公司 · 研究部门",
         "intro": "Meta Superintelligence Labs 开发 Muse 系列，Meta 同时推进个人助手和企业 AI 平台。",
-        "assessment": "产品分发与用户场景规模突出。Muse 与 Llama 属于不同模型路线，不能把 Llama 的开放政策直接套给 Muse。",
+        "assessment": "正在把重点从模型品牌扩到个人与企业智能体。",
         "people": [
           {
             "name": "Mark Zuckerberg",
-            "role": "创始人、CEO"
+            "role": "创始人、CEO",
+            "bio": "Meta 创始人，推动公司在基础模型、算力及 AI 产品上的战略投入；主要贡献在资源组织与产品方向。",
+            "x": null,
+            "sourceIds": [
+              "meta",
+              "meta-enterprise",
+              "meta-lab"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Meta Superintelligence Labs",
-            "role": "Muse 模型研发"
+            "role": "Muse 模型研发",
+            "bio": "Meta 的模型研究组织，负责 Muse 路线的研发。不要把新的产品系列与旧 Llama 路线混为一谈。",
+            "x": null,
+            "sourceIds": [
+              "meta",
+              "meta-enterprise",
+              "meta-lab"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -799,7 +1375,30 @@
           "meta-enterprise",
           "meta-lab"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Muse Wonder Full 的本期 AA 为 50，位于收录型号中上段。",
+          "strength": "Muse、Muse Code、企业 Agent 提供不同应用方向；模型和产品一起发展。",
+          "tradeoff": "不要沿用“Meta 等于开放权重”的印象：Llama 与 Muse 的开放方式需要逐个核实。",
+          "sourceIds": [
+            "meta",
+            "meta-enterprise",
+            "meta-lab",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "meta"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -814,12 +1413,26 @@
         {
           "name": "Le Chat",
           "kind": "助手",
-          "description": "Mistral 聊天入口"
+          "description": "Mistral 聊天入口",
+          "assessment": "Mistral 的对话入口，适合先体验再决定是否自建。",
+          "tradeoff": "应用服务与自托管模型的运行条件不同。",
+          "sourceIds": [
+            "mistral",
+            "mistral-company"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Vibe",
           "kind": "开发工具",
-          "description": "编程工具"
+          "description": "编程工具",
+          "assessment": "面向代码工作，适合希望控制模型和基础设施的开发团队。",
+          "tradeoff": "仍需核实所用模型、部署方式和许可。",
+          "sourceIds": [
+            "mistral",
+            "mistral-company"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -828,19 +1441,40 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "法国 AI 公司，研发模型、开发工具与企业系统，强调可控部署和开放模型。",
-        "assessment": "欧洲企业与主权 AI 是其鲜明方向。模型能力之外，部署控制权和数据环境也是选型理由。",
+        "assessment": "欧洲自主 AI 的重要选项，控制权是卖点。",
         "people": [
           {
             "name": "Arthur Mensch",
-            "role": "联合创始人、CEO"
+            "role": "联合创始人、CEO",
+            "bio": "Mistral 联合创始人，领导公司的模型与企业 AI 业务，推动欧洲自主部署与开放权重路线。",
+            "x": null,
+            "sourceIds": [
+              "mistral",
+              "mistral-company"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Guillaume Lample",
-            "role": "联合创始人、首席科学家"
+            "role": "联合创始人、首席科学家",
+            "bio": "Mistral 联合创始人、首席科学家，承担模型研究方向与科学工作的领导职责。",
+            "x": null,
+            "sourceIds": [
+              "mistral",
+              "mistral-company"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Timothée Lacroix",
-            "role": "联合创始人、CTO"
+            "role": "联合创始人、CTO",
+            "bio": "Mistral 联合创始人、CTO，负责技术体系与工程实现，与研究团队配合交付模型。",
+            "x": null,
+            "sourceIds": [
+              "mistral",
+              "mistral-company"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -858,7 +1492,28 @@
           "mistral",
           "mistral-company"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "值得因部署需求而选；本期没有 Large 4 的同口径独立分数，不做虚构排名。",
+          "strength": "开放权重与企业定制路径清楚，适合把数据、基础设施掌握在自己手里的团队。",
+          "tradeoff": "开放权重不等于没有许可证条件；运维与推理硬件仍是自己的成本。",
+          "sourceIds": [
+            "mistral",
+            "mistral-company"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "mistral"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -873,12 +1528,24 @@
         {
           "name": "Grok",
           "kind": "助手",
-          "description": "对话与信息查询"
+          "description": "对话与信息查询",
+          "assessment": "想用搜索补充时效信息时可以对照使用。",
+          "tradeoff": "搜索结果和生成结论要分开判断，X 上有讨论不等于事实。",
+          "sourceIds": [
+            "grok"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Grok Build",
           "kind": "开发工具",
-          "description": "应用构建"
+          "description": "应用构建",
+          "assessment": "偏开发与工程任务，可用同一需求和其他代码工具对比。",
+          "tradeoff": "真正要比较的是可运行的结果，而不是生成了多少代码。",
+          "sourceIds": [
+            "grok"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -887,11 +1554,17 @@
       "profile": {
         "type": "模型研发机构",
         "intro": "Grok 系列的研发方；当前模型文档以 SpaceXSI 品牌提供模型与工具服务。",
-        "assessment": "Grok 的产品、检索工具与基础模型需分别看待。本期收录 Grok 4.7，使用时确认推理配置与工具接入。",
+        "assessment": "Grok 适合作为另一种答案来源，别被社交声量替代判断。",
         "people": [
           {
             "name": "Grok 研发团队",
-            "role": "模型与工具服务"
+            "role": "模型与工具服务",
+            "bio": "负责 Grok 模型及工具能力的持续迭代；本期按团队记录，避免把模型成果简单归到单个人。",
+            "x": null,
+            "sourceIds": [
+              "grok"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -908,7 +1581,28 @@
         "sourceIds": [
           "grok"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Grok 4.7 本期 AA 为 35，与本期最前沿型号有差距。",
+          "strength": "产品里的搜索和工具接入有辨识度，开发任务也有专门入口。",
+          "tradeoff": "实时信息依赖搜索工具，基础模型不会天然知道 X 上刚发生了什么。",
+          "sourceIds": [
+            "grok",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "grok"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -923,12 +1617,24 @@
         {
           "name": "文心",
           "kind": "助手",
-          "description": "对话与中文工作任务"
+          "description": "对话与中文工作任务",
+          "assessment": "体验百度模型与中文任务的直接入口。",
+          "tradeoff": "预览型号和正式服务的状态要单独确认。",
+          "sourceIds": [
+            "baidu"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "千帆",
           "kind": "开发平台",
-          "description": "企业模型与应用服务"
+          "description": "企业模型与应用服务",
+          "assessment": "已有百度云业务时更值得看，适合企业模型接入。",
+          "tradeoff": "平台选项多，成本和数据流向需要在接入时核实。",
+          "sourceIds": [
+            "baidu"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -937,11 +1643,17 @@
       "profile": {
         "type": "科技公司 · 模型团队",
         "intro": "百度研发 ERNIE（文心）系列，并通过文心产品与千帆平台提供服务。",
-        "assessment": "中文应用与企业服务是主要观察场景。Flash Preview 的速度定位和预览状态需要一起考虑。",
+        "assessment": "国内企业接入值得看，预览型号先小范围试。",
         "people": [
           {
             "name": "文心团队",
-            "role": "ERNIE 模型研发"
+            "role": "ERNIE 模型研发",
+            "bio": "负责 ERNIE 及相关语言、多模态研究，并通过文心和千帆连接个人与企业应用。",
+            "x": null,
+            "sourceIds": [
+              "baidu"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -966,7 +1678,27 @@
         "sourceIds": [
           "baidu"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "本期收录 ERNIE 5.5 Flash Preview，缺少可直接对照的独立分数。",
+          "strength": "文心与千帆分别覆盖使用和开发，适合已有百度云工作流的团队。",
+          "tradeoff": "Preview 的行为和服务约束还可能变化，长期项目应跟踪正式版。",
+          "sourceIds": [
+            "baidu"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "baidu"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -981,7 +1713,14 @@
         {
           "name": "Step Code",
           "kind": "开发工具",
-          "description": "编程任务"
+          "description": "编程任务",
+          "assessment": "适合关注任务吞吐与效率的开发者。",
+          "tradeoff": "效率是否更高要把失败重试也算进去。",
+          "sourceIds": [
+            "step",
+            "step-team"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -990,23 +1729,51 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "阶跃星辰研发基础与多模态模型，同时推进手机、汽车等终端 AI 应用。",
-        "assessment": "既做模型也重视终端落地。Step 5 的综合任务能力与端云应用应按各自场景评估。",
+        "assessment": "强调效率的国内路线，值得用真实任务算一笔账。",
         "people": [
           {
             "name": "印奇",
-            "role": "董事长"
+            "role": "董事长",
+            "bio": "担任阶跃星辰董事长，推动公司战略与产业资源协同；主要记录其公司建设角色。",
+            "x": null,
+            "sourceIds": [
+              "step",
+              "step-team"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "姜大昕",
-            "role": "CEO"
+            "role": "CEO",
+            "bio": "阶跃星辰 CEO，推动基础模型研发和产品落地，负责把研究路线与公司方向结合起来。",
+            "x": null,
+            "sourceIds": [
+              "step",
+              "step-team"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "张祥雨",
-            "role": "首席科学家"
+            "role": "首席科学家",
+            "bio": "阶跃星辰首席科学家，负责科学研究方向，参与多模态与基础模型能力建设。",
+            "x": null,
+            "sourceIds": [
+              "step",
+              "step-team"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "朱亦博",
-            "role": "CTO"
+            "role": "CTO",
+            "bio": "阶跃星辰 CTO，负责技术与工程组织，推动模型训练、系统和产品之间的衔接。",
+            "x": null,
+            "sourceIds": [
+              "step",
+              "step-team"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -1032,7 +1799,28 @@
           "step",
           "step-team"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Step 5 本期 AA 为 40；AA 任务耗时比部分更高分型号短。",
+          "strength": "如果工作量大，比起只追最高分，更值得看每次完整任务的成本和耗时。",
+          "tradeoff": "厂商代际提速不等于你的账单同比下降，重试和工具链也会消耗预算。",
+          "sourceIds": [
+            "step",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "step"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -1047,7 +1835,14 @@
         {
           "name": "MiMo Desktop",
           "kind": "工作工具",
-          "description": "桌面智能体入口"
+          "description": "桌面智能体入口",
+          "assessment": "适合体验电脑与工具任务，能看见模型如何一步步执行。",
+          "tradeoff": "尤其留意工具重复调用，确认使用的是哪个更新版本。",
+          "sourceIds": [
+            "mimo",
+            "mimo-update"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -1057,11 +1852,18 @@
       "profile": {
         "type": "科技公司 · 模型团队",
         "intro": "小米 MiMo 团队研发基础模型，提供 API、桌面工作入口与相关研究。",
-        "assessment": "工具调用和工作任务值得关注。已公开的工具循环问题及修正记录，是评估可靠性的具体依据。",
+        "assessment": "工具执行值得跟踪，稳定性比宣传演示更重要。",
         "people": [
           {
             "name": "MiMo 团队",
-            "role": "模型与智能体研究"
+            "role": "模型与智能体研究",
+            "bio": "小米的基础模型与智能体研究团队，除发布模型外，也公开分析重复工具调用等实际问题。",
+            "x": null,
+            "sourceIds": [
+              "mimo",
+              "mimo-update"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -1079,7 +1881,29 @@
           "mimo",
           "mimo-update"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "MiMo 走开放模型与智能体路线；本期暂缺可比独立成绩。",
+          "strength": "官方公开分析工具重复调用并发布改进方案，这种可追踪的问题记录有实际价值。",
+          "tradeoff": "要分清最初 V2.6 与 MOPD 更新，不能把修复版的表现套在旧权重上。",
+          "sourceIds": [
+            "mimo",
+            "mimo-update"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "mimo",
+            "mimo-update"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -1094,12 +1918,26 @@
         {
           "name": "Amazon Bedrock",
           "kind": "开发平台",
-          "description": "托管自研与第三方模型"
+          "description": "托管自研与第三方模型",
+          "assessment": "企业已在 AWS 时，统一接入多家模型是明显便利。",
+          "tradeoff": "平台负责接入，具体模型的质量和费用仍需分别选。",
+          "sourceIds": [
+            "amazon",
+            "amazon-team"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Kiro",
           "kind": "开发工具",
-          "description": "AI 开发环境"
+          "description": "AI 开发环境",
+          "assessment": "适合把 AI 放进软件开发过程，重点看它与项目规范的配合。",
+          "tradeoff": "和其他代码工具比较时，要用同一仓库与验收标准。",
+          "sourceIds": [
+            "amazon",
+            "amazon-team"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -1108,15 +1946,29 @@
       "profile": {
         "type": "科技公司 · 模型与云服务",
         "intro": "亚马逊同时开发基础模型、AI 芯片和云服务，通过 Bedrock 等产品提供能力。",
-        "assessment": "模型与云基础设施结合紧密。Bedrock 包含多家厂商的模型，不能把平台上的全部型号算作亚马逊自研。",
+        "assessment": "AWS 用户的务实选项，部署路径比品牌声量更重要。",
         "people": [
           {
             "name": "Peter DeSantis",
-            "role": "基础模型、芯片与量子计算业务负责人"
+            "role": "基础模型、芯片与量子计算业务负责人",
+            "bio": "长期负责 AWS 技术与基础设施，现统筹基础模型、芯片和量子计算方向，重点是算力与研究体系的协同。",
+            "x": null,
+            "sourceIds": [
+              "amazon",
+              "amazon-team"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Pieter Abbeel",
-            "role": "前沿基础模型研究负责人"
+            "role": "前沿基础模型研究负责人",
+            "bio": "机器人学习与强化学习研究者、伯克利教授，研究如何让机器通过示范和试错掌握技能；负责 Amazon 前沿模型研究。",
+            "x": null,
+            "sourceIds": [
+              "abbeel-bio",
+              "amazon-team"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -1134,7 +1986,28 @@
           "amazon",
           "amazon-team"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Ergo 本期 AA 为 38；更适合与部署需求一起判断。",
+          "strength": "Bedrock 提供接入多家模型的基础设施，Ergo 提供自己的开放权重方向。",
+          "tradeoff": "Ergo 是文本模型，不能直接读截图；买云平台和选基础模型也是两件事。",
+          "sourceIds": [
+            "amazon",
+            "aa"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "amazon"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     },
     {
@@ -1149,12 +2022,26 @@
         {
           "name": "North",
           "kind": "工作平台",
-          "description": "企业工作与检索"
+          "description": "企业工作与检索",
+          "assessment": "面向公司内部资料与工作流，比泛用聊天更贴近企业需求。",
+          "tradeoff": "接入资料质量和访问权限，往往比模型名更影响成效。",
+          "sourceIds": [
+            "cohere",
+            "cohere-company"
+          ],
+          "checkedAt": "2026-12-10"
         },
         {
           "name": "Model Vault",
           "kind": "部署服务",
-          "description": "企业模型部署"
+          "description": "企业模型部署",
+          "assessment": "有隔离推理与数据控制要求时，值得认真评估。",
+          "tradeoff": "增加了控制权，也需要核对容量、运维和合同条件。",
+          "sourceIds": [
+            "cohere",
+            "cohere-company"
+          ],
+          "checkedAt": "2026-12-10"
         }
       ],
       "sourceIds": [
@@ -1163,23 +2050,51 @@
       "profile": {
         "type": "独立研究机构",
         "intro": "加拿大 AI 公司，面向企业开发基础模型、检索组件及工作平台。",
-        "assessment": "企业检索、多语言和部署控制是特色。Command、Embed、Rerank 分别承担生成、向量表示和排序任务。",
+        "assessment": "偏企业资料与私有部署，不靠聊天热度取胜。",
         "people": [
           {
             "name": "Aidan Gomez",
-            "role": "联合创始人、CEO"
+            "role": "联合创始人、CEO",
+            "bio": "Cohere 联合创始人，早年在 Google Brain 研究 AI，之后推动面向企业的语言模型与部署产品。",
+            "x": "https://x.com/aidangomez",
+            "sourceIds": [
+              "aidan-bio",
+              "person-aidangomez"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Nick Frosst",
-            "role": "联合创始人"
+            "role": "联合创始人",
+            "bio": "Cohere 联合创始人，参与公司的模型研究与企业 AI 路线建设。",
+            "x": null,
+            "sourceIds": [
+              "cohere",
+              "cohere-company"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Ivan Zhang",
-            "role": "联合创始人"
+            "role": "联合创始人",
+            "bio": "Cohere 联合创始人，参与公司的工程与产品建设，让模型可以被企业实际接入使用。",
+            "x": null,
+            "sourceIds": [
+              "cohere",
+              "cohere-company"
+            ],
+            "checkedAt": "2026-12-10"
           },
           {
             "name": "Joelle Pineau",
-            "role": "首席 AI 官"
+            "role": "首席 AI 官",
+            "bio": "机器学习研究者，作为 Cohere 首席 AI 官领导 AI 研究与技术方向。",
+            "x": null,
+            "sourceIds": [
+              "cohere",
+              "cohere-company"
+            ],
+            "checkedAt": "2026-12-10"
           }
         ],
         "series": [
@@ -1205,7 +2120,28 @@
           "cohere",
           "cohere-company"
         ],
-        "checkedAt": "2026-12-10"
+        "checkedAt": "2026-12-10",
+        "review": {
+          "standing": "Command A+ 本期缺少同口径独立分数；企业适用性需要拿自己的资料测试。",
+          "strength": "多语言、检索和企业部署构成清楚的产品路线，适合公司内部知识工作。",
+          "tradeoff": "上下文与部署条款要逐项核对；不要把企业定位自动等同于回答更可靠。",
+          "sourceIds": [
+            "cohere",
+            "cohere-company"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "roadmap": {
+          "status": "unannounced",
+          "name": null,
+          "window": null,
+          "note": "本期核对的官方资料中，未见下一代型号及发布日期。",
+          "sourceIds": [
+            "cohere"
+          ],
+          "checkedAt": "2026-12-10"
+        },
+        "milestones": []
       }
     }
   ],
@@ -1217,7 +2153,7 @@
       "family": "GPT",
       "tagline": "复杂推理与专业任务",
       "summary": "官方定位：面向困难项目、代码与专业工作。",
-      "assessment": "适合先攻克难题，再评估是否值得投入更多推理时间。",
+      "assessment": "难项目值得上 Astra，简单任务先不必。它在本期 AA 与 Neon 同分，旗舰能力很强，但不是每张榜都第一。",
       "caution": "最高推理档的评测耗时不能代表日常对话速度。",
       "scenarios": [
         "coding",
@@ -1241,9 +2177,16 @@
         },
         {
           "token": "Astra",
-          "meaning": "复杂推理与专业任务"
+          "meaning": "字面意象为星辰；在这一代承担困难项目与高能力任务。"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai",
+        "openai-releases",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gpt-62-sol",
@@ -1252,7 +2195,7 @@
       "family": "GPT",
       "tagline": "编程与日常任务",
       "summary": "官方定位：兼顾日常编码、任务执行与规模化使用。",
-      "assessment": "可以作为日常起点，再用真实任务与 Astra 比较。",
+      "assessment": "我会把它放在日常工作的优先试用位。本期 AA 为 57、任务成本约为 Astra 的四分之一，适合先看“够不够用”。",
       "caution": "模型能力还会受到工具、推理档位和应用配置影响。",
       "scenarios": [
         "coding",
@@ -1275,9 +2218,15 @@
         },
         {
           "token": "Sol",
-          "meaning": "编程与日常任务"
+          "meaning": "字面义为太阳；日常通用工作取向。"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai",
+        "openai-releases",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gpt-61-terra",
@@ -1286,7 +2235,7 @@
       "family": "GPT",
       "tagline": "视觉理解与电脑操作",
       "summary": "官方定位：视觉推理、电脑使用和自然写作。",
-      "assessment": "有截图、界面操作需求时值得纳入候选。",
+      "assessment": "有截图和界面操作需求时值得选。它的卖点是任务定位，不是版本号比 6.2 小就一定过时。",
       "caution": "模型能理解界面，不等于所有产品入口都已接入电脑工具。",
       "scenarios": [
         "vision",
@@ -1309,9 +2258,15 @@
         },
         {
           "token": "Terra",
-          "meaning": "视觉理解与电脑操作"
+          "meaning": "字面义为大地；这一型号重点面向电脑与界面任务。"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gpt-6-luna",
@@ -1320,7 +2275,7 @@
       "family": "GPT",
       "tagline": "高频与批量任务",
       "summary": "官方定位：面向高频、聚焦任务的高效型号。",
-      "assessment": "大量简单任务可先考虑这一档，再检查复杂任务成功率。",
+      "assessment": "大量简单任务可以先试，复杂任务别硬撑。少花一次推理的钱，可能被反复重试抵消。",
       "caution": "高效定位不等于所有任务都更便宜，需计算重试成本。",
       "scenarios": [
         "writing",
@@ -1342,9 +2297,13 @@
         },
         {
           "token": "Luna",
-          "meaning": "高频与批量任务"
+          "meaning": "字面义为月亮；效率与轻量任务取向。"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gpt-image-26",
@@ -1353,7 +2312,7 @@
       "family": "GPT Image",
       "tagline": "图像生成与精细编辑",
       "summary": "官方将它列为细节创作与编辑模型。",
-      "assessment": "适合按同一份视觉需求比较生成与编辑效果。",
+      "assessment": "适合与 Nano Banana 做同题图片编辑对比。是否好用，看它能不能保住你不想改的部分。",
       "caution": "图像模型不参与通用语言模型指数排名。",
       "scenarios": [
         "creative"
@@ -1380,7 +2339,11 @@
           "token": "Sunburst",
           "meaning": "型号名"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gpt-oss",
@@ -1389,7 +2352,7 @@
       "family": "gpt-oss",
       "tagline": "可自行部署的 GPT 分支",
       "summary": "官方以 Apache 2.0 许可提供开放权重。",
-      "assessment": "需要控制部署环境时，可与其他开放权重模型比较。",
+      "assessment": "想自己控制部署的 OpenAI 路线。价值在开放权重与可控性，不应当作 Astra 的本地平替。",
       "caution": "部署资源与推理设置会影响实际体验。",
       "scenarios": [
         "deploy",
@@ -1413,7 +2376,11 @@
           "token": "120b",
           "meaning": "参数规模标记"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "openai"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "fable-52",
@@ -1422,7 +2389,7 @@
       "family": "Claude",
       "tagline": "困难、开放式技术工作",
       "summary": "官方定位：复杂技术任务；与 Mythos 5.2 使用相同底层模型。",
-      "assessment": "独立综合榜表现突出，但要同时看任务耗时和成本。",
+      "assessment": "本期收录榜单的高分选手，适合真的难题。日常小事直接上 Max 可能花更多钱、等更久。",
       "caution": "独立榜单配置为 Max / Default Fallback，不能直接外推到全部档位。",
       "scenarios": [
         "coding",
@@ -1452,7 +2419,13 @@
           "token": "5.2",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "anthropic",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "mythos-52",
@@ -1461,7 +2434,7 @@
       "family": "Claude",
       "tagline": "可信访问计划中的配置",
       "summary": "与 Fable 5.2 使用相同底层模型，面向通过网络安全或生命科学验证计划的机构。",
-      "assessment": "先理解访问资格与应用边界，再比较适用性。",
+      "assessment": "先看你是否有资格使用。它与 Fable 共用底层模型，区别重在防护和访问范围，不是名字听起来更强就另高一档。",
       "caution": "受限访问；不能直接拿 Fable 的榜单分数当作 Mythos 分数。",
       "scenarios": [
         "research",
@@ -1491,7 +2464,11 @@
           "token": "5.2",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "anthropic"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "opus-55",
@@ -1500,7 +2477,7 @@
       "family": "Claude",
       "tagline": "日常复杂工作主力",
       "summary": "Anthropic 建议多数编程与知识工作先从 Opus 5.5 开始。",
-      "assessment": "适合需要较强能力、又不总是最困难任务的日常工作。",
+      "assessment": "Claude 里偏重能力的日常主力，适合还没难到需要 Fable 的工作。价格与耗时依然要算。",
       "caution": "这是厂商的使用定位，并非每项任务的最优结论。",
       "scenarios": [
         "coding",
@@ -1529,7 +2506,13 @@
           "token": "5.5",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "anthropic",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "sonnet-55",
@@ -1538,7 +2521,7 @@
       "family": "Claude",
       "tagline": "Claude 家族的另一档选择",
       "summary": "官方将 Sonnet 5.5 列为 Opus 以下的可选档位。",
-      "assessment": "结合实际任务成功率、耗时和账单选档。",
+      "assessment": "适合通用工作，但不能默认“低一档就一定更划算”。本期高推理配置的 AA 任务成本接近 Opus。",
       "caution": "低一档的型号不保证在所有评测配置下都更快或更便宜。",
       "scenarios": [
         "coding",
@@ -1566,7 +2549,13 @@
           "token": "5.5",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "anthropic",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "haiku-55",
@@ -1575,7 +2564,7 @@
       "family": "Claude",
       "tagline": "轻量任务与协作分工",
       "summary": "官方将 Haiku 5.5 列为家族中的轻量选择。",
-      "assessment": "适合拆分后的简单子任务，复杂任务另选更强型号。",
+      "assessment": "大量简单子任务值得优先试。本期 AA 任务成本较低，代价是复杂问题的能力上限也低一些。",
       "caution": "轻量定位和最高推理档的耗时是两回事。",
       "scenarios": [
         "writing",
@@ -1603,7 +2592,12 @@
           "token": "5.5",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "anthropic",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gemini-neon",
@@ -1612,7 +2606,7 @@
       "family": "Gemini",
       "tagline": "复杂工作中的深度与效率",
       "summary": "模型卡定位：复杂编码、分析推理与企业工作流。",
-      "assessment": "高频复杂工作可优先与同级模型做任务比较。",
+      "assessment": "可与 Astra 并排试的通用旗舰。本期 AA 同为 62，具体谁更顺手，得由你的任务来决定。",
       "caution": "能处理多模态输入，仍可能产生事实错误。",
       "scenarios": [
         "coding",
@@ -1642,7 +2636,13 @@
           "token": "Neon",
           "meaning": "型号名"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "neon",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gemini-carbon",
@@ -1651,7 +2651,7 @@
       "family": "Gemini",
       "tagline": "长流程与困难项目",
       "summary": "Google 将 Carbon 定位于困难、长周期的任务。",
-      "assessment": "把较长工程和研究任务列入你的对照样本。",
+      "assessment": "长工程和研究任务值得试。本期 Agent Arena 略高于 Neon，但小幅分差不足以证明处处更强。",
       "caution": "长上下文不保证信息始终被准确使用。",
       "scenarios": [
         "coding",
@@ -1681,7 +2681,14 @@
           "token": "Carbon",
           "meaning": "型号名"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "neon",
+        "google-cards",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "gemini-hydrogen",
@@ -1690,7 +2697,7 @@
       "family": "Gemini",
       "tagline": "偏向日常执行",
       "summary": "Google 将 Hydrogen 定位于快速的日常任务执行。",
-      "assessment": "日常多模态工作可以从这一档试起。",
+      "assessment": "想兼顾多模态和日常效率，可以从这一档起步。最高推理档的账单并不等于平时聊天成本。",
       "caution": "速度与质量取决于所选推理档位。",
       "scenarios": [
         "writing",
@@ -1720,7 +2727,14 @@
           "token": "Hydrogen",
           "meaning": "型号名"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "neon",
+        "google-cards",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "nano-banana-3",
@@ -1729,18 +2743,19 @@
       "family": "Nano Banana",
       "tagline": "图像创作与控制",
       "summary": "Google 的图像生成和编辑模型；模型卡于 12 月 8 日更新。",
-      "assessment": "适合与其他图像模型用同一参考图和编辑指令对比。",
-      "caution": "发布时间与模型卡更新时间应分开理解。",
+      "assessment": "这版最值得看的是“好不好改”：对象级编辑、透明背景和多轮一致性，比只看一张惊艳样图更实用。",
+      "caution": "官方称多轮编辑与角色一致性更好；实际文字与局部修改仍应逐张检查。",
       "scenarios": [
         "creative"
       ],
       "sourceIds": [
         "google",
-        "google-cards"
+        "google-cards",
+        "nano3-release"
       ],
       "weights": "closed",
       "access": "available",
-      "releaseDate": null,
+      "releaseDate": "2026-12-08",
       "context": null,
       "aliases": [],
       "checkedAt": "2026-12-10",
@@ -1753,7 +2768,13 @@
           "token": "3",
           "meaning": "版本"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "google",
+        "google-cards",
+        "nano3-release"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "kimi-k31",
@@ -1762,7 +2783,7 @@
       "family": "Kimi",
       "tagline": "长流程编码与复杂分析",
       "summary": "官方强调编码、3D 创作、研究与复杂智能体任务。",
-      "assessment": "阅读 Kimi 新闻时，先把这条型号与公司名连起来。",
+      "assessment": "研究资料与复杂任务值得试。本期 AA 与 M4 同分，但耗时和任务成本更高，别只看分数选。",
       "caution": "能力介绍是官方定位；实际任务完成率还需独立验证。",
       "scenarios": [
         "coding",
@@ -1792,7 +2813,13 @@
           "token": "K3.1 Pro",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "moonshot",
+        "moonshot-news",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "deepseek-flash",
@@ -1801,7 +2828,7 @@
       "family": "DeepSeek",
       "tagline": "多模态与成本效率",
       "summary": "官方说明该版本改进了任务完成、输出长度和工具协作。",
-      "assessment": "预算敏感的编程工作值得测试，同时留意完整任务成本。",
+      "assessment": "预算与部署可控性优先时值得看。1017 版强调更短输出和完整项目开发，真正省不省仍要算重试。",
       "caution": "API 别名 deepseek-flash 会随官方更新指向新版本。",
       "scenarios": [
         "coding",
@@ -1827,7 +2854,12 @@
           "token": "V4.1 Flash 1017",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "deepseek",
+        "deepseek-release"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "qwen4-max",
@@ -1836,7 +2868,7 @@
       "family": "Qwen",
       "tagline": "视觉与专业工具协作",
       "summary": "官方定位：原生视觉、专业工具使用与长流程执行。",
-      "assessment": "中文工作材料和工具协作可以作为重点试用样本。",
+      "assessment": "中文工作材料和企业工具协作值得试。Max 是服务型号，不能因为 Qwen 有开放模型就把这一版当成可下载。",
       "caution": "Max 的可用方式不能与 Qwen 的开放权重分支混为一谈。",
       "scenarios": [
         "coding",
@@ -1864,7 +2896,12 @@
           "token": "4-Max",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "qwen",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "qwen-image",
@@ -1873,7 +2910,7 @@
       "family": "Qwen Image",
       "tagline": "生成、编辑与透明图像",
       "summary": "官方提供统一图像生成与编辑能力，并发布开放模型。",
-      "assessment": "需要本地部署或可控图像工作流时值得关注。",
+      "assessment": "需要可控的图像生成流程时更有吸引力。先看中文文字、编辑一致性和部署成本是否符合需求。",
       "caution": "具体商用和分发条件仍需查对应模型许可。",
       "scenarios": [
         "creative",
@@ -1897,7 +2934,11 @@
           "token": "Qwen-Image-2.1",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "qwen"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "seed21",
@@ -1906,7 +2947,7 @@
       "family": "Seed",
       "tagline": "生产力与端到端编程",
       "summary": "Seed2.1 家族面向真实工作，包含 Pro 与 Turbo。",
-      "assessment": "可用于比较办公与完整项目交付，而不只看代码片段。",
+      "assessment": "适合拿完整办公或工程任务试，不只比一道代码题。工具接入是否到位很影响最终体验。",
       "caution": "产品里的豆包与 API 型号不一定一一固定对应。",
       "scenarios": [
         "coding",
@@ -1933,7 +2974,11 @@
           "token": "2.1 Pro",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "seed"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "seedance25",
@@ -1942,7 +2987,7 @@
       "family": "Seedance",
       "tagline": "视频叙事与编辑",
       "summary": "官方强调 30 秒叙事、参考控制与视频编辑。",
-      "assessment": "适合有参考素材和叙事节奏要求的视频任务。",
+      "assessment": "偏视频叙事和参考素材驱动的创作。判断好坏要看镜头连贯与可修改性，语言榜分数帮不上忙。",
       "caution": "视频生成与语言推理使用不同评测体系。",
       "scenarios": [
         "creative"
@@ -1965,7 +3010,11 @@
           "token": "2.5",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "seed"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "seedream55",
@@ -1974,7 +3023,7 @@
       "family": "Seedream",
       "tagline": "多模态图像创作",
       "summary": "官方定位于图像生成与更精确的创意执行。",
-      "assessment": "可与 Nano Banana、GPT Image 做同题图像对照。",
+      "assessment": "图像创作值得纳入候选。与其追一张漂亮样图，我更关心文字、人物一致性和第二次修改。",
       "caution": "生成质量应通过构图、文字、编辑一致性分别判断。",
       "scenarios": [
         "creative"
@@ -1997,7 +3046,11 @@
           "token": "5.5",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "seed"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "glm54",
@@ -2006,7 +3059,7 @@
       "family": "GLM",
       "tagline": "视觉、编码与长流程",
       "summary": "官方新旗舰采用循环架构，面向更广泛的工程创作任务。",
-      "assessment": "把视觉输入、代码修改和工具稳定性一起测试。",
+      "assessment": "视觉加代码任务值得一试。先用 API 评估，当前还不能把“计划开放”当成已经可本地部署。",
       "caution": "官方发布页称权重待安全加固后开放；不能标为已开放。",
       "scenarios": [
         "coding",
@@ -2031,7 +3084,12 @@
           "token": "5.4",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "glm",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "minimax-m4",
@@ -2040,7 +3098,7 @@
       "family": "MiniMax M",
       "tagline": "多模态编码与创作",
       "summary": "官方定位：原生多模态、长流程编码与创意任务。",
-      "assessment": "可把完整网站、3D 工程等作为对照任务。",
+      "assessment": "本期很值得试的国产旗舰：AA 与 Kimi Pro 同分，任务成本更低。还没开放权重是眼下的实际限制。",
       "caution": "官方有开放权重计划；本期尚不据此标为已开放。",
       "scenarios": [
         "coding",
@@ -2065,7 +3123,13 @@
           "token": "4",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "minimax",
+        "aa",
+        "arena"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "minimax-h3",
@@ -2074,7 +3138,7 @@
       "family": "MiniMax H",
       "tagline": "视频创作分支",
       "summary": "MiniMax 将 H3 列为视频方向旗舰。",
-      "assessment": "读到海螺相关消息时，可沿 H 系列查找具体模型。",
+      "assessment": "做视频时该看的型号，和 M4 分工不同。本期没有录入可比独立视频分数，效果需要同素材比较。",
       "caution": "这一条是产品定位；本期未录入可比的独立视频分数。",
       "scenarios": [
         "creative"
@@ -2097,7 +3161,11 @@
           "token": "3",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "minimax-models"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "hy4",
@@ -2106,7 +3174,7 @@
       "family": "混元 Hy",
       "tagline": "办公、编码与产品协作",
       "summary": "腾讯将 Hy4 用于真实生产力与模型、产品协同。",
-      "assessment": "优先在你常用的工作流里比较交付质量。",
+      "assessment": "如果工作已经围绕腾讯工具，可以优先试接入体验。单看本期 AA，与最前沿型号仍有差距。",
       "caution": "厂商的发布时排名与今天的独立榜单不是同一快照。",
       "scenarios": [
         "coding",
@@ -2131,7 +3199,12 @@
           "token": "Tencent Hy4",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "tencent",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "hy4-flash",
@@ -2140,7 +3213,7 @@
       "family": "混元 Hy",
       "tagline": "多模态日常工作",
       "summary": "官方强调更低成本、多模态输入与长上下文。",
-      "assessment": "批量日常任务可作为候选，仍需观察重试次数。",
+      "assessment": "适合先试大批量轻任务。别把限时免费当作长期成本，也要把失败重做算进去。",
       "caution": "限时免费活动不代表长期免费。",
       "scenarios": [
         "writing",
@@ -2165,7 +3238,11 @@
           "token": "Tencent Hy4 flash",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "tencent-flash"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "muse-wonder",
@@ -2174,7 +3251,7 @@
       "family": "Muse",
       "tagline": "长时间运行的智能体",
       "summary": "Meta 官方强调代码、电脑操作和多步骤执行。",
-      "assessment": "适合把真实长任务拆成可验收结果进行比较。",
+      "assessment": "长任务可以纳入候选，本期 AA 为 50。先验收真实结果，也别预设它会像 Llama 一样开放。",
       "caution": "Llama 的开放策略不能自动套用到 Muse。",
       "scenarios": [
         "coding",
@@ -2199,7 +3276,12 @@
           "token": "Wonder Full",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "meta",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "mistral-large4",
@@ -2208,7 +3290,7 @@
       "family": "Mistral",
       "tagline": "开放权重的工程模型",
       "summary": "官方已发布 Le Chonk 权重，支持编码与多模态任务。",
-      "assessment": "需要自主部署时，结合部署资源与许可选择。",
+      "assessment": "更适合有自主部署需求的人。你买到的是控制权与部署选择，同时也接下硬件和维护成本。",
       "caution": "它使用专门的开放权重许可，部分服务商用途另有条件。",
       "scenarios": [
         "coding",
@@ -2236,7 +3318,11 @@
           "token": "Large 4",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "mistral"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "grok47",
@@ -2245,7 +3331,7 @@
       "family": "Grok",
       "tagline": "编码、工具调用与知识工作",
       "summary": "官方模型文档列出推理、结构化输出与工具调用能力。",
-      "assessment": "可用于同一工程任务的交叉检查。",
+      "assessment": "可作为交叉验证的另一个选手。本期 AA 不是领先档，实时信息体验还要看搜索工具接得怎么样。",
       "caution": "X 搜索等产品能力需要工具接入，不是模型天然实时知道。",
       "scenarios": [
         "coding",
@@ -2270,7 +3356,12 @@
           "token": "4.7",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "grok",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "ernie55",
@@ -2279,7 +3370,7 @@
       "family": "ERNIE",
       "tagline": "预览中的工作与创作模型",
       "summary": "官方研究目录列出编码、3D、知识工作与内容创作方向。",
-      "assessment": "先作为跟踪对象，记录预览阶段的限制和后续正式版。",
+      "assessment": "目前适合作为预览版跟踪，先做小范围试用。没有可比独立成绩，就不凭发布标题给它排座次。",
       "caution": "Preview 表示预览版本；本期不补造独立分数。",
       "scenarios": [
         "coding",
@@ -2306,7 +3397,11 @@
           "token": "5.5 Flash Preview",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "baidu"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "step5",
@@ -2315,7 +3410,7 @@
       "family": "Step",
       "tagline": "日常工作与任务效率",
       "summary": "官方强调真实工作、设计创作与更高输出效率。",
-      "assessment": "把完成一个任务需要的时间和费用一起比较。",
+      "assessment": "适合重视完整任务效率的人，本期 AA 耗时相对短。是否划算仍取决于成功率，不能只算每次调用。",
       "caution": "厂商对上一代的效率提升不能直接换算为你的账单降幅。",
       "scenarios": [
         "coding",
@@ -2340,7 +3435,12 @@
           "token": "5",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "step",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "mimo26",
@@ -2349,7 +3449,7 @@
       "family": "MiMo",
       "tagline": "多模态与工具工作流",
       "summary": "官方已更新 V2.6 检查点以缓解工具调用重复问题。",
-      "assessment": "关注真实工具调用稳定性，而不只关注榜单。",
+      "assessment": "我更关注它如何修工具重复调用，而不只看宣传性能。评估时务必记下是否为 MOPD 更新权重。",
       "caution": "需要区分最初发布版与带 MOPD 后缀的更新权重。",
       "scenarios": [
         "coding",
@@ -2377,7 +3477,12 @@
           "token": "V2.6 Pro",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "mimo",
+        "mimo-update"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "ergo",
@@ -2386,7 +3491,7 @@
       "family": "Ergo",
       "tagline": "开放权重的代码与智能体",
       "summary": "官方模型卡定位于软件工程与多步骤专业工作。",
-      "assessment": "需要自主部署或 AWS 集成时可纳入候选。",
+      "assessment": "想自主部署文本模型，或已在 AWS 体系，可以试。它不支持直接读图，别拿截图任务考它。",
       "caution": "仅文本输入、文本输出，不能直接读取截图。",
       "scenarios": [
         "coding",
@@ -2411,7 +3516,12 @@
           "token": "Amazon",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "amazon",
+        "aa"
+      ],
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "command-a-plus",
@@ -2420,7 +3530,7 @@
       "family": "Command",
       "tagline": "多语言与企业部署",
       "summary": "官方提供视觉、推理、工具调用与 48 种语言支持。",
-      "assessment": "多语言企业材料、私有部署是值得重点测试的方向。",
+      "assessment": "偏企业多语言与私有部署的务实选项。是否适合你的知识库，要看真实检索和引用效果。",
       "caution": "128K 上下文应与实际文档长度一起评估。",
       "scenarios": [
         "writing",
@@ -2445,7 +3555,11 @@
           "token": "A+",
           "meaning": "版本 / 型号标识"
         }
-      ]
+      ],
+      "reviewSourceIds": [
+        "cohere"
+      ],
+      "reviewedAt": "2026-12-10"
     }
   ],
   "evaluations": [
@@ -3027,6 +4141,132 @@
       "url": "https://cohere.com/about",
       "kind": "official",
       "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "openai-62",
+      "label": "OpenAI · GPT-6.2 Astra / Sol 发布说明",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "nano3-release",
+      "label": "Google · Nano Banana 3 发布说明",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "banana-name",
+      "label": "Google · Nano Banana 名字的由来",
+      "url": "https://blog.google/products-and-platforms/products/gemini/how-nano-banana-got-its-name/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "gemini-name",
+      "label": "Google · Gemini 的命名故事",
+      "url": "https://blog.google/innovation-and-ai/products/google-gemini-ai-name-meaning/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "anthropic-leadership",
+      "label": "Anthropic · 领导团队与人物介绍",
+      "url": "https://www.anthropic.com/company/leadership",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "dario-bio",
+      "label": "Dario Amodei · 个人介绍",
+      "url": "https://darioamodei.com/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "aidan-bio",
+      "label": "Aidan Gomez · 个人主页",
+      "url": "https://gom.ai/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "abbeel-bio",
+      "label": "UC Berkeley · Pieter Abbeel",
+      "url": "https://vcresearch.berkeley.edu/faculty/pieter-abbeel",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "anthropic-scaling",
+      "label": "Anthropic · Jared Kaplan 谈能力测量与发展节奏",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "ai-news",
+      "label": "Latent Space · AI News",
+      "url": "https://latent.space/news/",
+      "kind": "curation",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "simon",
+      "label": "Simon Willison · 模型发布与实测",
+      "url": "https://simonwillison.net/",
+      "kind": "curation",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "person-sama",
+      "label": "Sam Altman · 公开账号",
+      "url": "https://x.com/sama/with_replies?lang=en",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "person-gdb",
+      "label": "Greg Brockman · 公开账号",
+      "url": "https://x.com/gdb/with_replies",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "person-koraykv",
+      "label": "Koray Kavukcuoglu · 公开账号",
+      "url": "https://x.com/koraykv/with_replies",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "person-demishassabis",
+      "label": "Demis Hassabis · 公开账号",
+      "url": "https://x.com/demishassabis/with_replies?lang=en",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "person-aidangomez",
+      "label": "Aidan Gomez · 公开账号",
+      "url": "https://gom.ai/",
+      "kind": "official",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "ai-news-nano3",
+      "label": "AI News · Nano Banana 3 讨论汇总",
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+      "kind": "curation",
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "ai-news-gpt62",
+      "label": "AI News · GPT-6.2 的发布与不同反馈",
+      "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+      "kind": "curation",
+      "checkedAt": "2026-12-10"
     }
   ],
   "scenarios": [
@@ -3117,6 +4357,11 @@
   "updateLog": [
     {
       "date": "2026-12-10",
+      "title": "加入观点、版本对比与精选资讯",
+      "details": "公司资料统一为同一入口；补充人物简介、已核实的 X 账号、命名故事、带日期的编辑评价和有来源的后续计划。按正式发布文章补全 Nano Banana 3 发布日期。"
+    },
+    {
+      "date": "2026-12-10",
       "title": "补充公司档案与模型命名",
       "details": "增加官方概况、编辑判断、已核对的代表人物、产品与系列关系；评测仍使用 12 月 10 日快照。"
     },
@@ -3124,6 +4369,304 @@
       "date": "2026-12-10",
       "title": "建立第一期模型图鉴",
       "details": "核对公司与型号归属、代表模型定位及两个独立榜单快照。首期没有可比的历史涨跌。"
+    }
+  ],
+  "nameStories": [
+    {
+      "id": "gemini-twins",
+      "companyId": "google",
+      "seriesNames": [
+        "Gemini"
+      ],
+      "title": "Gemini：两支团队，一次登月式工程",
+      "body": "Google 官方解释，Gemini 在拉丁语里是“双胞胎”：既呼应 DeepMind 与 Google Brain 的合并，也致敬阿波罗计划前的 Gemini 航天计划。最早考虑过的项目名其实是 Titan。",
+      "sourceIds": [
+        "gemini-name"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "banana-nicknames",
+      "companyId": "google",
+      "seriesNames": [
+        "Nano Banana"
+      ],
+      "title": "Nano Banana：凌晨两点半拼出来的昵称",
+      "body": "为匿名评测临时起代号时，产品经理 Naina Raisinghani 把朋友给她的两个昵称 Nano 与 Naina Banana 拼在了一起。后来名字走红，代号成了品牌。它最初对应的正式型号是 Gemini 2.5 Flash Image。",
+      "sourceIds": [
+        "banana-name"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "moonshot-name",
+      "companyId": "moonshot",
+      "seriesNames": [
+        "Kimi"
+      ],
+      "title": "月之暗面：公司名说的是探索未知",
+      "body": "月之暗面的官方介绍把名字与探索人类视线之外的未知联系起来，英文公司名是 Moonshot AI。Kimi 则是旗下产品与模型品牌：看到这两个名字，先把“研究机构”和“产品家族”分开。",
+      "sourceIds": [
+        "moonshot-company"
+      ],
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "releases": [
+    {
+      "id": "gpt-62",
+      "companyId": "openai",
+      "date": "2026-11-17",
+      "title": "GPT-6.2 Astra / Sol",
+      "previous": "GPT-6 Astra / GPT-6.1 Sol",
+      "improvements": [
+        "官方称文档遵循模板、复杂代码修改与视觉设计更好，完成困难任务所需输出 token 更少。",
+        "Astra 的 API 输入、输出单价较 GPT-6 Astra 降低 20%；Sol 保持 6.1 Sol 的单价。"
+      ],
+      "takeaway": "值得回测的是同一任务的交付质量与总费用，而不只是新版本分数。",
+      "sourceIds": [
+        "openai-62"
+      ],
+      "modelIds": [
+        "gpt-62-astra",
+        "gpt-62-sol"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "fable-52",
+      "companyId": "anthropic",
+      "date": "2026-11-09",
+      "title": "Fable / Mythos 5.2",
+      "previous": "Fable / Mythos 5.1",
+      "improvements": [
+        "官方报告编码、推理与视觉能力提升，表达更清楚。",
+        "输出生成速度最高提高 30%，标准 API 输入 / 输出价格降到每百万 token 8 / 40 美元。",
+        "新增可选快速模式；更快，但单价也更高。"
+      ],
+      "takeaway": "能力与效率都在改，但高推理档长任务的总账单仍可能很高。",
+      "sourceIds": [
+        "anthropic"
+      ],
+      "modelIds": [
+        "fable-52",
+        "mythos-52"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "nano3",
+      "companyId": "google",
+      "date": "2026-12-08",
+      "title": "Nano Banana 3",
+      "previous": "前代 Nano Banana 图像模型",
+      "improvements": [
+        "强化对象级编辑与分层控制，支持透明背景。",
+        "官方称角色一致性和多轮编辑更稳，并支持最高 8K 放大。"
+      ],
+      "takeaway": "真正有用的变化是反复修改时能保住其余画面；8K 放大不等于原生 8K 生成。",
+      "sourceIds": [
+        "nano3-release"
+      ],
+      "modelIds": [
+        "nano-banana-3"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "m4",
+      "companyId": "minimax",
+      "date": "2026-12-03",
+      "title": "MiniMax M4",
+      "previous": "M3 系列（技术架构迭代）",
+      "improvements": [
+        "原生多模态、百万 token 上下文，重点展示长程工程与代码创作。",
+        "官方报告新稀疏注意力与 KV 缓存系统降低显存负担；这些是系统层结果，不等于用户任务统一提速。"
+      ],
+      "takeaway": "可以先用 API 试长工程；模型权重仍在等待安全评估完成。",
+      "sourceIds": [
+        "minimax"
+      ],
+      "modelIds": [
+        "minimax-m4"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "deepseek-1017",
+      "companyId": "deepseek",
+      "date": "2026-10-17",
+      "title": "V4.1 Flash 1017",
+      "previous": "V4.1 Flash",
+      "improvements": [
+        "官方称基准表现更好、完成任务更快、输出更短。",
+        "强化从零构建游戏、3D 等完整项目，配套 Harness 也需更新。"
+      ],
+      "takeaway": "这是“同样任务少花一些”的迭代方向；API 别名会变，评测要记完整后缀。",
+      "sourceIds": [
+        "deepseek-release"
+      ],
+      "modelIds": [
+        "deepseek-flash"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "mimo-mopd",
+      "companyId": "xiaomi",
+      "date": "2026-09-27",
+      "title": "MiMo-V2.6 工具调用修复",
+      "previous": "MiMo-V2.6 初始 RL 版本",
+      "improvements": [
+        "官方定位到重复发起相同工具调用的问题：消耗时间与上下文，却没有推进任务。",
+        "用 MOPD 训练与更新权重缓解该问题；需要区分原版与更新版。"
+      ],
+      "takeaway": "智能体升级不只看解题分数，减少无效动作也能显著改善使用体验。",
+      "sourceIds": [
+        "mimo-update"
+      ],
+      "modelIds": [
+        "mimo26"
+      ],
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "news": [
+    {
+      "id": "nano3-control",
+      "companyId": "google",
+      "date": "2026-12-08",
+      "kind": "release",
+      "title": "Nano Banana 3：这次重点是“改得准”",
+      "summary": "对象级编辑、透明背景和多轮一致性进入新版。对需要反复修改的创作，比单张样图更值得关注。",
+      "takeaway": "我会先用一张复杂参考图测试：只改一个对象，看看其余细节能不能保住。",
+      "releaseId": "nano3",
+      "modelIds": [
+        "nano-banana-3"
+      ],
+      "sourceIds": [
+        "nano3-release"
+      ],
+      "discussionSourceIds": [
+        "ai-news-nano3"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "minimax-open-day",
+      "companyId": "minimax",
+      "date": "2026-12-07",
+      "kind": "product",
+      "title": "MiniMax 公开复盘 M4 背后的研发调整",
+      "summary": "Open Day 把焦点从模型演示延伸到研发过程。M4 已提供服务，权重仍处于开放计划阶段。",
+      "takeaway": "对开发者更有用的追踪点，是模型在真实工程里的稳定性，以及权重何时真正能下载。",
+      "releaseId": "m4",
+      "modelIds": [
+        "minimax-m4"
+      ],
+      "sourceIds": [
+        "minimax-update",
+        "minimax"
+      ],
+      "discussionSourceIds": [],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "anthropic-progress",
+      "companyId": "anthropic",
+      "date": "2026-12-04",
+      "kind": "research",
+      "title": "模型进步怎么量？Anthropic 公布预训练损失曲线",
+      "summary": "Jared Kaplan 讨论只看预训练损失的局限：强化学习和真实能力变化，也需要单独衡量。",
+      "takeaway": "这提醒我，单一榜单很方便，但不足以解释一代模型到底进步了什么。",
+      "releaseId": null,
+      "modelIds": [],
+      "sourceIds": [
+        "anthropic-scaling"
+      ],
+      "discussionSourceIds": [],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "minimax-m4-launch",
+      "companyId": "minimax",
+      "date": "2026-12-03",
+      "kind": "release",
+      "title": "M4 发布：长程工程与成本值得一起看",
+      "summary": "新旗舰强调原生多模态与复杂工程。AA 本期指数与 Kimi Pro 同为 47，任务成本更低。",
+      "takeaway": "能力、费用和开放状态要分开看；“计划开放”现在还不能用于本地部署。",
+      "releaseId": "m4",
+      "modelIds": [
+        "minimax-m4"
+      ],
+      "sourceIds": [
+        "minimax",
+        "aa"
+      ],
+      "discussionSourceIds": [],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "openai-62-launch",
+      "companyId": "openai",
+      "date": "2026-11-17",
+      "kind": "release",
+      "title": "GPT-6.2：更好的成品，更少的输出 token",
+      "summary": "Astra 继续偏难项目，Sol 偏日常工作；官方同时强调文档、代码和任务效率的改进。",
+      "takeaway": "老用户最值得做的是用旧任务回测。单价下降是确定变化，是否更合你的习惯还要试。",
+      "releaseId": "gpt-62",
+      "modelIds": [
+        "gpt-62-astra",
+        "gpt-62-sol"
+      ],
+      "sourceIds": [
+        "openai-62"
+      ],
+      "discussionSourceIds": [
+        "ai-news-gpt62"
+      ],
+      "checkedAt": "2026-12-10"
+    },
+    {
+      "id": "fable-52-launch",
+      "companyId": "anthropic",
+      "date": "2026-11-09",
+      "kind": "release",
+      "title": "Fable / Mythos 5.2：升级，也继续分级开放",
+      "summary": "官方报告能力与输出速度提升。两个名字共用底层模型，访问条件和安全防护不同。",
+      "takeaway": "大多数人先看 Fable；Mythos 的重点是资格和应用范围，不应直接套用 Fable 的榜单成绩。",
+      "releaseId": "fable-52",
+      "modelIds": [
+        "fable-52",
+        "mythos-52"
+      ],
+      "sourceIds": [
+        "anthropic"
+      ],
+      "discussionSourceIds": [],
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "readingDesk": [
+    {
+      "sourceId": "ai-news",
+      "focus": "发布与社区讨论",
+      "note": "AI News 日报，适合找线索；具体结论回到原始发布。"
+    },
+    {
+      "sourceId": "simon",
+      "focus": "开发者实测",
+      "note": "看可复现的小实验、模型行为与使用限制。"
+    },
+    {
+      "sourceId": "aa",
+      "focus": "能力、速度、费用",
+      "note": "比较具体配置，适合判断能力与成本的取舍。"
+    },
+    {
+      "sourceId": "arena",
+      "focus": "偏好与智能体评测",
+      "note": "看对应赛道及测试方法，不把不同指标混排。"
     }
   ]
 }
