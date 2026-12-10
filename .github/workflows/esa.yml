@@ -1,0 +1,76 @@
+name: Prepare ESA Pages site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esa-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.14.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+        env:
+          YIDA_BASE_PATH: /
+      - run: |
+          mkdir -p ../esa-output
+          cp deploy/esa.jsonc ../esa-output/
+          mv dist ../esa-output/public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esa-output
+          path: esa-output/
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: esa-output
+          path: ${{ runner.temp }}/esa-output
+      - name: Update the ESA hosting branch
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/esa-site > /dev/null; then
+            git fetch --depth=1 origin refs/heads/esa-site:refs/heads/esa-site
+            git switch esa-site
+          else
+            test "$?" -eq 2
+            git switch --orphan esa-site
+          fi
+          rsync -a --delete --exclude=.git "$RUNNER_TEMP/esa-output/" ./
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish ESA site from ${GITHUB_SHA}"
+            git push origin HEAD:refs/heads/esa-site
+          fi

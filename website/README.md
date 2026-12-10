@@ -31,6 +31,12 @@ pnpm dev
 
 [线上学习首页](https://sma-yida.github.io/yidalearning/)沿用本机布局。公开站的复习记录、随记和订阅保存在访客自己的浏览器。本机学习区仍能将复习日期写回 Markdown。代码仓库公开，提交到仓库的文件均可被访客读取。
 
+## 阿里云 ESA Pages
+
+在 ESA 导入本仓库，生产分支选 `esa-site`，根目录使用仓库根目录。该分支根目录的 `esa.jsonc` 会跳过安装和构建，并从 `./public` 发布网站。安装命令、构建命令和函数入口均可留空。
+
+日常修改提交到 `main`。`Prepare ESA Pages site` 工作流使用 Node 24 和 Python 3.11 构建根路径版本，更新 `esa-site` 后由 ESA 部署。部署配置的源文件位于 `website/deploy/esa.jsonc`。
+
 ## 专题封面
 
 首个专题的封面由内置 ImageGen 生成，转换为 [WebP](public/images/frontier-research.webp) 后供网站使用。
