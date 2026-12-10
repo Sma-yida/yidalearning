@@ -27,7 +27,7 @@ pnpm dev
 - publication.json 中的 preview 是本机预览的样本。collections 定义专题的封面和阅读顺序，篇目之间的理由取自卡片的「接着读」。
 - 上线前，把确认公开的卡片文件名去掉 .md 后填进 released。一个专题的所有篇目都在名单内时，它才出现在公开站。
 - 在 website 目录运行 `pnpm check` 和 `pnpm build` 检查公开版本。公开构建从 `released` 生成文章与搜索索引，从 `briefs/x/` 生成各期简报。
-- 推送到 GitHub 的 main 后，Pages 工作流安装锁定依赖、检查类型、构建并部署。仓库 Settings → Pages 的发布源选择 GitHub Actions。构建会使用 Pages 当前配置的域名与路径。
+- 推送到 GitHub 的 main 后，Pages 工作流安装锁定依赖、检查类型、构建并部署。工作流将成品同步到 gh-pages 分支，再由 Pages 发布。仓库 Settings → Pages 的发布源使用 gh-pages 的根目录。构建会使用 Pages 当前配置的域名与路径。
 
 [线上学习首页](https://sma-yida.github.io/yidalearning/)沿用本机布局。公开站的复习记录、随记和订阅保存在访客自己的浏览器。本机学习区仍能将复习日期写回 Markdown。代码仓库公开，提交到仓库的文件均可被访客读取。
 
