@@ -33,7 +33,7 @@ pnpm dev
 
 ## 阿里云 ESA Pages
 
-在 ESA 导入本仓库，生产分支选 `esa-site`，根目录使用仓库根目录。该分支根目录的 `esa.jsonc` 会跳过安装和构建，并从 `./public` 发布网站。安装命令、构建命令和函数入口均可留空。
+在 ESA 导入本仓库，生产分支选 `esa-site`，根目录使用仓库根目录。构建命令使用 `npm run build`，静态资源目录使用 `./public`，安装命令与函数入口留空。该分支根目录的 `package.json` 只使用 Node 内置模块检查预构建的网页和数据文件，日志末尾应显示 `Static site ready in ./public`。
 
 日常修改提交到 `main`。`Prepare ESA Pages site` 工作流使用 Node 24 和 Python 3.11 构建根路径版本，更新 `esa-site` 后由 ESA 部署。部署配置的源文件位于 `website/deploy/esa.jsonc`。
 

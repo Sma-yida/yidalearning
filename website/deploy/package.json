@@ -1,0 +1,8 @@
+{
+  "name": "yida-learning-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs = require('node:fs'); for (const file of ['public/index.html', 'public/404.html', 'public/data/library.json', 'public/search-index.json']) fs.accessSync(file); console.log('Static site ready in ./public')\""
+  }
+}

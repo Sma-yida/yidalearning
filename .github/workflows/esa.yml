@@ -38,8 +38,9 @@ jobs:
           YIDA_BASE_PATH: /
       - run: |
           mkdir -p ../esa-output
-          cp deploy/esa.jsonc ../esa-output/
+          cp deploy/esa.jsonc deploy/package.json ../esa-output/
           mv dist ../esa-output/public
+          npm --prefix ../esa-output run build
       - uses: actions/upload-artifact@v4
         with:
           name: esa-output
