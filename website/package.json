@@ -1,0 +1,32 @@
+{
+  "name": "yida-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "node run.mjs preview",
+    "build": "node run.mjs public",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/stix-two-text": "^5.2.0",
+    "astro": "^6.0.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@types/node": "^22",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}

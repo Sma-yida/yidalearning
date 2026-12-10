@@ -1,0 +1,63 @@
+---
+import { sitePath } from '../lib/site-path';
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/stix-two-text/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import { BookOpen } from 'lucide-react';
+import SearchDialog from '../components/SearchDialog';
+import { isPreview } from '../lib/catalog';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'articles' | 'collections' | 'about' | 'learn';
+}
+
+const { title, description = 'Yida 的技术笔记、访谈解读与学习专题。', section = 'articles' } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && !isPreview && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href={sitePath('/mark.png')} />
+    <title>{title ? title + ' · Yida 手记' : 'Yida 手记 · Yida Notes'}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href={sitePath('/')} aria-label="Yida 手记，首页">
+          <span class="brand-mark" aria-hidden="true"><BookOpen size={19} strokeWidth={1.6} /></span>
+          <span><b>Yida</b> 手记</span>
+        </a>
+        <div class="header-right">
+          <nav class="site-nav" aria-label="主导航">
+            <a href={sitePath('/journal/#articles')} aria-current={section === 'articles' ? 'page' : undefined}>文章</a>
+            <a href={sitePath('/collections/')} aria-current={section === 'collections' ? 'page' : undefined}>专题</a>
+            <a class="about-link" href={sitePath('/about/')} aria-current={section === 'about' ? 'page' : undefined}>关于</a>
+          </nav>
+          <SearchDialog local={section === 'learn'} client:load />
+          <a class="workspace-entry" href={sitePath('/learn/')} aria-current={section === 'learn' ? 'page' : undefined}>我的学习</a>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="page-shell footer-inner">
+        <span>© {year} <b>Yida</b></span>
+        <div>
+          {isPreview && <span>本机预览</span>}
+          <a href={sitePath('/about/')}>关于</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

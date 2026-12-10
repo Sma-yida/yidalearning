@@ -1,0 +1,12 @@
+---
+import LearningWorkspace from '../components/LearningWorkspace';
+import PublicHome from '../views/PublicHome.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return ['learn', 'journal'].map((workspace) => ({ params: { workspace } }));
+}
+---
+{Astro.params.workspace === 'journal' ? <PublicHome /> : <SiteLayout title="我的学习" section="learn">
+  <LearningWorkspace client:load />
+</SiteLayout>}

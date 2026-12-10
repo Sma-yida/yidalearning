@@ -1,0 +1,43 @@
+---
+import { sitePath } from '../../lib/site-path';
+import { ArrowRight } from 'lucide-react';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCatalog } from '../../lib/catalog';
+import { articleUrl, type Collection } from '../../lib/library';
+
+export function getStaticPaths() {
+  return getCatalog().collections.map((collection) => ({ params: { id: collection.id }, props: { collection } }));
+}
+
+const { collection } = Astro.props as { collection: Collection };
+const articles = new Map(getCatalog().articles.map((article) => [article.id, article]));
+---
+<SiteLayout title={collection.title} description={collection.description} section="collections">
+  <div class="page-shell collection-detail">
+    <nav class="breadcrumb" aria-label="当前位置"><a href={sitePath('/collections/')}>全部专题</a></nav>
+    <div class="collection-header">
+      <div>
+        <h1>{collection.title}</h1>
+        <p>{collection.description}</p>
+        <a class="primary-action" href={articleUrl(collection.steps[0].id)}>开始阅读 <ArrowRight size={18} aria-hidden="true" /></a>
+      </div>
+      <img src={sitePath(collection.cover)} alt={collection.coverAlt} width="1400" height="788" />
+    </div>
+    <section class="collection-route" aria-labelledby="route-heading">
+      <div class="section-heading"><h2 id="route-heading">阅读顺序</h2><span>{collection.steps.length} 篇文章</span></div>
+      <ol class="route-list">
+        {collection.steps.map((step, index) => (
+          <li>
+            <span class="route-number" aria-hidden="true">{index + 1}</span>
+            <div>
+              <span class="category-label">{step.label}</span>
+              <h3><a href={articleUrl(step.id)}>{articles.get(step.id)?.title}</a></h3>
+              {step.reason && <p>{step.reason}</p>}
+            </div>
+            <a class="route-link" href={articleUrl(step.id)} aria-label={'阅读' + step.label}><ArrowRight size={18} aria-hidden="true" /></a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</SiteLayout>

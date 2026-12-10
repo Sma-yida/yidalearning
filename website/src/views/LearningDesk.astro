@@ -1,0 +1,27 @@
+---
+import { sitePath } from '../lib/site-path';
+import Desk from '../components/desk/Desk';
+import { getCatalog } from '../lib/catalog';
+import { articleSummary } from '../lib/library';
+import '@fontsource/stix-two-text/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/desk.css';
+
+const { articles } = getCatalog();
+const catalog = {
+  articles: articles.map(articleSummary),
+  leadSections: articles[0]?.sections.slice(0, 3).map(({ id, title }) => ({ id, title })) ?? [],
+};
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    {import.meta.env.PUBLIC_LOCAL_DESK && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={sitePath('/mark.png')} />
+    <title>学习首页 · Yida 手记</title>
+  </head>
+  <body><Desk catalog={catalog} client:load /></body>
+</html>

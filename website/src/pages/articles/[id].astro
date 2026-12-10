@@ -1,0 +1,18 @@
+---
+import ArticleReader from '../../components/ArticleReader';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCatalog } from '../../lib/catalog';
+import { articleConnections, nextInCollection, type Article } from '../../lib/library';
+
+export function getStaticPaths() {
+  return getCatalog().articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: Article };
+const library = getCatalog();
+---
+<SiteLayout title={article.title} description={article.summary.slice(0, 155)}>
+  <div class="page-shell">
+    <ArticleReader article={article} {...articleConnections(article, library.articles)} next={nextInCollection(article, library)} client:load />
+  </div>
+</SiteLayout>

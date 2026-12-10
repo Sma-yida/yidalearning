@@ -1,0 +1,21 @@
+---
+import { sitePath } from '../lib/site-path';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { collectionUrl, type Collection } from '../lib/library';
+interface Props { collection: Collection }
+const { collection } = Astro.props;
+---
+<section class="featured" aria-labelledby="featured-title">
+  <div class="featured-copy">
+    <p class="section-label"><BookOpen size={16} aria-hidden="true" /> 精选专题</p>
+    <h2 id="featured-title"><a href={collectionUrl(collection.id)}>{collection.title}</a></h2>
+    <p class="featured-description">{collection.description}</p>
+    <div class="featured-actions">
+      <a class="primary-action" href={collectionUrl(collection.id)}>阅读专题 <ArrowRight size={18} aria-hidden="true" /></a>
+      <span>{collection.steps.length} 篇文章</span>
+    </div>
+  </div>
+  <a class="featured-art" href={collectionUrl(collection.id)} aria-label={'阅读专题：' + collection.title} tabindex="-1">
+    <img src={sitePath(collection.cover)} alt={collection.coverAlt} width="1400" height="788" fetchpriority="high" />
+  </a>
+</section>

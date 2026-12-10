@@ -1,0 +1,14 @@
+---
+import { sitePath } from '../lib/site-path';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="关于" section="about">
+  <div class="page-shell about-page">
+    <div class="page-title"><h1>关于 Yida 手记</h1></div>
+    <div class="prose about-copy">
+      <p>我是 Yida。我在这里记录自己正在弄懂的技术问题，有时从一篇论文开始，有时从一场访谈里的一句话开始。</p>
+      <p>每篇手记尽量回答一个具体的问题，给个能讲清楚的例子，并把可以核对的资料留在出处。遇到放在一起更好理解的问题，我把它们排成专题。</p>
+      <p><a href={sitePath('/#articles')}>浏览文章</a>　<a href={sitePath('/collections/')}>按专题阅读</a></p>
+    </div>
+  </div>
+</SiteLayout>

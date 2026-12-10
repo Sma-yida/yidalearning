@@ -1,0 +1,14 @@
+---
+import Feature from '../../components/Feature.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCatalog } from '../../lib/catalog';
+
+const { collections } = getCatalog();
+---
+<SiteLayout title="专题" section="collections">
+  <div class="page-shell collections-page">
+    <div class="page-title"><h1>专题</h1></div>
+    {collections.map((collection) => <Feature collection={collection} />)}
+    {!collections.length && <p class="empty-state">第一个专题会发布在这里。</p>}
+  </div>
+</SiteLayout>

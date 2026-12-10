@@ -1,0 +1,10 @@
+---
+import { sitePath } from '../lib/site-path';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="页面未找到">
+  <div class="page-shell workspace-state">
+    <h1>这页找不到了</h1>
+    <a href={sitePath('/')}>回到 Yida 手记</a>
+  </div>
+</SiteLayout>

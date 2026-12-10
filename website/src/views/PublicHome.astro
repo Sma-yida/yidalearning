@@ -1,0 +1,27 @@
+---
+import ArticleList from '../components/ArticleList';
+import Feature from '../components/Feature.astro';
+import TopicNav from '../components/TopicNav';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCatalog } from '../lib/catalog';
+import { articleSummary } from '../lib/library';
+
+const { articles, collections } = getCatalog();
+const summaries = articles.map(articleSummary);
+const featured = collections[0];
+---
+<SiteLayout>
+  <div class="page-shell home">
+    <h1 class="site-intro">记录我正在弄懂的技术问题<span>。</span></h1>
+    {featured && <Feature collection={featured} />}
+
+    <section class="home-articles" id="articles" aria-labelledby="articles-heading">
+      <div class="section-heading">
+        <h2 id="articles-heading">文章</h2>
+        {summaries.length > 0 && <span>{summaries.length} 篇手记</span>}
+      </div>
+      {summaries.length > 0 && <TopicNav articles={summaries} />}
+      {summaries.length ? <ArticleList articles={summaries} /> : <p class="empty-state">第一篇手记会发布在这里。</p>}
+    </section>
+  </div>
+</SiteLayout>

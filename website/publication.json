@@ -1,0 +1,44 @@
+{
+  "released": [
+    "recursive-self-improvement-evidence",
+    "recursive-self-improvement",
+    "optical-see-through",
+    "orbital-compute-cooling",
+    "shen-yikang-ai-interview",
+    "pretraining-predictability",
+    "ai-task-latency",
+    "ceo-reinstatement",
+    "content-and-views",
+    "earthquake-warning-time",
+    "football-handball",
+    "interactive-world-model",
+    "investiture-majority",
+    "launch-day-sales",
+    "links-between-notes",
+    "retail-spending-growth"
+  ],
+  "preview": [
+    "recursive-self-improvement-evidence",
+    "recursive-self-improvement",
+    "optical-see-through",
+    "orbital-compute-cooling",
+    "shen-yikang-ai-interview",
+    "pretraining-predictability",
+    "ai-task-latency"
+  ],
+  "collections": [
+    {
+      "id": "frontier-model-research",
+      "title": "从一场访谈读懂前沿模型研发",
+      "description": "从递归自我改进谈到预训练和模型评测，看看一代模型是怎么做出来的。",
+      "cover": "/images/frontier-research.webp",
+      "coverAlt": "深青色光线下的一排排计算服务器",
+      "steps": [
+        { "id": "shen-yikang-ai-interview", "label": "沈驿康访谈" },
+        { "id": "recursive-self-improvement", "label": "递归自我改进" },
+        { "id": "pretraining-predictability", "label": "预训练白盒化" },
+        { "id": "ai-task-latency", "label": "AI 任务效率" }
+      ]
+    }
+  ]
+}
