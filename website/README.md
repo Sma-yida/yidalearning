@@ -42,3 +42,20 @@ pnpm dev
 首个专题的封面由内置 ImageGen 生成，转换为 [WebP](public/images/frontier-research.webp) 后供网站使用。
 
 > Use case: photorealistic-natural. Make one wide landscape editorial feature photograph for Yida Notes, a Chinese independent technical journal. A real high-end AI compute hall seen in exact one-point perspective: long parallel dark teal server racks, worn graphite metal texture, a central aisle with subtle reflected green light, a small number of realistic dim amber status lights along the racks. Refined magazine photography, cinematic but believable, no HDR, low-key muted ink-green palette from near black to desaturated deep forest teal, fine photographic grain, sharply composed with a center vanishing point and a luminous thin cyan-green line in the upper third. Keep it dark but legible and focused. Image will be cropped to 16:9, make important composition stay in the middle 75 percent of height. No people, no text or typography, no logos, no graphic overlays, no watermark, no orange wash, no fantasy elements.
+
+## 模型图鉴
+
+首页的常用参考卡片和侧栏「模型图鉴」都指向 `/models/`。默认看公司与模型关系，可以切换模型目录、独立评测与使用场景；点击型号打开档案，最多选择三个型号并排对比。搜索支持公司中文名、英文名、产品与模型别名，视图、公司、场景和搜索词会保存在网址参数中。
+
+统一维护 `src/data/model-atlas.json`，不在组件里填模型事实或分数：
+
+- `companies`：公司、品牌、产品入口和记忆提示；使用稳定 ID。
+- `models`：准确型号、官方定位、编辑建议、限制、开放范围、权重状态和来源；发布时间与核对日期分别记录。`open` 只用于已证实权重可用的型号；计划开放用 `planned`。
+- `evaluations`：同一型号、同一指标保留一个明确配置的快照。`aa` 是 AA 综合智能指数，`arena` 是 Agent Arena Index；两种分数分别排序。AA 的 `cost` / `minutes` 是该评测的任务成本与时间，不能当成 token 单价或聊天延迟。未收录数值留空。
+- `sources`：官方资料或评测机构的原始页面，保留各自核对日期。
+- `glossary`：把混淆名称连接到公司与具体模型；`scenarios` 是基于资料的编辑选用建议。
+- `changes`：有事件日期与来源的近期变化；`updateLog`：每次核对的更新记录，保留最近 12 次。首期没有历史涨跌基线，不生成虚构变化。
+
+每周一北京时间 09:00 的本机 Codex 定时任务核对数据。公开网页本身不执行抓取；任务更新数据并检查后推送 main，通过现有部署工作流同步。若部分来源不可用，保留该条目的旧核对日期，说明未完成核对的范围，不仅刷新日期伪装更新。页面超过一周未更新会显示时效提示。
+
+更新完成运行 `pnpm check`（包含关联 ID、来源、日期、评测配置校验）与 `pnpm build`。本机预览需要重新运行 `pnpm dev` 生成 `.preview`。图鉴为静态数据与按需加载的 React 页面，不需要数据库或单独的后端服务。

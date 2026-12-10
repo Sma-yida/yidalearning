@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Bookmark, CalendarDays, ChevronDown, Clock3, Fold
 import { byId, categories, readingLink, samples, tags, type Sample } from './samples';
 import { type DeskState } from './state';
 import { articleUrl, shortDate as articleDate, type ArticleSummary, type Section } from '../../lib/library';
+import AtlasEntry from '../atlas/AtlasEntry';
 
 export type DeskCatalog = {
   articles: ArticleSummary[];
@@ -95,6 +96,7 @@ export function Home({ state, catalog }: { state: DeskState; catalog: DeskCatalo
   const date = useSyncExternalStore(watchDay, () => calendar.format(new Date()), () => '');
   return <div className="page home-page">
     <div className="page-title"><h1>学习首页</h1><time className="today"><CalendarDays size={15} />{date}</time></div>
+    <AtlasEntry />
     {feature ? <section className="feature-reading">
       <div className="feature-copy"><div className="feature-label"><Bookmark size={15} strokeWidth={1.9} />{feature.label}</div>
         <h2><a href={feature.href}>{feature.title}</a></h2><p>{feature.description}</p>

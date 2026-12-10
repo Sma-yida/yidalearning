@@ -1,6 +1,6 @@
 import { sitePath } from '../../lib/site-path';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { BookOpen, ChevronRight, Home as HomeIcon, LibraryBig, Monitor, Rss, Search, X } from 'lucide-react';
+import { BookOpen, ChevronRight, Home as HomeIcon, LibraryBig, Monitor, Network, Rss, Search, X } from 'lucide-react';
 import { byId, readingLink, samples } from './samples';
 import { isSessionOnly, useDeskState, type DeskState } from './state';
 import Reader from './Reader';
@@ -11,12 +11,13 @@ import { searchArticles, type SearchEntry } from '../../lib/search';
 import Subscriptions from './Subscriptions';
 import { SiteSubscriptions, SubscriptionNav } from './SiteSubscriptions';
 const DailyDigest = lazy(() => import('./DailyDigest'));
+const ModelAtlas = lazy(() => import('../atlas/ModelAtlas'));
 
 function listen(listener: () => void) {
   window.addEventListener('hashchange', listener);
   return () => window.removeEventListener('hashchange', listener);
 }
-const nav = [{ id: 'home', label: '首页', icon: HomeIcon }, { id: 'library', label: '我的知识库', icon: LibraryBig }, { id: 'feed', label: '订阅', icon: Rss }];
+const nav = [{ id: 'home', label: '首页', icon: HomeIcon }, { id: 'models', label: '模型图鉴', icon: Network }, { id: 'library', label: '我的知识库', icon: LibraryBig }, { id: 'feed', label: '订阅', icon: Rss }];
 
 function DeskSearch({ state, articles }: { state: DeskState; articles: ArticleSummary[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -73,14 +74,14 @@ function DeskSearch({ state, articles }: { state: DeskState; articles: ArticleSu
       </div></dialog></>;
 }
 
-export default function Desk({ catalog }: { catalog: DeskCatalog }) {
+export default function Desk({ catalog, initialView = 'home' }: { catalog: DeskCatalog; initialView?: string }) {
   const state = useDeskState();
   const hash = useSyncExternalStore(listen, () => location.hash, () => '');
   const path = hash.slice(1).split('/');
-  const view = path[0];
+  const view = path[0] || initialView;
   const article = byId.get(path[1]);
   const section = article?.passages.find((item) => item.id === path[2]) ?? article?.passages[0];
-  const tab = view === 'feed' ? 'feed' : ['library','read','note','compose'].includes(view) ? 'library' : 'home';
+  const tab = view === 'models' ? 'models' : view === 'feed' ? 'feed' : ['library','read','note','compose'].includes(view) ? 'library' : 'home';
   const label = nav.find((item) => item.id === tab)!.label;
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -90,7 +91,8 @@ export default function Desk({ catalog }: { catalog: DeskCatalog }) {
     if (hash) main.current?.focus({ preventScroll: true });
   }, [hash, article, label, view]); // Typing in an editor must not steal focus.
   let content;
-  if (view === 'feed' && path[1] === 'daily') content = <Suspense fallback={<p className="page">正在读取简报…</p>}><DailyDigest key={path[2] || 'latest'} date={path[2]} /></Suspense>;
+  if (view === 'models') content = <Suspense fallback={<p className="page">正在展开模型图鉴…</p>}><ModelAtlas /></Suspense>;
+  else if (view === 'feed' && path[1] === 'daily') content = <Suspense fallback={<p className="page">正在读取简报…</p>}><DailyDigest key={path[2] || 'latest'} date={path[2]} /></Suspense>;
   else if (view === 'feed' && (!path[1] || path[1] === 'add')) content = <SiteSubscriptions sites={state.sites} adding={path[1] === 'add'} />;
   else if (view === 'feed') content = <Subscriptions state={state} path={path} />;
   else if (view === 'library') content = <LibraryPage state={state} articles={catalog.articles} />;
@@ -100,8 +102,8 @@ export default function Desk({ catalog }: { catalog: DeskCatalog }) {
   else content = <Home state={state} catalog={catalog} />;
 
   return <div className="desk"><a className="skip" href="#desk-main" onClick={(event) => { event.preventDefault(); main.current?.focus(); }}>跳到正文</a>
-    <aside className="sidebar"><a className="brand" href="#home" aria-label="Yida 手记首页"><span className="brand-icon"><BookOpen size={22} strokeWidth={1.7} /></span><b>Yida <em>手记</em></b></a>
-      <nav aria-label="主导航">{nav.map(({ id, label: title, icon: Icon }) => id === 'feed' ? <SubscriptionNav key={id} active={tab === id} sites={state.sites} /> : <a key={id} href={'#' + id} aria-current={tab === id ? 'page' : undefined}>
+    <aside className="sidebar"><a className="brand" href={sitePath('/#home')} aria-label="Yida 手记首页"><span className="brand-icon"><BookOpen size={22} strokeWidth={1.7} /></span><b>Yida <em>手记</em></b></a>
+      <nav aria-label="主导航">{nav.map(({ id, label: title, icon: Icon }) => id === 'feed' ? <SubscriptionNav key={id} active={tab === id} sites={state.sites} /> : <a key={id} href={id === 'models' ? sitePath('/models/') : initialView === 'models' ? sitePath('/#' + id) : '#' + id} aria-current={tab === id ? 'page' : undefined}>
         <Icon size={18} strokeWidth={1.75} /><span>{title}</span></a>)}</nav>
       <div className="sidebar-foot"><span className="avatar">Y</span><div><strong>Yida</strong><small><i />{import.meta.env.PUBLIC_LOCAL_DESK ? '本机预览' : '公开学习站'}</small></div></div>
     </aside><div className="workspace"><header className="topbar"><div className="breadcrumbs"><Monitor size={15} /><span>个人空间</span><ChevronRight size={12} /><strong>{label}</strong></div><DeskSearch state={state} articles={catalog.articles} /></header>

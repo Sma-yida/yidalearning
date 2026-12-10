@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/desk.css';
 
 const { articles } = getCatalog();
+const { initialView = 'home' } = Astro.props;
 const catalog = {
   articles: articles.map(articleSummary),
   leadSections: articles[0]?.sections.slice(0, 3).map(({ id, title }) => ({ id, title })) ?? [],
@@ -21,7 +22,7 @@ const catalog = {
     <meta name="theme-color" content="#faf9f6" />
     {import.meta.env.PUBLIC_LOCAL_DESK && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={sitePath('/mark.png')} />
-    <title>学习首页 · Yida 手记</title>
+    <title>{initialView === 'models' ? '模型图鉴' : '学习首页'} · Yida 手记</title>
   </head>
-  <body><Desk catalog={catalog} client:load /></body>
+  <body><Desk catalog={catalog} initialView={initialView} client:load /></body>
 </html>

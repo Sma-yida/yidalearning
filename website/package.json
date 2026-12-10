@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "node run.mjs preview",
     "build": "node run.mjs public",
-    "check": "astro check"
+    "check": "node scripts/check-model-atlas.mjs && astro check"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.0",
