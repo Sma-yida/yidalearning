@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 3,
-  "checkedAt": "2026-12-10",
+  "schemaVersion": 4,
+  "checkedAt": "2026-12-11",
   "edition": "001",
   "scope": "首期覆盖 18 家主要机构与代表型号；持续扩充，不声称穷尽全部公司和历史版本。",
   "companies": [
@@ -156,7 +156,23 @@
               "openai-62"
             ]
           }
-        ]
+        ],
+        "outsideView": {
+          "label": "公开试用分歧",
+          "text": "Latent Space 汇总的 6.2 早期反馈很分裂：有人认可费用与工程能力，也有人抱怨配合度和行为。我的看法是它仍在第一梯队，但“跑分强”和“用得顺”要分别验收，不能默认所有任务第一。",
+          "sourceIds": [
+            "ai-news-gpt62",
+            "aa"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "11 月 17 日更新 GPT-6.2 Astra / Sol，主线是复杂任务质量与效率；后续 Daybreak 进展仍需看单独公告。",
+          "sourceIds": [
+            "openai-62"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -309,7 +325,24 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "本期 Fable 在 AA 与 Agent Arena 都领先，Opus 也在智能体榜靠前，所以“难活找 Claude”有依据。代价是高档推理的费用和等待时间；优势集中在这些测试条件，不代表所有任务都赢。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "11 月 9 日更新 Fable / Mythos 5.2；12 月 4 日公开讨论如何同时衡量预训练与强化学习带来的进步。",
+          "sourceIds": [
+            "anthropic",
+            "anthropic-scaling"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -463,7 +496,25 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 开发者观察",
+          "text": "Gemini 在通用能力与智能体榜都有前排型号；Nano Banana 的外部讨论则集中在编辑控制。我的理解是 Google 的优势很全面，但选型号要看任务，不能把出图、研究与快速问答混成一个“Gemini 最强”。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset",
+            "ai-news-nano3"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "近期一边更新 Gemini 通用型号，一边在 12 月 8 日推出 Nano Banana 3，把局部编辑与图层控制推向创作流程。",
+          "sourceIds": [
+            "neon",
+            "nano3-release"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -555,7 +606,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Kimi Pro 的 AA 分数与 M4 同档，官方完整权重也已经公开。它值得作为开放模型路线的主力候选；但在这次 AA 的费用和耗时上并不占优，开放权重也不等于个人电脑就能轻松运行。",
+          "sourceIds": [
+            "aa",
+            "weights-kimi-k31"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "当前重点跟踪 K3.1 Pro 的服务与官方权重。完整模型已可下载，部署方案与授权要求见模型仓库。",
+          "sourceIds": [
+            "weights-kimi-k31"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -625,14 +692,15 @@
         ],
         "checkedAt": "2026-12-10",
         "review": {
-          "standing": "Flash 1017 强调工程效率；本期未收录同口径独立分数，暂不硬排全球名次。",
+          "standing": "Flash 1017 本期 AA 指数为 32、任务费用较低；适合按效率与部署需求选，不是综合榜领跑者。",
           "strength": "权重可下载，官方同时提供 API 和配套工具；比较容易纳入自建的开发流程。",
           "tradeoff": "别名会滚动更新；复现结果要记住完整型号。开放权重也不意味着本地部署没有算力成本。",
           "sourceIds": [
             "deepseek",
-            "deepseek-release"
+            "deepseek-release",
+            "aa"
           ],
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         },
         "roadmap": {
           "status": "unannounced",
@@ -644,7 +712,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Flash 1017 在本期 AA 的优势更偏费用，而非综合最高分。我会把 DeepSeek 看作效率与可控部署路线的有力选手；是否省钱，最终还得算同一任务的重试和工程适配。",
+          "sourceIds": [
+            "aa",
+            "deepseek-release"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "10 月 17 日的 Flash 更新强调更短输出和完整项目开发；配套 Harness 也有版本要求。",
+          "sourceIds": [
+            "deepseek-release"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -772,7 +856,25 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Qwen 的吸引力在于系列齐、部署选择多；但 Max 服务和公开图像权重是不同东西。独立榜单没有支持“Qwen 每条线都领先”的说法，选它更适合从语言、工具和部署约束出发。",
+          "sourceIds": [
+            "aa",
+            "qwen",
+            "weights-qwen-image"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "当前分开跟踪 Qwen4-Max 服务与 Qwen-Image-2.1 权重。前者偏通用任务，后者把图像生成与编辑带入可部署流程。",
+          "sourceIds": [
+            "qwen",
+            "weights-qwen-image"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -887,7 +989,22 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "编辑解读 · 独立证据有限",
+          "text": "Seed、Seedance、Seedream 让字节同时覆盖通用模型与视觉创作。我会把它看作产品覆盖广的候选，而不凭演示视频宣布全能领先；视频尤其要看同素材的运动、镜头和连续修改。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "本期跟踪 Seed、Seedance、Seedream 三条产品线。官网把通用、多模态和生成媒体分开提供，具体更新以各模型说明为准。",
+          "sourceIds": [
+            "seed"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1000,7 +1117,24 @@
               "glm"
             ]
           }
-        ]
+        ],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "GLM-5.4 值得关注视觉与代码任务，但本期 AA 和 Agent Arena 都没有把它放在最前列。我的判断是可以进试用清单，先验真实项目；权重开放仍按官方进度跟踪。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset",
+            "glm"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "GLM-5.4 是本期重点版本；官方仍把开放权重安排在进一步安全加固之后，尚未给出这里可核实的下载入口。",
+          "sourceIds": [
+            "glm"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1119,7 +1253,7 @@
         ],
         "checkedAt": "2026-12-10",
         "review": {
-          "standing": "AA 为 47、Agent Arena 为 1206；与顶尖闭源旗舰仍有距离。",
+          "standing": "M4 的 AA 指数为 47；Agent Arena 的最新留档为第 14 名。它的吸引力更偏实际费用与工程效率。",
           "strength": "长工程、3D 与代码生成是官方重点展示方向；AA 任务成本低于同分的 Kimi Pro。",
           "tradeoff": "开放权重还在等安全评估。官方长任务演示也不能当作每次都能复现的承诺。",
           "sourceIds": [
@@ -1127,7 +1261,7 @@
             "aa",
             "arena"
           ],
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         },
         "roadmap": {
           "status": "unannounced",
@@ -1149,7 +1283,25 @@
               "minimax"
             ]
           }
-        ]
+        ],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "M4 的 AA 费用相对 Kimi Pro 更低，而智能体榜仍落后于前沿闭源型号。我的看法是它的竞争点在实用效率和国产选择；“参与 AI 研发”很值得看，但还不能直接等同更可靠的用户体验。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset",
+            "minimax-update"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "12 月 3 日发布 M4，12 月 7 日开放日进一步讲研发组织与 AI 参与研究；权重开放尚在计划中。",
+          "sourceIds": [
+            "minimax",
+            "minimax-update"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1266,7 +1418,25 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Hy4 在综合独立榜上没有领先；腾讯更值得看的，是模型怎样进入已有工作工具。我的判断是生态接入可能比总分更有吸引力，但必须验证你自己的资料和工具链是否真的能用上。",
+          "sourceIds": [
+            "aa",
+            "tencent",
+            "tencent-flash"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "11 月推出 Hy4 flash，强调高速、低成本的常用工作流；同时继续把混元能力接入腾讯产品。",
+          "sourceIds": [
+            "tencent-flash",
+            "tencent"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1398,7 +1568,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Muse Wonder Full 在本期 AA 属于中上段，但不是领跑者。Meta 正把模型与企业入口一起推进；我会跟踪实际交付与长任务表现，而不是沿用“Meta 就是开源 Llama”的旧印象。",
+          "sourceIds": [
+            "aa",
+            "meta-enterprise"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "近期主线从 Muse 模型延伸到企业产品。Enterprise Platform 是产品层的动作，不能直接等同一个新的模型版本。",
+          "sourceIds": [
+            "meta-enterprise"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1494,14 +1680,15 @@
         ],
         "checkedAt": "2026-12-10",
         "review": {
-          "standing": "值得因部署需求而选；本期没有 Large 4 的同口径独立分数，不做虚构排名。",
+          "standing": "Large 4 的价值偏自主部署与专项工程；通用 Agent Arena 成绩并不领先。",
           "strength": "开放权重与企业定制路径清楚，适合把数据、基础设施掌握在自己手里的团队。",
           "tradeoff": "开放权重不等于没有许可证条件；运维与推理硬件仍是自己的成本。",
           "sourceIds": [
             "mistral",
-            "mistral-company"
+            "mistral-company",
+            "arena-dataset"
           ],
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         },
         "roadmap": {
           "status": "unannounced",
@@ -1513,7 +1700,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Large 4 的官方材料很强调代码与防御安全，通用智能体榜却不在前排。这不是同一项测试：我更看重它提供的部署控制和专项能力，同时把厂商选出的强项与综合外部结果分开读。",
+          "sourceIds": [
+            "arena-dataset",
+            "mistral"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "Large 4 从预览走到权重开放，官方报告继续强化代码、安全与推理效率，并提供不同推理档位。",
+          "sourceIds": [
+            "mistral"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1602,7 +1805,24 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Grok 4.7 的本期 AA 与 Agent Arena 都不在领先位置。我会把它当另一路模型用于交叉验证；品牌热度、搜索接入和模型本身的推理能力，需要分开评价。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset",
+            "grok"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "本期跟踪 Grok 4.7 的可用接口与型号说明；后续新版本尚未在本期资料中确认具体时间。",
+          "sourceIds": [
+            "grok"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1680,13 +1900,14 @@
         ],
         "checkedAt": "2026-12-10",
         "review": {
-          "standing": "本期收录 ERNIE 5.5 Flash Preview，缺少可直接对照的独立分数。",
+          "standing": "ERNIE 5.5 Flash Preview 本期 AA 指数为 31，现阶段更适合作为预览型号试用。",
           "strength": "文心与千帆分别覆盖使用和开发，适合已有百度云工作流的团队。",
           "tradeoff": "Preview 的行为和服务约束还可能变化，长期项目应跟踪正式版。",
           "sourceIds": [
-            "baidu"
+            "baidu",
+            "aa"
           ],
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         },
         "roadmap": {
           "status": "unannounced",
@@ -1698,7 +1919,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "ERNIE 5.5 Flash Preview 已有 AA 记录，但综合分数没有进入本期前排。我的看法是先小范围试用，尤其看中文业务与工具接入；预览版还不适合靠发布标题建立稳定预期。",
+          "sourceIds": [
+            "aa",
+            "baidu"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "11 月 11 日发布 ERNIE 5.5 Flash Preview，本期按预览型号跟踪，观察正式版与接口表现。",
+          "sourceIds": [
+            "baidu"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1820,7 +2057,23 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Step 5 的 AA 任务耗时较短，但综合分数离最前沿仍有距离。我更愿意把它看作效率优先的候选：若你的任务不需要最高能力上限，少等待可能比多几分更实用。",
+          "sourceIds": [
+            "aa",
+            "step"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "12 月 1 日发布 Step 5，重点跟踪它在完整任务中的成功率和耗时，而不只是一轮对话的速度。",
+          "sourceIds": [
+            "step"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -1883,14 +2136,15 @@
         ],
         "checkedAt": "2026-12-10",
         "review": {
-          "standing": "MiMo 走开放模型与智能体路线；本期暂缺可比独立成绩。",
+          "standing": "MiMo-V2.6 Pro 本期 AA 指数为 30；开放权重与工具使用的专项修复，是这条路线值得关注的地方。",
           "strength": "官方公开分析工具重复调用并发布改进方案，这种可追踪的问题记录有实际价值。",
           "tradeoff": "要分清最初 V2.6 与 MOPD 更新，不能把修复版的表现套在旧权重上。",
           "sourceIds": [
             "mimo",
-            "mimo-update"
+            "mimo-update",
+            "aa"
           ],
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         },
         "roadmap": {
           "status": "unannounced",
@@ -1903,7 +2157,25 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 研发复盘",
+          "text": "MiMo 的价值不只在榜单：官方把工具重复调用的问题与修复过程写了出来，便于理解真实训练取舍。我的看法是可观察、可部署是优点；综合成绩和长任务稳定性仍要单独验证。",
+          "sourceIds": [
+            "aa",
+            "arena-dataset",
+            "mimo-update"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "MiMo-V2.6 之后推出 MOPD 修订，针对重复工具调用做专项修复；下载时应区分初始 RL 与 MOPD 权重。",
+          "sourceIds": [
+            "mimo-update",
+            "weights-mimo26"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -2007,7 +2279,24 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "独立评测 · 编辑解读",
+          "text": "Ergo 在 AA 的综合分数不算最前沿，却提供速度、成本和自主部署这组选择。我的看法是它适合务实的文本工程任务；AWS 生态可以加分，但不会自动补上图像能力。",
+          "sourceIds": [
+            "aa",
+            "amazon"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "12 月 1 日发布 Ergo 1.0，同时提供 Bedrock 服务与公开权重；当前版本仍是文本输入、文本输出。",
+          "sourceIds": [
+            "amazon",
+            "weights-ergo"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     },
     {
@@ -2141,7 +2430,24 @@
           ],
           "checkedAt": "2026-12-10"
         },
-        "milestones": []
+        "milestones": [],
+        "outsideView": {
+          "label": "编辑解读 · 独立证据有限",
+          "text": "Cohere 更像企业模型供应商：多语言、私有部署和工作资料处理是值得试的方向。本期还没有足够的同口径数据给 Command A+ 定全球座次；我会用真实检索、引用与多语言材料判断它。",
+          "sourceIds": [
+            "cohere",
+            "weights-command-a-plus"
+          ],
+          "checkedAt": "2026-12-11"
+        },
+        "recent": {
+          "text": "当前收录 Command A+ 的 2026 年 5 月版本，官方 BF16 权重可下载。它是已有版本的跟踪，不把旧发布包装成新消息。",
+          "sourceIds": [
+            "cohere",
+            "weights-command-a-plus"
+          ],
+          "checkedAt": "2026-12-11"
+        }
       }
     }
   ],
@@ -2186,7 +2492,24 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "公开试用分歧",
+        "text": "独立 AA 把它排在高能力一档，但 Latent Space 收录的早期使用反馈有赞有批：效率受到肯定，配合度也遭质疑。我会用它处理难工程，同时留意返工次数，不把高分当作无条件可靠。",
+        "sourceIds": [
+          "aa",
+          "ai-news-gpt62"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-11-17 · GPT-6 Astra / GPT-6.1 Sol之后，官方称文档遵循模板、复杂代码修改与视觉设计更好，完成困难任务所需输出 token 更少。",
+        "sourceIds": [
+          "openai-62"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "gpt-62-sol",
@@ -2226,7 +2549,23 @@
         "openai-releases",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "AA 为 57，单任务费用约为 Astra 的四分之一。我的看法是它很适合先当日常主力，只有能力确实不够时再升档；这种费用关系只适用于该评测配置。",
+        "sourceIds": [
+          "aa"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-11-17 · GPT-6 Astra / GPT-6.1 Sol之后，官方称文档遵循模板、复杂代码修改与视觉设计更好，完成困难任务所需输出 token 更少。",
+        "sourceIds": [
+          "openai-62"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "gpt-61-terra",
@@ -2266,7 +2605,19 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "有截图和界面操作需求时值得选。它的卖点是任务定位，不是版本号比 6.2 小就一定过时。",
+        "sourceIds": [
+          "openai",
+          "aa",
+          "arena"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "gpt-6-luna",
@@ -2303,7 +2654,17 @@
       "reviewSourceIds": [
         "openai"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "大量简单任务可以先试，复杂任务别硬撑。少花一次推理的钱，可能被反复重试抵消。",
+        "sourceIds": [
+          "openai"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "gpt-image-26",
@@ -2343,7 +2704,17 @@
       "reviewSourceIds": [
         "openai"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "适合与 Nano Banana 做同题图片编辑对比。是否好用，看它能不能保住你不想改的部分。",
+        "sourceIds": [
+          "openai"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "gpt-oss",
@@ -2366,7 +2737,7 @@
       "releaseDate": null,
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "gpt-oss",
@@ -2380,7 +2751,31 @@
       "reviewSourceIds": [
         "openai"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-gpt-oss",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Apache 2.0",
+          "note": "官方 MXFP4 权重；不是 GPT-6 系列的本地版本。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "想自己控制部署的 OpenAI 路线。价值在开放权重与可控性，不应当作 Astra 的本地平替。",
+        "sourceIds": [
+          "openai"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。官方 MXFP4 权重；不是 GPT-6 系列的本地版本。",
+        "sourceIds": [
+          "weights-gpt-oss"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "fable-52",
@@ -2425,7 +2820,24 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "本期 AA 为 65，Agent Arena 的可比历史快照持续位居第一。它是有外部成绩支撑的难题选手；代价是高推理档费用与等待时间明显，日常任务未必值得全开。",
+        "sourceIds": [
+          "aa",
+          "arena-dataset"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-11-09 · Fable / Mythos 5.1之后，官方报告编码、推理与视觉能力提升，表达更清楚。",
+        "sourceIds": [
+          "anthropic"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "mythos-52",
@@ -2468,7 +2880,23 @@
       "reviewSourceIds": [
         "anthropic"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读 · 访问受限",
+        "text": "它与 Fable 共享底层模型，区别主要在访问条件和防护。不能因为名字更神秘就认定更强，也不能替它复制 Fable 的独立分数；先确认是否适合自己的使用范围。",
+        "sourceIds": [
+          "anthropic"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-11-09 · Fable / Mythos 5.1之后，官方报告编码、推理与视觉能力提升，表达更清楚。",
+        "sourceIds": [
+          "anthropic"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "opus-55",
@@ -2512,7 +2940,18 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "本期 Agent Arena 排在 Fable 后面，仍是前排选手。我的理解是它处在“能力强、可作为重活主力”的位置，而不是便宜版 Fable；是否划算要看整项任务花费。",
+        "sourceIds": [
+          "aa",
+          "arena-dataset"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": null
     },
     {
       "id": "sonnet-55",
@@ -2555,7 +2994,18 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "独立榜单表现较强，但本期 Max 配置的 AA 任务费用接近 Opus。我的判断是可作为通用主力候选，却不能只凭“Sonnet”这个档名就默认最省钱。",
+        "sourceIds": [
+          "aa",
+          "arena-dataset"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": null
     },
     {
       "id": "haiku-55",
@@ -2597,7 +3047,18 @@
         "anthropic",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "大量简单子任务值得优先试。本期 AA 任务成本较低，代价是复杂问题的能力上限也低一些。",
+        "sourceIds": [
+          "anthropic",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "gemini-neon",
@@ -2642,7 +3103,18 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "本期 AA 与 Astra 同为 62；Agent Arena 中与 Carbon 非常接近，置信区间重叠。可以把它放进旗舰候选，但一名之差不够证明谁在所有任务上更好。",
+        "sourceIds": [
+          "aa",
+          "arena-dataset"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": null
     },
     {
       "id": "gemini-carbon",
@@ -2688,7 +3160,18 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "最新 Agent Arena 快照排在 Neon 前一名，但两者分数接近、区间重叠。我的看法是两款都该用实际长任务比较，别因榜单一次换位就急着换主力。",
+        "sourceIds": [
+          "arena-dataset",
+          "aa"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": null
     },
     {
       "id": "gemini-hydrogen",
@@ -2734,7 +3217,20 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "想兼顾多模态和日常效率，可以从这一档起步。最高推理档的账单并不等于平时聊天成本。",
+        "sourceIds": [
+          "neon",
+          "google-cards",
+          "aa",
+          "arena"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "nano-banana-3",
@@ -2774,7 +3270,24 @@
         "google-cards",
         "nano3-release"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "公开实测讨论",
+        "text": "Latent Space 收录的讨论更关注局部编辑、图层和连续改稿，而不只是第一张图的惊艳程度。我的判断是这更接近设计工作流的需求；是否胜任仍要拿自己的素材连续改几轮。",
+        "sourceIds": [
+          "ai-news-nano3",
+          "nano3-release"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-12-08 · 前代 Nano Banana 图像模型之后，强化对象级编辑与分层控制，支持透明背景。",
+        "sourceIds": [
+          "nano3-release"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "kimi-k31",
@@ -2784,17 +3297,18 @@
       "tagline": "长流程编码与复杂分析",
       "summary": "官方强调编码、3D 创作、研究与复杂智能体任务。",
       "assessment": "研究资料与复杂任务值得试。本期 AA 与 M4 同分，但耗时和任务成本更高，别只看分数选。",
-      "caution": "能力介绍是官方定位；实际任务完成率还需独立验证。",
+      "caution": "已公开官方权重；自行部署仍需匹配硬件、推理框架与 Kimi K3.1 Pro 许可。",
       "scenarios": [
         "coding",
         "research",
-        "vision"
+        "vision",
+        "deploy"
       ],
       "sourceIds": [
         "moonshot",
         "moonshot-news"
       ],
-      "weights": "closed",
+      "weights": "open",
       "access": "available",
       "releaseDate": "2026-10-23",
       "context": "1M",
@@ -2803,7 +3317,7 @@
         "月之暗面",
         "Moonshot"
       ],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "Kimi",
@@ -2819,7 +3333,32 @@
         "moonshot-news",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-kimi-k31",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Kimi K3.1 Pro License",
+          "note": "官方完整权重；许可与部署要求见仓库。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "AA 与 M4 同为 47，但该评测的任务费用与耗时更高。它同时有可下载的官方权重，适合重视部署控制的人；开放的价值和综合能力排名是两件事。",
+        "sourceIds": [
+          "aa",
+          "weights-kimi-k31"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。官方完整权重；许可与部署要求见仓库。",
+        "sourceIds": [
+          "weights-kimi-k31"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "deepseek-flash",
@@ -2844,7 +3383,7 @@
       "releaseDate": "2026-10-17",
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "DeepSeek",
@@ -2859,7 +3398,32 @@
         "deepseek",
         "deepseek-release"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-deepseek-flash",
+          "label": "Hugging Face · 官方仓库",
+          "license": "MIT",
+          "note": "1017 检查点；配套工具链版本见模型卡。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "AA 为 32、单任务约 $0.60，定位更偏经济实用。我的看法是部署可控、费用敏感时值得试；与最前沿旗舰有能力差距，重试多了也会抵消省下的费用。",
+        "sourceIds": [
+          "aa",
+          "weights-deepseek-flash"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-10-17 · V4.1 Flash之后，官方称基准表现更好、完成任务更快、输出更短。",
+        "sourceIds": [
+          "deepseek-release"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "qwen4-max",
@@ -2901,7 +3465,18 @@
         "qwen",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "中文工作材料和企业工具协作值得试。Max 是服务型号，不能因为 Qwen 有开放模型就把这一版当成可下载。",
+        "sourceIds": [
+          "qwen",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "qwen-image",
@@ -2911,7 +3486,7 @@
       "tagline": "生成、编辑与透明图像",
       "summary": "官方提供统一图像生成与编辑能力，并发布开放模型。",
       "assessment": "需要可控的图像生成流程时更有吸引力。先看中文文字、编辑一致性和部署成本是否符合需求。",
-      "caution": "具体商用和分发条件仍需查对应模型许可。",
+      "caution": "官方权重采用 Qwen Research 许可；部署与商业用途请先查看仓库许可。",
       "scenarios": [
         "creative",
         "deploy"
@@ -2924,7 +3499,7 @@
       "releaseDate": "2026-09-20",
       "context": null,
       "aliases": [],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "Qwen Image",
@@ -2938,7 +3513,31 @@
       "reviewSourceIds": [
         "qwen"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-qwen-image",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Qwen Research",
+          "note": "研究许可；开放下载不等于可任意商用。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "需要可控的图像生成流程时更有吸引力。先看中文文字、编辑一致性和部署成本是否符合需求。",
+        "sourceIds": [
+          "qwen"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。研究许可；开放下载不等于可任意商用。",
+        "sourceIds": [
+          "weights-qwen-image"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "seed21",
@@ -2978,7 +3577,17 @@
       "reviewSourceIds": [
         "seed"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "适合拿完整办公或工程任务试，不只比一道代码题。工具接入是否到位很影响最终体验。",
+        "sourceIds": [
+          "seed"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "seedance25",
@@ -3014,7 +3623,17 @@
       "reviewSourceIds": [
         "seed"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "偏视频叙事和参考素材驱动的创作。判断好坏要看镜头连贯与可修改性，语言榜分数帮不上忙。",
+        "sourceIds": [
+          "seed"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "seedream55",
@@ -3050,7 +3669,17 @@
       "reviewSourceIds": [
         "seed"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "图像创作值得纳入候选。与其追一张漂亮样图，我更关心文字、人物一致性和第二次修改。",
+        "sourceIds": [
+          "seed"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "glm54",
@@ -3089,7 +3718,18 @@
         "glm",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "视觉加代码任务值得一试。先用 API 评估，当前还不能把“计划开放”当成已经可本地部署。",
+        "sourceIds": [
+          "glm",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "minimax-m4",
@@ -3129,7 +3769,24 @@
         "aa",
         "arena"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "AA 与 Kimi Pro 同分且任务费用更低；最新 Agent Arena 留档为第 14 名。我会把它放进国产主力候选，而不是只凭发布热度认定超越全部闭源旗舰。",
+        "sourceIds": [
+          "aa",
+          "arena-dataset"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-12-03 · M3 系列（技术架构迭代）之后，原生多模态、百万 token 上下文，重点展示长程工程与代码创作。",
+        "sourceIds": [
+          "minimax"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "minimax-h3",
@@ -3165,7 +3822,17 @@
       "reviewSourceIds": [
         "minimax-models"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "做视频时该看的型号，和 M4 分工不同。本期没有录入可比独立视频分数，效果需要同素材比较。",
+        "sourceIds": [
+          "minimax-models"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "hy4",
@@ -3204,7 +3871,18 @@
         "tencent",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "如果工作已经围绕腾讯工具，可以优先试接入体验。单看本期 AA，与最前沿型号仍有差距。",
+        "sourceIds": [
+          "tencent",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "hy4-flash",
@@ -3242,7 +3920,17 @@
       "reviewSourceIds": [
         "tencent-flash"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "适合先试大批量轻任务。别把限时免费当作长期成本，也要把失败重做算进去。",
+        "sourceIds": [
+          "tencent-flash"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "muse-wonder",
@@ -3281,7 +3969,18 @@
         "meta",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "长任务可以纳入候选，本期 AA 为 50。先验收真实结果，也别预设它会像 Llama 一样开放。",
+        "sourceIds": [
+          "meta",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "mistral-large4",
@@ -3308,7 +4007,7 @@
         "Le Chonk",
         "ML4"
       ],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "Mistral",
@@ -3322,7 +4021,33 @@
       "reviewSourceIds": [
         "mistral"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-mistral-large4",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Mistral Ecosystem Open-Weight",
+          "note": "提供模型服务的业务需另看许可条件。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "官方重点强调代码与防御安全，通用 Agent Arena 则不在前排。我更看重它提供的控制权与专项能力；自主部署需要硬件和维护投入，不能理解成“免费前沿模型随便跑”。",
+        "sourceIds": [
+          "mistral",
+          "arena-dataset",
+          "weights-mistral-large4"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。提供模型服务的业务需另看许可条件。",
+        "sourceIds": [
+          "weights-mistral-large4"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "grok47",
@@ -3361,7 +4086,18 @@
         "grok",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "可作为交叉验证的另一个选手。本期 AA 不是领先档，实时信息体验还要看搜索工具接得怎么样。",
+        "sourceIds": [
+          "grok",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "ernie55",
@@ -3370,7 +4106,7 @@
       "family": "ERNIE",
       "tagline": "预览中的工作与创作模型",
       "summary": "官方研究目录列出编码、3D、知识工作与内容创作方向。",
-      "assessment": "目前适合作为预览版跟踪，先做小范围试用。没有可比独立成绩，就不凭发布标题给它排座次。",
+      "assessment": "预览版可以小范围试用，本期 AA 为 31；是否值得长期接入，要看自己的中文业务任务。",
       "caution": "Preview 表示预览版本；本期不补造独立分数。",
       "scenarios": [
         "coding",
@@ -3401,7 +4137,18 @@
       "reviewSourceIds": [
         "baidu"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "本期 AA 为 31，尚不是综合领先档。我的看法是先把它当预览候选，用自己的中文业务材料小范围测试，再决定是否长期接入。",
+        "sourceIds": [
+          "aa",
+          "baidu"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": null
     },
     {
       "id": "step5",
@@ -3440,7 +4187,18 @@
         "step",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "适合重视完整任务效率的人，本期 AA 耗时相对短。是否划算仍取决于成功率，不能只算每次调用。",
+        "sourceIds": [
+          "step",
+          "aa"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": null
     },
     {
       "id": "mimo26",
@@ -3450,7 +4208,7 @@
       "tagline": "多模态与工具工作流",
       "summary": "官方已更新 V2.6 检查点以缓解工具调用重复问题。",
       "assessment": "我更关注它如何修工具重复调用，而不只看宣传性能。评估时务必记下是否为 MOPD 更新权重。",
-      "caution": "需要区分最初发布版与带 MOPD 后缀的更新权重。",
+      "caution": "区分初始 Pro-RL 与后续 MOPD 权重；独立榜未细分检查点，不能把榜单分数直接当作修复版成绩。",
       "scenarios": [
         "coding",
         "vision",
@@ -3467,7 +4225,7 @@
       "aliases": [
         "小米"
       ],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "MiMo",
@@ -3482,7 +4240,32 @@
         "mimo",
         "mimo-update"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-mimo26",
+          "label": "Hugging Face · 官方仓库",
+          "license": "MIT",
+          "note": "MOPD 修订权重，区别于初始 Pro-RL。榜单未细分这两个检查点。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "研发复盘 · 独立评测",
+        "text": "AA 综合指数为 30；更值得读的是官方对工具重复调用的复盘。我会关注修复后能否稳定完成任务。MOPD 和初始 RL 要分清，榜单未细分的成绩不能直接算成修复收益。",
+        "sourceIds": [
+          "aa",
+          "mimo-update"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "2026-09-27 · MiMo-V2.6 初始 RL 版本之后，官方定位到重复发起相同工具调用的问题：消耗时间与上下文，却没有推进任务。",
+        "sourceIds": [
+          "mimo-update"
+        ],
+        "checkedAt": "2026-12-10"
+      }
     },
     {
       "id": "ergo",
@@ -3506,7 +4289,7 @@
       "releaseDate": null,
       "context": "1M",
       "aliases": [],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "Ergo",
@@ -3521,7 +4304,32 @@
         "amazon",
         "aa"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-ergo",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Amazon Ergo Open-Weights",
+          "note": "官方 MXFP4 仓库；另有 BF16 / MXFP8 链接。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "独立评测 · 编辑解读",
+        "text": "AA 为 38、单任务耗时较短；官方模型卡也承认首次成功率落后于最强闭源模型。我的判断是适合可验证的文本工程任务，尤其在需要自主部署时；它不能直接看图。",
+        "sourceIds": [
+          "aa",
+          "weights-ergo"
+        ],
+        "checkedAt": "2026-12-11"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。官方 MXFP4 仓库；另有 BF16 / MXFP8 链接。",
+        "sourceIds": [
+          "weights-ergo"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "command-a-plus",
@@ -3545,7 +4353,7 @@
       "releaseDate": "2026-05-20",
       "context": "128K",
       "aliases": [],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "naming": [
         {
           "token": "Command",
@@ -3559,7 +4367,31 @@
       "reviewSourceIds": [
         "cohere"
       ],
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "downloads": [
+        {
+          "sourceId": "weights-command-a-plus",
+          "label": "Hugging Face · 官方仓库",
+          "license": "Apache 2.0",
+          "note": "2026 年 5 月的 BF16 权重，支持图像输入。",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "outsideView": {
+        "label": "编辑解读",
+        "text": "偏企业多语言与私有部署的务实选项。是否适合你的知识库，要看真实检索和引用效果。",
+        "sourceIds": [
+          "cohere"
+        ],
+        "checkedAt": "2026-12-10"
+      },
+      "recent": {
+        "text": "已核实官方权重仓库。2026 年 5 月的 BF16 权重，支持图像输入。",
+        "sourceIds": [
+          "weights-command-a-plus"
+        ],
+        "checkedAt": "2026-12-11"
+      }
     }
   ],
   "evaluations": [
@@ -3567,263 +4399,451 @@
       "modelId": "fable-52",
       "metric": "aa",
       "score": 65,
-      "configuration": "Max · Default Fallback",
       "cost": 26.54,
-      "minutes": 41.2,
+      "minutes": 41.8,
+      "configuration": "Max · Default Fallback",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gpt-62-astra",
       "metric": "aa",
       "score": 62,
+      "cost": 4,
+      "minutes": 17.7,
       "configuration": "Max",
-      "cost": 4.0,
-      "minutes": 17.3,
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gemini-neon",
       "metric": "aa",
       "score": 62,
-      "configuration": "Xhigh",
       "cost": 6.44,
-      "minutes": 22.9,
+      "minutes": 22.6,
+      "configuration": "Xhigh",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gemini-carbon",
       "metric": "aa",
       "score": 60,
-      "configuration": "High",
       "cost": 7.76,
-      "minutes": 28.2,
+      "minutes": 25.8,
+      "configuration": "High",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "opus-55",
       "metric": "aa",
       "score": 59,
-      "configuration": "Max · Default Fallback",
       "cost": 10.04,
-      "minutes": 24.4,
+      "minutes": 24.8,
+      "configuration": "Max · Default Fallback",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gpt-62-sol",
       "metric": "aa",
       "score": 57,
-      "configuration": "Max",
       "cost": 1.01,
-      "minutes": 11.5,
+      "minutes": 12.6,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "sonnet-55",
       "metric": "aa",
       "score": 55,
-      "configuration": "Max · Default Fallback",
       "cost": 10.02,
-      "minutes": 33.2,
+      "minutes": 32.5,
+      "configuration": "Max · Default Fallback",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gemini-hydrogen",
       "metric": "aa",
       "score": 54,
-      "configuration": "Xhigh",
       "cost": 3.16,
-      "minutes": 14.0,
+      "minutes": 13.9,
+      "configuration": "Xhigh",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "gpt-61-terra",
       "metric": "aa",
       "score": 51,
-      "configuration": "Max",
       "cost": 0.96,
-      "minutes": 15.9,
+      "minutes": 17,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "muse-wonder",
       "metric": "aa",
       "score": 50,
-      "configuration": "Max",
       "cost": null,
       "minutes": null,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "minimax-m4",
       "metric": "aa",
       "score": 47,
-      "configuration": "Max",
       "cost": 1.74,
-      "minutes": 24.7,
+      "minutes": 29.3,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "kimi-k31",
       "metric": "aa",
       "score": 47,
-      "configuration": "Pro",
       "cost": 3.68,
-      "minutes": 35.3,
+      "minutes": 37.4,
+      "configuration": "Pro",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "qwen4-max",
       "metric": "aa",
       "score": 43,
-      "configuration": "Max",
       "cost": 3.27,
-      "minutes": 18.9,
+      "minutes": 19.6,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "glm54",
       "metric": "aa",
       "score": 42,
-      "configuration": "Max",
       "cost": 5.08,
-      "minutes": 13.9,
+      "minutes": 14.5,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "step5",
       "metric": "aa",
       "score": 40,
-      "configuration": "发布版",
       "cost": 1.48,
-      "minutes": 7.4,
+      "minutes": 7.1,
+      "configuration": "官方默认",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "ergo",
       "metric": "aa",
       "score": 38,
-      "configuration": "发布版",
       "cost": 1.67,
-      "minutes": 6.9,
+      "minutes": 7,
+      "configuration": "官方默认",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "haiku-55",
       "metric": "aa",
       "score": 37,
-      "configuration": "Max · Default Fallback",
       "cost": 0.41,
-      "minutes": 14.6,
+      "minutes": 14.7,
+      "configuration": "Max",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "grok47",
       "metric": "aa",
       "score": 35,
-      "configuration": "Xhigh",
       "cost": 7.77,
-      "minutes": 18.2,
+      "minutes": 18.6,
+      "configuration": "Xhigh",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "hy4",
       "metric": "aa",
       "score": 35,
-      "configuration": "发布版",
       "cost": 1.03,
       "minutes": 13.1,
+      "configuration": "官方默认",
       "sourceId": "aa",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "modelId": "deepseek-flash",
+      "metric": "aa",
+      "score": 32,
+      "cost": 0.6,
+      "minutes": 11.3,
+      "configuration": "Max",
+      "sourceId": "aa",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "modelId": "ernie55",
+      "metric": "aa",
+      "score": 31,
+      "cost": 1.14,
+      "minutes": 14.1,
+      "configuration": "Preview",
+      "sourceId": "aa",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "modelId": "mimo26",
+      "metric": "aa",
+      "score": 30,
+      "cost": 0.26,
+      "minutes": 42.1,
+      "configuration": "榜单未细分权重",
+      "sourceId": "aa",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "modelId": "gpt-6-luna",
+      "metric": "aa",
+      "score": 28,
+      "cost": 0.15,
+      "minutes": 8.3,
+      "configuration": "Max",
+      "sourceId": "aa",
+      "checkedAt": "2026-12-11"
     },
     {
       "modelId": "fable-52",
       "metric": "arena",
-      "score": 1432,
+      "score": 1432.7,
       "configuration": "Max",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 1
     },
     {
       "modelId": "opus-55",
       "metric": "arena",
-      "score": 1358,
+      "score": 1361.5,
       "configuration": "Max",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 2
     },
     {
       "modelId": "gemini-carbon",
       "metric": "arena",
-      "score": 1311,
+      "score": 1311.6,
       "configuration": "High",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 3
     },
     {
       "modelId": "gemini-neon",
       "metric": "arena",
-      "score": 1310,
-      "configuration": "Xhigh",
+      "score": 1310.5,
+      "configuration": "xHigh",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 4
     },
     {
       "modelId": "sonnet-55",
       "metric": "arena",
-      "score": 1286,
+      "score": 1285.8,
       "configuration": "Max",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 5
     },
     {
       "modelId": "gemini-hydrogen",
       "metric": "arena",
-      "score": 1269,
-      "configuration": "Xhigh",
+      "score": 1269.5,
+      "configuration": "xHigh",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 9
     },
     {
       "modelId": "gpt-61-terra",
       "metric": "arena",
-      "score": 1236,
+      "score": 1236.0,
       "configuration": "Max",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 11
     },
     {
       "modelId": "gpt-62-astra",
       "metric": "arena",
-      "score": 1233,
+      "score": 1231.6,
       "configuration": "Max",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 12
     },
     {
       "modelId": "minimax-m4",
       "metric": "arena",
-      "score": 1206,
-      "configuration": "榜单未标推理档",
+      "score": 1211.5,
+      "configuration": "官方默认",
       "sourceId": "arena",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 14
+    },
+    {
+      "modelId": "muse-wonder",
+      "metric": "arena",
+      "score": 1199.6,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 16
+    },
+    {
+      "modelId": "gpt-62-sol",
+      "metric": "arena",
+      "score": 1179.0,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 21
+    },
+    {
+      "modelId": "hy4",
+      "metric": "arena",
+      "score": 1161.2,
+      "configuration": "官方默认",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 22
+    },
+    {
+      "modelId": "qwen4-max",
+      "metric": "arena",
+      "score": 1159.1,
+      "configuration": "xHigh",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 23
+    },
+    {
+      "modelId": "kimi-k31",
+      "metric": "arena",
+      "score": 1154.5,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 25
+    },
+    {
+      "modelId": "grok47",
+      "metric": "arena",
+      "score": 1121.5,
+      "configuration": "xHigh",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 29
+    },
+    {
+      "modelId": "mimo26",
+      "metric": "arena",
+      "score": 1104.2,
+      "configuration": "榜单未细分权重",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 33
+    },
+    {
+      "modelId": "glm54",
+      "metric": "arena",
+      "score": 1101.4,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 35
+    },
+    {
+      "modelId": "haiku-55",
+      "metric": "arena",
+      "score": 1101.4,
+      "configuration": "High",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 36
+    },
+    {
+      "modelId": "gpt-6-luna",
+      "metric": "arena",
+      "score": 1100.4,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 37
+    },
+    {
+      "modelId": "deepseek-flash",
+      "metric": "arena",
+      "score": 1098.5,
+      "configuration": "Max",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 40
+    },
+    {
+      "modelId": "ergo",
+      "metric": "arena",
+      "score": 1051.3,
+      "configuration": "官方默认",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 51
+    },
+    {
+      "modelId": "mistral-large4",
+      "metric": "arena",
+      "score": 1015.7,
+      "configuration": "榜单未注明推理档位",
+      "sourceId": "arena",
+      "checkedAt": "2026-12-11",
+      "snapshotDate": "2026-12-10",
+      "rank": 59
     }
   ],
   "sources": [
@@ -3986,7 +5006,7 @@
       "label": "MiMo V2.6 工具调用问题与更新",
       "url": "https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition",
       "kind": "official",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "amazon",
@@ -4007,14 +5027,14 @@
       "label": "Artificial Analysis · 模型榜单",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "kind": "independent",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "arena",
       "label": "Arena · Agent Arena Index",
-      "url": "https://arena.ai/leaderboard",
+      "url": "https://arena.ai/leaderboard/agent",
       "kind": "independent",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "openai-releases",
@@ -4203,7 +5223,7 @@
       "label": "Anthropic · Jared Kaplan 谈能力测量与发展节奏",
       "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "kind": "official",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "ai-news",
@@ -4217,7 +5237,7 @@
       "label": "Simon Willison · 模型发布与实测",
       "url": "https://simonwillison.net/",
       "kind": "curation",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "person-sama",
@@ -4259,14 +5279,126 @@
       "label": "AI News · Nano Banana 3 讨论汇总",
       "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
       "kind": "curation",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "ai-news-gpt62",
       "label": "AI News · GPT-6.2 的发布与不同反馈",
       "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
       "kind": "curation",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "arena-dataset",
+      "label": "Arena · 官方历史快照（CC-BY-4.0）",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "kind": "independent",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "arena-method-change",
+      "label": "Arena · 11 月 18 日指数口径更新",
+      "url": "https://arena.ai/company/leaderboard-changelog",
+      "kind": "independent",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "karpathy-recipe",
+      "label": "Andrej Karpathy · A Recipe for Training Neural Networks",
+      "url": "https://karpathy.github.io/2019/04/25/recipe/",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "smol-playbook",
+      "label": "Hugging Face · The Smol Training Playbook",
+      "url": "https://huggingfacetb-smol-training-playbook.hf.space/",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "interconnects",
+      "label": "Interconnects · Nathan Lambert 的模型与后训练观察",
+      "url": "https://www.interconnects.ai/",
+      "kind": "curation",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "ahead-ai",
+      "label": "Ahead of AI · Sebastian Raschka 的研究解读",
+      "url": "https://magazine.sebastianraschka.com/",
+      "kind": "curation",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "lillog",
+      "label": "Lil’Log · Lilian Weng 的技术综述",
+      "url": "https://lilianweng.github.io/",
+      "kind": "curation",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "epoch",
+      "label": "Epoch AI · 能力评测与长期趋势",
+      "url": "https://epoch.ai/benchmarks",
+      "kind": "independent",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-gpt-oss",
+      "label": "gpt-oss-120b · 官方权重",
+      "url": "https://huggingface.co/openai/gpt-oss-120b",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-kimi-k31",
+      "label": "Kimi K3.1 Pro · 官方权重",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-deepseek-flash",
+      "label": "DeepSeek V4.1 Flash 1017 · 官方权重",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-qwen-image",
+      "label": "Qwen-Image-2.1 · 官方权重",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-mistral-large4",
+      "label": "Mistral Large 4 · 官方权重",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-mimo26",
+      "label": "MiMo-V2.6 Pro · 官方权重",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-ergo",
+      "label": "Amazon Ergo · 官方权重",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "weights-command-a-plus",
+      "label": "Command A+ · 官方权重",
+      "url": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16",
+      "kind": "official",
+      "checkedAt": "2026-12-11"
     }
   ],
   "scenarios": [
@@ -4355,6 +5487,11 @@
     }
   ],
   "updateLog": [
+    {
+      "date": "2026-12-11",
+      "title": "加入真实历史走势、训练选读与权重入口",
+      "details": "接入 Arena 官方 11 月 18 日起 8 次可比快照；补充 AA 实际留档、来源指南、三篇训练经验和标明出处的外界看法。修正 Kimi 权重状态，移除首页重复入口及资讯底部实体索引。"
+    },
     {
       "date": "2026-12-10",
       "title": "加入观点、版本对比与精选资讯",
@@ -4538,8 +5675,8 @@
       "date": "2026-12-08",
       "kind": "release",
       "title": "Nano Banana 3：这次重点是“改得准”",
-      "summary": "对象级编辑、透明背景和多轮一致性进入新版。对需要反复修改的创作，比单张样图更值得关注。",
-      "takeaway": "我会先用一张复杂参考图测试：只改一个对象，看看其余细节能不能保住。",
+      "summary": "新版重点是精细修改：选中对象再改、拆分图层、输出透明背景，并尽量保住连续编辑时的人物和布局。更贴近反复改稿的工作流。",
+      "takeaway": "适合先拿自己的旧图试：连续改三次局部，检查未指定区域、文字和人物有没有漂移。编辑稳定比第一张图好看更有用。",
       "releaseId": "nano3",
       "modelIds": [
         "nano-banana-3"
@@ -4550,7 +5687,10 @@
       "discussionSourceIds": [
         "ai-news-nano3"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "以前常见的问题是“只想换一件衣服，背景也跟着变”。这次官方强调对象级控制与多轮一致性；8K 指放大输出，并不等于原生 8K 生成。"
+      ]
     },
     {
       "id": "minimax-open-day",
@@ -4558,8 +5698,8 @@
       "date": "2026-12-07",
       "kind": "product",
       "title": "MiniMax 公开复盘 M4 背后的研发调整",
-      "summary": "Open Day 把焦点从模型演示延伸到研发过程。M4 已提供服务，权重仍处于开放计划阶段。",
-      "takeaway": "对开发者更有用的追踪点，是模型在真实工程里的稳定性，以及权重何时真正能下载。",
+      "summary": "这场开放日讲的是 MiniMax 如何把 AI 放进研发流程：从 M3 到 M4，模型开始参与下一代系统的研究与工程工作。它不是又发布了一个 M4 新版本。",
+      "takeaway": "值得观察的是研发流程能否持续产出更稳定的模型，以及自己用起来是否真的少重试。一次演讲还不能证明研发已经实现全自动。",
       "releaseId": "m4",
       "modelIds": [
         "minimax-m4"
@@ -4569,7 +5709,10 @@
         "minimax"
       ],
       "discussionSourceIds": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "官方把模型训练和研发组织的变化放在一起讲：AI 不只是面向用户的产品，也开始成为内部开发工具。M4 已提供服务；权重开放还需等待官方落实。"
+      ]
     },
     {
       "id": "anthropic-progress",
@@ -4577,15 +5720,18 @@
       "date": "2026-12-04",
       "kind": "research",
       "title": "模型进步怎么量？Anthropic 公布预训练损失曲线",
-      "summary": "Jared Kaplan 讨论只看预训练损失的局限：强化学习和真实能力变化，也需要单独衡量。",
-      "takeaway": "这提醒我，单一榜单很方便，但不足以解释一代模型到底进步了什么。",
+      "summary": "预训练 loss 下降，能代表模型整体变强吗？Jared Kaplan 认为不能单独这样判断：强化学习带来的解题进步，未必明显体现在预训练 loss 上。",
+      "takeaway": "训练时同时看独立验证集上的 loss（预测误差）和真正关心的任务，并记录推理预算。别因为一条曲线更漂亮，就宣布新版本全面更强。",
       "releaseId": null,
       "modelIds": [],
       "sourceIds": [
         "anthropic-scaling"
       ],
       "discussionSourceIds": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "这是对如何衡量前沿进步的讨论。loss 衡量预测文本的误差，任务评测衡量实际表现；两者回答的问题不同。文中两家公司使用不同数据与单位，曲线高度不能横向排名。"
+      ]
     },
     {
       "id": "minimax-m4-launch",
@@ -4593,8 +5739,8 @@
       "date": "2026-12-03",
       "kind": "release",
       "title": "M4 发布：长程工程与成本值得一起看",
-      "summary": "新旗舰强调原生多模态与复杂工程。AA 本期指数与 Kimi Pro 同为 47，任务成本更低。",
-      "takeaway": "能力、费用和开放状态要分开看；“计划开放”现在还不能用于本地部署。",
+      "summary": "M4 把原生多模态、智能体工程和推理效率放在一起升级。当前 AA 智能指数与 Kimi K3.1 Pro 同为 47，但在该评测中的任务费用更低。",
+      "takeaway": "它是值得试用的国产主力候选。需要自己部署的人还要等正式权重；相同分数不意味着两个模型在代码、视觉或工具使用上完全一样。",
       "releaseId": "m4",
       "modelIds": [
         "minimax-m4"
@@ -4604,7 +5750,10 @@
         "aa"
       ],
       "discussionSourceIds": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "官方报告改进稀疏注意力、KV 缓存和强化学习，以支持更长、更复杂的任务。实际选择时，应把任务成功率、工具适配、费用和等待时间一起看。"
+      ]
     },
     {
       "id": "openai-62-launch",
@@ -4612,8 +5761,8 @@
       "date": "2026-11-17",
       "kind": "release",
       "title": "GPT-6.2：更好的成品，更少的输出 token",
-      "summary": "Astra 继续偏难项目，Sol 偏日常工作；官方同时强调文档、代码和任务效率的改进。",
-      "takeaway": "老用户最值得做的是用旧任务回测。单价下降是确定变化，是否更合你的习惯还要试。",
+      "summary": "Astra 面向困难项目，Sol 面向更常见的日常任务。6.2 的改动集中在文档格式、代码修改和完成任务的效率；Astra 的 API 单价也下调了。",
+      "takeaway": "公开试用反馈有分歧。我的取法是先用 Sol 跑日常任务，再把真正难的交给 Astra；用同一份任务记录成功率、返工次数与总费用。",
       "releaseId": "gpt-62",
       "modelIds": [
         "gpt-62-astra",
@@ -4625,7 +5774,10 @@
       "discussionSourceIds": [
         "ai-news-gpt62"
       ],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "版本变化不能只读一个跑分：官方称 Astra 比 GPT-6 Astra 的输入/输出单价低 20%，Sol 沿用 6.1 Sol 定价。独立测试中的费用还取决于模型实际输出多少内容。"
+      ]
     },
     {
       "id": "fable-52-launch",
@@ -4633,8 +5785,8 @@
       "date": "2026-11-09",
       "kind": "release",
       "title": "Fable / Mythos 5.2：升级，也继续分级开放",
-      "summary": "官方报告能力与输出速度提升。两个名字共用底层模型，访问条件和安全防护不同。",
-      "takeaway": "大多数人先看 Fable；Mythos 的重点是资格和应用范围，不应直接套用 Fable 的榜单成绩。",
+      "summary": "Fable 5.2 与 Mythos 5.2 共享底层模型，主要差别在安全防护与访问条件。相较 5.1，官方报告代码、推理、视觉和输出速度都有改进。",
+      "takeaway": "Fable 在本期独立榜单很强，但高推理档也更贵、更慢。适合把它当难题选手，再按任务决定是否值得开到最高档。",
       "releaseId": "fable-52",
       "modelIds": [
         "fable-52",
@@ -4644,29 +5796,120 @@
         "anthropic"
       ],
       "discussionSourceIds": [],
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-11",
+      "explanation": [
+        "Fable 是多数读者更可能接触的入口；Mythos 需要看开放资格与用途。不能把两个名字理解成完全不同的底座，也不能自动把 Fable 的测试结果套给 Mythos。"
+      ]
     }
   ],
   "readingDesk": [
     {
       "sourceId": "ai-news",
-      "focus": "发布与社区讨论",
-      "note": "AI News 日报，适合找线索；具体结论回到原始发布。"
+      "focus": "追发布与社区争论",
+      "note": "Latent Space 的 AI News 汇总当天发布、开发者讨论和原帖链接。适合发现线索；争议观点看发言者，参数回到厂商原文。"
     },
     {
       "sourceId": "simon",
-      "focus": "开发者实测",
-      "note": "看可复现的小实验、模型行为与使用限制。"
+      "focus": "看别人真的怎么用",
+      "note": "独立开发者 Simon Willison 记录模型测试、代码、提示词和失败案例。适合看“实际能做什么”，单次实验不当成普遍排名。"
     },
     {
       "sourceId": "aa",
-      "focus": "能力、速度、费用",
-      "note": "比较具体配置，适合判断能力与成本的取舍。"
+      "focus": "比较能力、花费与速度",
+      "note": "用统一任务测不同模型，保留推理档位和任务成本。适合选候选模型；别把任务成本看成 API 单价，也别只看总分。"
     },
     {
       "sourceId": "arena",
-      "focus": "偏好与智能体评测",
-      "note": "看对应赛道及测试方法，不把不同指标混排。"
+      "focus": "看真实使用中的偏好与表现",
+      "note": "对话榜主要看盲测偏好，Agent 榜还观察任务完成等行为。适合看外部使用信号；名次要连同样本数和置信区间读。"
+    },
+    {
+      "sourceId": "smol-playbook",
+      "focus": "训练复盘 · Hugging Face",
+      "note": "SmolLM3 团队公开预训练、数据配比、后训练与调试过程，包括没奏效的实验。想学训练方法时，优先读相应章节。"
+    },
+    {
+      "sourceId": "interconnects",
+      "focus": "后训练与开放模型",
+      "note": "Nathan Lambert 撰写模型评述、训练方法分析和研究者访谈。适合理解 RL、开放生态与行业取舍；评论是作者判断。"
+    },
+    {
+      "sourceId": "ahead-ai",
+      "focus": "论文拆解与实现",
+      "note": "Sebastian Raschka 把模型架构、微调和推理方法拆开讲，常配代码与实验。适合从“听过名字”进到“明白做法”。"
+    },
+    {
+      "sourceId": "lillog",
+      "focus": "系统补技术背景",
+      "note": "Lilian Weng 按主题整理论文与概念，适合补强化学习、智能体和训练基础。文章不一定最新，但参考文献便于继续追。"
+    },
+    {
+      "sourceId": "epoch",
+      "focus": "能力边界与长期进展",
+      "note": "独立研究团队维护能力指标、数学与代码评测及长期数据。适合判断进步发生在哪；不把某个窄任务当作全部智能。"
+    }
+  ],
+  "trainingNotes": [
+    {
+      "id": "training-small-batch",
+      "companyId": null,
+      "author": "Andrej Karpathy",
+      "date": "2019-04-25",
+      "stage": "训练调试",
+      "title": "先让模型记住一小批样本，再扩大训练",
+      "summary": "一个很管用的排错顺序：小样本都学不会，先查训练管线，不急着堆算力。",
+      "finding": "Karpathy 建议先检查真实输入，再让模型过拟合一小批样本。这样可以尽早发现标签、预处理和梯度的问题。",
+      "practice": "可以先关掉数据增强，固定一批容易核对的样本，比较预测与标签；跑通后每次只加一种复杂度，观察变化。",
+      "boundary": "这是验证训练代码的调试方法。训练集记得住，不代表对新数据也有效；正式选模型仍看独立验证集。",
+      "sourceIds": [
+        "karpathy-recipe"
+      ],
+      "checkedAt": "2026-12-11",
+      "scenarios": [
+        "research",
+        "deploy"
+      ]
+    },
+    {
+      "id": "training-eval-first",
+      "companyId": null,
+      "author": "Hugging Face · SmolLM3 团队",
+      "date": "2025-10-30",
+      "stage": "数据与评测",
+      "title": "换了训练数据，别只比较 loss",
+      "summary": "语料更容易预测，也能让 loss 变低。要知道能力是否真的提升，需要固定评测和有对照的实验。",
+      "finding": "Smol Training Playbook 提醒：换语料或分词器后，loss（预测误差）可能不可直接比较。小实验应同时看目标任务的表现。",
+      "practice": "先复现基线成绩；测试数据配比时固定模型架构，测试架构时固定数据配比。保留任务分项，别让平均分掩盖退步。",
+      "boundary": "小模型、短训练的结果未必按比例延续到大规模训练。选出的方案还需要在接近目标规模时复核。",
+      "sourceIds": [
+        "smol-playbook"
+      ],
+      "checkedAt": "2026-12-11",
+      "scenarios": [
+        "research",
+        "deploy"
+      ]
+    },
+    {
+      "id": "training-reward-blindspot",
+      "companyId": "xiaomi",
+      "author": "Xiaomi MiMo 团队",
+      "date": "2026-09-27",
+      "stage": "强化学习",
+      "title": "奖励“答对”之外，还要看它怎么完成任务",
+      "summary": "MiMo 的复盘解释了一个反直觉现象：训练继续进行，模型却更容易反复调用工具、迟迟不结束。",
+      "finding": "官方复盘发现，调用次数惩罚过于宽松，没能及时抑制异常行为。后来用专项教师学习停止重复，再通过多教师蒸馏（MOPD），把这项行为合回主模型。",
+      "practice": "做智能体训练时，除了成功率，也监测重复调用、耗时与停止行为；用固定失败样本回放不同检查点，观察问题从哪一步出现。",
+      "boundary": "这是该团队的内部复盘。它公开的“回合内完全重复”指标覆盖范围有限，不能等同所有死循环或所有工具失败。",
+      "sourceIds": [
+        "mimo-update"
+      ],
+      "checkedAt": "2026-12-11",
+      "scenarios": [
+        "research",
+        "coding",
+        "deploy"
+      ]
     }
   ]
 }

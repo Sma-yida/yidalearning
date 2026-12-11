@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { companies, sources, type Company } from '../../lib/model-atlas';
+import { sources, type Company } from '../../lib/model-atlas';
 
 export function Brand({company}:{company:Company}) {
  return <span className="atlas-brand" style={{'--brand':company.color} as CSSProperties} aria-hidden="true">{company.mark}</span>;
@@ -14,7 +14,9 @@ export function SourceLinks({ids}:{ids:string[]}) {
 export function Evidence({ids,date,label='依据与来源'}:{ids:string[];date:string;label?:string}) {
  return <details className="atlas-evidence"><summary>{label}<span>{date}</span></summary><SourceLinks ids={ids}/></details>;
 }
-export function CompanyLink({id,onClick}:{id:string;onClick:(id:string)=>void}) {
- const c=companies.get(id)!;
- return <button className="atlas-company-action" onClick={()=>onClick(id)}><Brand company={c}/>{c.name}<ArrowUpRight size={13}/></button>;
+export function OutsideView({view}:{view:{label:string;text:string;sourceIds:string[];checkedAt:string}}) {
+ return <section className="atlas-outside-view"><div><h3>外界看法</h3><span>{view.label}</span></div><p>{view.text}</p><Evidence ids={view.sourceIds} date={view.checkedAt} label="观点与依据"/></section>;
+}
+export function RecentNote({item,label='近期动向'}:{item:{text:string;sourceIds:string[];checkedAt:string};label?:string}) {
+ return <section className="atlas-recent-note"><h3>{label}</h3><p>{item.text}</p><Evidence ids={item.sourceIds} date={item.checkedAt} label="动态来源"/></section>;
 }

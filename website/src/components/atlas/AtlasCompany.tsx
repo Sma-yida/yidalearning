@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Clock3, Minus, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { atlas, models, sources, type Company } from '../../lib/model-atlas';
-import { Brand, Evidence, SourceLinks } from './AtlasSources';
+import { Brand, Evidence, SourceLinks, OutsideView, RecentNote } from './AtlasSources';
 
 export const companySections=[['lineage','谱系'],['overview','评价与概况'],['products','产品与命名'],['people','人物'],['updates','版本动态']] as const;
 export type CompanySection=typeof companySections[number][0];
@@ -24,7 +24,7 @@ export function NamingStories({companyId,family}:{companyId:string;family?:strin
 function Overview({company}:{company:Company}) {
  const p=company.profile;
  return <div className="company-overview-grid">
-  <section className="company-verdict"><span className="atlas-eyebrow">当前评价 · 编辑判断</span><h2>{p.review.standing}</h2><div className="atlas-pro-con"><section><h3><Plus size={14}/>突出在哪</h3><p>{p.review.strength}</p></section><section><h3><Minus size={14}/>选它的代价</h3><p>{p.review.tradeoff}</p></section></div><Evidence ids={p.review.sourceIds} date={p.review.checkedAt}/></section>
+  <section className="company-verdict"><OutsideView view={p.outsideView}/><div className="atlas-pro-con"><section><h3><Plus size={14}/>突出在哪</h3><p>{p.review.strength}</p></section><section><h3><Minus size={14}/>选它的代价</h3><p>{p.review.tradeoff}</p></section></div><RecentNote item={p.recent}/></section>
   <aside className="company-facts"><span className="atlas-eyebrow">官方概况</span><p>{p.intro}</p><dl><div><dt>模型系列</dt><dd>{p.series.map(s=>s.name).join(' / ')}</dd></div><div><dt>主要入口</dt><dd>{company.products.map(s=>s.name).join(' · ')}</dd></div></dl><Evidence ids={p.sourceIds} date={p.checkedAt} label="公司资料"/></aside>
  </div>;
 }

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { axisDomain, comparableSeries, segments, rankChange, windowStart } from '../src/lib/atlas-trends.ts';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/model-atlas.json', import.meta.url), 'utf8'));
 function unique(items, label) {
@@ -14,9 +15,10 @@ function unique(items, label) {
 function date(value) {
   assert.match(value, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(new Date(value).toISOString().slice(0, 10), value, `Invalid date ${value}`);
-  assert(value <= new Date().toISOString().slice(0, 10), `Future verification date: ${value}`);
+  const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  assert(value <= today, `Future verification date: ${value}`);
 }
-assert.equal(data.schemaVersion, 3);
+assert.equal(data.schemaVersion, 4);
 date(data.checkedAt);
 const companies = unique(data.companies, 'companies');
 const models = unique(data.models, 'models');
@@ -25,6 +27,13 @@ const scenarios = unique(data.scenarios, 'scenarios');
 function refs(ids, valid, label) {
   assert(ids.length > 0, `Missing ${label}`);
   for (const id of ids) assert(valid.has(id), `Unknown ${label}: ${id}`);
+}
+function perspective(view) {
+  assert(view.label?.trim() && view.text?.trim());
+  refs(view.sourceIds, sources, 'opinion source'); date(view.checkedAt);
+}
+function recent(item) {
+  assert(item.text?.trim()); refs(item.sourceIds, sources, 'recent action source'); date(item.checkedAt);
 }
 for (const source of data.sources) {
   assert.equal(new URL(source.url).protocol, 'https:');
@@ -37,6 +46,7 @@ for (const company of data.companies) {
   for (const field of ['type', 'intro', 'assessment']) assert(profile[field]?.trim(), `${company.id}: missing ${field}`);
   refs(profile.sourceIds, sources, 'profile source');
   date(profile.checkedAt);
+  perspective(profile.outsideView); recent(profile.recent);
   assert(profile.people.length > 0);
   for (const person of profile.people) {
     assert(person.name?.trim() && person.role?.trim() && person.bio?.trim());
@@ -86,6 +96,15 @@ for (const model of data.models) {
   for (const part of model.naming) assert(part.token?.trim() && part.meaning?.trim());
   date(model.checkedAt);
   date(model.reviewedAt); refs(model.reviewSourceIds, sources, 'model review source');
+  perspective(model.outsideView);
+  if (model.recent) recent(model.recent);
+  assert(Array.isArray(model.downloads));
+  assert.equal(model.downloads.length > 0, model.weights === 'open', `A published weight needs a verified repository: ${model.id}`);
+  for (const item of model.downloads) {
+    refs([item.sourceId], sources, 'official weights'); date(item.checkedAt);
+    assert(item.license?.trim() && item.label?.trim() && item.note?.trim());
+    assert.equal(data.sources.find(s=>s.id===item.sourceId).kind, 'official');
+  }
   if (model.releaseDate) date(model.releaseDate);
 }
 const evaluationKeys = new Set();
@@ -96,6 +115,8 @@ for (const entry of data.evaluations) {
   assert(Number.isFinite(entry.score) && entry.score >= 0);
   assert(entry.configuration?.trim(), 'A score needs its test configuration');
   date(entry.checkedAt);
+  if (entry.snapshotDate) { date(entry.snapshotDate); assert(entry.snapshotDate <= entry.checkedAt); }
+  if (entry.rank != null) assert(Number.isInteger(entry.rank) && entry.rank > 0);
   assert(sources.has(entry.sourceId));
   const key = entry.modelId + ':' + entry.metric;
   assert(!evaluationKeys.has(key), `Multiple configurations need an explicit selector: ${key}`);
@@ -121,6 +142,7 @@ for (const item of data.news) {
   assert(companies.has(item.companyId)); date(item.date); date(item.checkedAt);
   assert(item.date <= item.checkedAt); assert(['release','product','research'].includes(item.kind));
   assert(item.title?.trim() && item.summary?.trim() && item.takeaway?.trim());
+  assert(item.explanation.length > 0 && item.explanation.every(p=>p.trim()));
   refs(item.sourceIds, sources, 'news source');
   if (item.modelIds.length) refs(item.modelIds, models, 'news model');
   for (const id of item.modelIds) assert.equal(data.models.find(m=>m.id===id).companyId, item.companyId);
@@ -137,4 +159,61 @@ for (const story of data.nameStories) {
   for (const name of story.seriesNames) assert(data.companies.find(c=>c.id===story.companyId).profile.series.some(s=>s.name===name));
 }
 for (const reading of data.readingDesk) assert(sources.has(reading.sourceId));
+unique(data.trainingNotes, 'training notes');
+for (const note of data.trainingNotes) {
+  assert(!data.news.some(n=>n.id===note.id), 'News and reading IDs share one URL namespace');
+  if (note.companyId !== null) assert(companies.has(note.companyId));
+  for (const key of ['author','stage','title','summary','finding','practice','boundary']) assert(note[key]?.trim());
+  date(note.date); date(note.checkedAt); assert(note.date <= note.checkedAt);
+  refs(note.sourceIds, sources, 'training original'); refs(note.scenarios, scenarios, 'training scenario');
+}
+const history = JSON.parse(readFileSync(new URL('../src/data/model-atlas-history.json', import.meta.url), 'utf8'));
+assert.equal(history.schemaVersion, 1); unique(history.boards, 'history boards');
+for (const board of history.boards) {
+  refs([board.sourceId], sources, 'history source'); date(board.checkedAt);
+  assert(board.snapshots.length > 0);
+  let previous = '';
+  for (const snapshot of board.snapshots) {
+    date(snapshot.date); assert(snapshot.date > previous, 'History dates must be unique and ordered'); previous=snapshot.date;
+    assert(snapshot.date <= board.checkedAt);
+    assert(Number.isInteger(snapshot.totalEntries) && snapshot.totalEntries >= snapshot.entries.length);
+    const present=new Set();
+    for (const entry of snapshot.entries) {
+      assert(models.has(entry.modelId)); assert(!present.has(entry.modelId)); present.add(entry.modelId);
+      assert(entry.configuration?.trim() && Number.isFinite(entry.score));
+      if (board.id==='arena') {
+        assert(snapshot.date>='2026-11-18', 'Do not join the old Agent score to the new index');
+        assert(Number.isInteger(entry.rank) && entry.rank>=1 && entry.rank<=snapshot.totalEntries);
+        assert(entry.lower<=entry.score && entry.score<=entry.upper);
+      } else assert.equal(entry.rank, null, 'The tracked AA subset cannot supply global ranks');
+    }
+  }
+  const latest=board.snapshots.at(-1);
+  for (const entry of data.evaluations.filter(e=>e.metric===board.id)) {
+    const point=latest.entries.find(e=>e.modelId===entry.modelId);
+    assert(point, `Current score lacks latest history: ${entry.modelId}`);
+    assert(Math.abs(point.score-entry.score)<0.051, 'Current and chart scores diverge');
+    assert.equal(point.configuration, entry.configuration, 'Current and chart configurations diverge');
+    if (board.id==='arena') assert.equal(point.rank,entry.rank);
+  }
+}
+// Guard against believable-looking but fabricated trends: effort switches,
+// missing observations, filtered ranks, and short histories.
+const fixture=[
+  {date:'2026-11-18',totalEntries:30,entries:[{modelId:'x',configuration:'High',score:40,rank:3}]},
+  {date:'2026-11-22',totalEntries:30,entries:[{modelId:'x',configuration:'Max',score:45,rank:6}]},
+  {date:'2026-12-02',totalEntries:32,entries:[]},
+  {date:'2026-12-03',totalEntries:32,entries:[{modelId:'x',configuration:'Max',score:46,rank:8}]},
+];
+const comparable=comparableSeries(fixture,'x','2026-11-01','arena');
+assert.deepEqual(comparable.map(p=>p.date),['2026-11-22','2026-12-03']);
+assert.equal(rankChange(comparable),-2);
+assert.equal(segments(comparable,fixture.map(s=>s.date)).length,2);
+assert.equal(comparable.at(-1).entry.rank,8,'Filtering must not renumber the source rank');
+assert.equal(comparableSeries(fixture,'x','2026-12-03','arena').length,1);
+assert.equal(rankChange(comparableSeries(fixture,'x','2026-12-03','arena')),null);
+assert.equal(windowStart('2026-12-10',7),'2026-12-03');
+const cents=axisDomain([.15,.26,.41,.60,.96],'cost','score');
+assert.equal(cents.min,0); assert(cents.max>=.96 && cents.max<2, 'Sub-dollar series must have a useful decimal scale');
+assert(cents.ticks.some(t=>t>0&&t<1));
 console.log(`Model atlas validated: ${companies.size} companies, ${models.size} models, ${data.evaluations.length} evaluations.`);

@@ -5,6 +5,7 @@ export type Model = typeof data.models[number];
 export type Evaluation = {
   modelId: string; metric: string; score: number; configuration: string;
   sourceId: string; checkedAt: string; cost?: number | null; minutes?: number | null;
+  snapshotDate?: string; rank?: number;
 };
 export const atlas = data;
 export const news = data.news.slice().sort((a,b)=>b.date.localeCompare(a.date));
