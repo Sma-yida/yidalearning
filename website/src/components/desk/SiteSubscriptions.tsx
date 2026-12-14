@@ -25,7 +25,7 @@ export function SubscriptionNav({ sites, active }: { sites: SiteLink[]; active: 
         {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</button></div>
     {expanded && <div className="subs-menu" id="subs-menu" onClick={() => { if (matchMedia('(max-width: 760px)').matches) setExpanded(false); }}>
       {sites.map((site) => <a key={site.url} href={site.url} target="_blank" rel="noreferrer" title={site.title}><Globe2 size={14} /><span>{site.title}</span></a>)}
-      <a href="#feed/daily"><Newspaper size={14} /><span>每日 X 热点</span></a>
+      <a href="#feed/daily"><Newspaper size={14} /><span>AI 热点</span></a>
       <a className="add-site" href="#feed/add"><Plus size={14} /><span>添加订阅</span></a>
     </div>}
   </div>;
@@ -60,7 +60,7 @@ export function SiteSubscriptions({ sites, adding }: { sites: SiteLink[]; adding
       <label>名称（可选）<input value={name} onChange={(event) => setName(event.target.value)} /></label>
       {error && <p role="alert">{error}</p>}<div className="actions"><a href="#feed">取消</a><button className="primary">保存订阅</button></div></form>}
     {notice && !adding && <p className="success" role="status">{notice}</p>}
-    <a className="digest-channel" href="#feed/daily"><Newspaper size={20} /><div><h2>每日 X 热点</h2><small>每天上午 9 点 · 聊天推送同步</small></div><ChevronRight size={17} /></a>
+    <a className="digest-channel" href="#feed/daily"><Newspaper size={20} /><div><h2>AI 热点</h2><small>{import.meta.env.PUBLIC_LOCAL_DESK ? '本机每日精选 · 周日读周报' : '每周日更新周报和当周各期'}</small></div><ChevronRight size={17} /></a>
     <h2 className="sub-heading">学习网站</h2>
     {sites.map((site) => <div className="saved-site" key={site.url}><a href={site.url} target="_blank" rel="noreferrer"><Globe2 size={17} /><div><strong>{site.title}</strong><small>{new URL(site.url).hostname}</small></div><ArrowUpRight size={15} /></a>
       <button className="plain" aria-label={'移除 ' + site.title} onClick={() => { changeDesk((current) => ({ ...current, sites: current.sites.filter((s) => s.url !== site.url) })); setNotice('已移除 ' + site.title); }}>移除</button></div>)}

@@ -1,0 +1,36 @@
+[
+  {
+    "date": "2026-12-13",
+    "kind": "weekly",
+    "items": [
+      {
+        "id": "psival",
+        "label": "个人助手",
+        "title": "AI 接得住一封邮件，能管好整趟行程吗？",
+        "summary": "Google 和 Anthropic 都让助手主动准备工作。可一旦航班改期，酒店、日历、接机都要跟着改，能否办完这一串事才是考验。",
+        "detail": "12 月 9 日，Google 介绍了跨应用任务，随后 Claude Duet 扩大开放范围。12 月 12 日，Meta 公布的 PSIVal 模拟了 37 个长期生活场景，旗下表现最好的模型通过率为 27.6%。各家产品和评测条件不同，这项结果说明长期任务需要单独检验。\n\n[Google Workspace 公告](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) · [Claude Duet](https://claude.com/resources/articles/claude-duet-waitlist-lifted) · [Meta 评测](https://research.meta.ai/blog/psival)",
+        "related": [
+          "gemini-workspace",
+          "duet"
+        ]
+      },
+      {
+        "id": "dwarf-planet",
+        "label": "科学研究",
+        "title": "一张旧照片，怎样检验 AI 的新发现？",
+        "summary": "研究者先推算天体轨道，再去没参与计算的观测记录里找它。独立证据让候选发现更可信。",
+        "detail": "12 月 9 日公布的案例中，研究者在一张旧照片的预测位置找到了同一天体。12 月 13 日 OpenAI 公布数学手稿后，独立核查也是判断证明主张的关键。\n\n[天文观测案例](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) · [数学手稿](https://github.com/openai/math/blob/main/history.md)",
+        "related": [
+          "erh"
+        ]
+      },
+      {
+        "id": "mazda",
+        "label": "现实应用",
+        "title": "车头改好了，整车阻力却更大",
+        "summary": "马自达的模拟结果提醒我们，交给 AI 的指标要和最终目标对得上。",
+        "detail": "12 月 10 日披露的联合研究中，车头局部压力损失降低了 12.8%，但整车仿真发现车尾阻力增加。局部有效的方案还要放回完整系统再测一次。\n\n[联合研究](https://openai.com/index/mazda-openai-automotive-design-astra/)"
+      }
+    ]
+  }
+]

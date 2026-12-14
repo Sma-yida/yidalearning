@@ -5,5 +5,7 @@ __pycache__/
 .env.*
 !.env.example
 /exports/
+/briefs/.pending/
+/briefs/.receipts/
 /*.lrc
 /AI 如何自我进化？*.md

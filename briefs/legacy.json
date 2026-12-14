@@ -1,0 +1,37 @@
+{
+  "events": {
+    "2026-11-30": [ "ai-rd", "openrouter-price", "unitree-teleop", "dfly2", "ssd-memory", "ming-design", "rust-migration", "private-inference", "claude-apps", "workspace-mcp" ],
+    "2026-12-01": [ "grok-build", "step-5", "anthropic-training", "qwen-live", "clipstral", "seed-audio", "ai-growth", "hunyuan-npu", "openrouter-spend", "israel-dc" ],
+    "2026-12-02": [ "ergo", "step-5", "space-dc", "cellgemma", "pq-migration", "unlimited-svg", "hy4-flash", "antigravity-quota", "tacit", "metr-time" ],
+    "2026-12-03": [ "dots", "xiaomi-arm", "gemini-live", "glm54", "subq", "deepseek-ascend", "on-prem", "pq-migration", "ai2-research", "discovery-loop" ],
+    "2026-12-04": [ "minimax-m4", "deepmind-number", "pq-migration", "medgemma-2", "test-awareness", "molmo3", "apple-watch", "cognition", "voice-arena", "paper-graph" ],
+    "2026-12-05": [ "qwen4", "minimax-m4", "claude-loss", "copilot-fusion", "pq-migration", "mistral-crash", "tsmc-arizona", "neon-api", "gates-ai", "prelude" ],
+    "2026-12-06": [ "pq-migration", "smooth-poincare", "dots-codes", "formal-papers", "antigravity-usage", "ernie-web", "qwen4", "minimax-m4", "claude-loss", "prelude" ],
+    "2026-12-07": [ "minimax-m4", "moore-gpu", "pq-migration", "perplexity-tasks", "sakana-terrain", "neurips", "xing-training", "datasette", "formal-papers", "dots-codes" ],
+    "2026-12-09": [ "nano-banana-3", "happywan", "dwarf-planet", "quickbooks", "muse-ember", "theta", "atlas-world", "pq-migration", "microsoft-ai-law", "nvidia-case" ],
+    "2026-12-10": [ "mazda", "energy", "kimi-aisi", "midjourney9", "gemini-workspace", "ideogram", "claude-explore", "familiar", "envoy", "happywan" ],
+    "2026-12-11": [ "qwen-svg", "duet", "kinome", "mai-code", "wemm", "brain-decoder", "gemini-transcribe", "olmo", "cryo-em", "ai-interviews" ],
+    "2026-12-12": [ "astra-63", "psival", "mai-code", "inkling-2", "ace-flash", "california-ai", "anthropic-training", "ling-flash", "deepseek-ipo", "cruk" ],
+    "2026-12-13": [ "erh", "astra-63", "ascend-10t", "inkling-2", "nano-banana-3", "nvidia-rent", "nasdaq-ant", "wemm", "gemini-transcribe", "psival" ],
+    "2026-12-14": [ "erh", "gemini-notebook", "robotskills", "latent-context", "deepseek-harness", "astra-63", "gcpu", "swift-qwen", "factory", "nawat" ]
+  },
+  "picks": {
+    "2026-11-30": [ 1, 2, 4 ],
+    "2026-12-01": [ 4, 3, 1 ],
+    "2026-12-02": [ 10, 4, 2 ],
+    "2026-12-03": [ 1, 7, 2 ],
+    "2026-12-04": [ 1, 5, 4 ],
+    "2026-12-05": [ 1, 2, 6 ],
+    "2026-12-06": [ 1, 2, 5 ],
+    "2026-12-07": [ 1, 6, 2 ],
+    "2026-12-09": [ 1, 3, 4 ],
+    "2026-12-10": [ 1, 2, 5 ],
+    "2026-12-11": [ 2, 3, 5 ],
+    "2026-12-12": [ 1, 2, 9 ],
+    "2026-12-13": [ 1, 3, 6 ],
+    "2026-12-14": [ 1, 3, 4 ]
+  },
+  "repeats": {
+    "2026-12-13": [ "wemm", "gemini-transcribe" ]
+  }
+}

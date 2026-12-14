@@ -17,16 +17,18 @@ pnpm dev
 
 学习区切回浏览器标签时读取最新 Markdown。「继续读」保存在这个浏览器。「完成本卡」以北京时间写入卡片的 reviewed 日期，并同步刷新项目首页索引。读文章和展开答案不会记录复习日期。
 
-## 每日 X 热点
+## AI 热点
 
-[每日 X 热点](http://127.0.0.1:4321/#feed/daily)按北京时间的期号显示聊天推送原文，默认打开最新一期，日期菜单可回看。定时任务将同一份 Markdown 从标准输入交给项目根目录的 `python3 -B scripts/website.py save-digest YYYY-MM-DD`，写入 `briefs/x/YYYY-MM-DD.md`。同一期订正会原位更新，保存时无需打开网页。运行中的本机页面会在切回或一分钟内读取更新。
+[学习首页](http://127.0.0.1:4321/#home)展示头条和短讯，点标题可看详情、原始来源和事件进展。周一至周六上午 9 点在本机生成精选，周日发布[周报和本周各期](http://127.0.0.1:4321/#feed/daily)。本机页面切回前台或一分钟内刷新。收藏保存在当前浏览器，月度回顾在本地合并个人进展。
+
+简报的格式、订正和按周发布方法见[编辑与发布约定](../briefs/README.md)。旧的日期入口和 Markdown 原文继续可读。
 
 ## 维护内容和发布
 
 - 在 cards 目录维护 Markdown。按项目约定运行 python3 scripts/refresh.py 刷新索引。
 - publication.json 中的 preview 是本机预览的样本。collections 定义专题的封面和阅读顺序，篇目之间的理由取自卡片的「接着读」。
 - 上线前，把确认公开的卡片文件名去掉 .md 后填进 released。一个专题的所有篇目都在名单内时，它才出现在公开站。
-- 在 website 目录运行 `pnpm check` 和 `pnpm build` 检查公开版本。公开构建从 `released` 生成文章与搜索索引，从 `briefs/x/` 生成各期简报。
+- 在 website 目录运行 `pnpm check` 和 `pnpm build` 检查公开版本。公开构建从 `released` 生成文章与搜索索引，从 `briefs/weeks/` 和已发布的历史 Markdown 生成简报。
 - 推送到 GitHub 的 main 后，Pages 工作流安装锁定依赖、检查类型、构建并部署。工作流将成品同步到 gh-pages 分支，再由 Pages 发布。仓库 Settings → Pages 的发布源使用 gh-pages 的根目录。构建会使用 Pages 当前配置的域名与路径。
 
 [线上学习首页](https://sma-yida.github.io/yidalearning/)沿用本机布局。公开站的复习记录、随记和订阅保存在访客自己的浏览器。本机学习区仍能将复习日期写回 Markdown。代码仓库公开，提交到仓库的文件均可被访客读取。

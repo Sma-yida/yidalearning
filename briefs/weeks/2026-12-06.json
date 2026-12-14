@@ -1,0 +1,33 @@
+[
+  {
+    "date": "2026-12-06",
+    "kind": "weekly",
+    "items": [
+      {
+        "id": "dots",
+        "label": "个人助手",
+        "title": "AI 能主动跟进，哪些决定还得你拍板？",
+        "summary": "从追踪商品降价到在手表上批准操作，AI 可以先替你查资料。涉及花钱、发信时，授权范围决定它能走多远。",
+        "detail": "12 月 2 日，OpenAI 宣布向 Plus 用户逐步开放 Dots。次日，Anthropic 介绍了在 Apple Watch 上确认助手操作的方式。一次性同意和持续授权的影响可能跨越设备。\n\n[OpenAI 产品公告](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) · [Claude 授权说明](https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch)",
+        "related": [
+          "apple-watch",
+          "qwen-live"
+        ]
+      },
+      {
+        "id": "minimax-m4",
+        "label": "国产模型",
+        "title": "算一笔 AI 完成任务的账",
+        "summary": "MiniMax M4 开放后，独立评测给出了单题成本。比较同一任务的总支出，才能看出便宜的单价是否真省钱。",
+        "detail": "12 月 5 日，Artificial Analysis 记录的 M4 评测任务平均成本为 1.74 美元。这是该题集和推理设置下的平均值，换到自己的业务还要计算重试。\n\n[团队技术报告](https://github.com/MiniMax-AI/MiniMax-M4) · [独立评测](https://artificialanalysis.ai/models/minimax-m4)"
+      },
+      {
+        "id": "mistral-crash",
+        "label": "研究精选",
+        "title": "汽车设计多了一道快速初筛",
+        "summary": "Mistral 用已有仿真训练模型预测碰撞形变，工程师有望先筛掉一批方案，再做昂贵的验证。",
+        "detail": "12 月 3 日公布的 Crashtral 预览版基于八款车的仿真数据。拿未见过的车型与实测结果比较，才能判断它在新设计中能承担多少工作。\n\n[团队技术报告](https://mistral.ai/news/mistral-crash-dynamics/)"
+      }
+    ]
+  }
+]

@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 from zoneinfo import ZoneInfo
 
+from briefs import archive
 from refresh import CARD_HEADER, ROOT, Card, parse_card, read_card, render_readme
 
 
@@ -316,7 +317,12 @@ class SiteHandler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.FORBIDDEN)
             return
         route = urlsplit(self.path).path
-        if route == "/api/x-digests":
+        if route == "/api/briefs":
+            try:
+                self.json(HTTPStatus.OK, archive(local=True))
+            except (ValueError, OSError):
+                self.json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "暂时无法读取简报"})
+        elif route == "/api/x-digests":
             try:
                 day = parse_qs(urlsplit(self.path).query).get("date", [None])[0]
                 self.json(HTTPStatus.OK, digest_edition(day))

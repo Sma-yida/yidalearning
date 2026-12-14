@@ -92,7 +92,7 @@ export default function Desk({ catalog, initialView = 'home' }: { catalog: DeskC
   }, [hash, article, label, view]); // Typing in an editor must not steal focus.
   let content;
   if (view === 'models') content = <Suspense fallback={<p className="page">正在展开模型图鉴…</p>}><ModelAtlas /></Suspense>;
-  else if (view === 'feed' && path[1] === 'daily') content = <Suspense fallback={<p className="page">正在读取简报…</p>}><DailyDigest key={path[2] || 'latest'} date={path[2]} /></Suspense>;
+  else if (view === 'feed' && path[1] === 'daily') content = <Suspense fallback={<p className="page">正在读取简报…</p>}><DailyDigest key={hash} route={path.slice(2)} /></Suspense>;
   else if (view === 'feed' && (!path[1] || path[1] === 'add')) content = <SiteSubscriptions sites={state.sites} adding={path[1] === 'add'} />;
   else if (view === 'feed') content = <Subscriptions state={state} path={path} />;
   else if (view === 'library') content = <LibraryPage state={state} articles={catalog.articles} />;

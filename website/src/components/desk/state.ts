@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import type { Bookmarks } from '../../lib/briefs';
 
 export type Progress = { section: string; at: number; finished: boolean };
 export type Clip = { id: string; article: string; section: string; quote: string; thought: string; at: number };
@@ -10,12 +11,13 @@ const initialSites: SiteLink[] = [
   { title: 'QMReader · 乔木阅读器', url: 'https://rss.qiaomu.ai/' },
 ];
 export type DeskState = {
+  savedStories: Bookmarks;
   progress: Record<string, Progress>; clips: Clip[]; drafts: Record<string, Note>; notes: Record<string, Note>;
   subscribed: boolean; feedArticle: string; sites: SiteLink[];
 };
 
 const key = 'yida-notes.learning-desk.demo.v1';
-const empty: DeskState = { progress: {}, clips: [], drafts: {}, notes: {}, subscribed: true, feedArticle: 'rss', sites: initialSites };
+const empty: DeskState = { savedStories: {}, progress: {}, clips: [], drafts: {}, notes: {}, subscribed: true, feedArticle: 'rss', sites: initialSites };
 let snapshot = empty;
 let previous: string | null = null;
 let memoryOnly = false;
