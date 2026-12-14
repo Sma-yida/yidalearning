@@ -50,9 +50,27 @@ def edit_drafts():
         yield
 
 
+def require_text(record: dict, field: str) -> str:
+    value = record.get(field)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{record.get('id', '简报')} 缺少 {field}")
+    return value
+
+
+def validate_review(review: dict) -> None:
+    if not isinstance(review, dict) or set(review) != {"title", "overview", "outlook"}:
+        raise ValueError("回顾需要 title、overview 和 outlook")
+    require_text(review, "title")
+    require_text(review, "outlook")
+    paragraphs = re.split(r"\n\s*\n", require_text(review, "overview").strip())
+    if len(paragraphs) < 2:
+        raise ValueError("回顾请分段写清事件之间的联系和判断的变化")
+
+
 def validate(issue: dict) -> None:
-    if not isinstance(issue, dict) or set(issue) != {"date", "kind", "items"}:
-        raise ValueError("每期只含 date、kind 和 items")
+    required = {"date", "kind", "items"}
+    if not isinstance(issue, dict) or not required <= set(issue) <= required | {"review", "month"}:
+        raise ValueError("请核对 date、kind、items 和回顾字段")
     day = parse_day(issue["date"])
     kind = issue["kind"]
     if not isinstance(kind, str) or kind not in KINDS:
@@ -62,22 +80,35 @@ def validate(issue: dict) -> None:
             raise ValueError("月度精选使用该月最后一天的日期")
     elif (kind == "weekly") != (day.weekday() == 6):
         raise ValueError("周日只生成周报，周一至周六生成日报或概念")
+    if kind in ("weekly", "monthly") or "review" in issue:
+        validate_review(issue.get("review"))
+    if kind == "weekly" or "month" in issue:
+        validate_review(issue.get("month"))
     items = issue["items"]
     if not isinstance(items, list) or not items or (kind == "concept" and len(items) != 1):
         raise ValueError("简报必须有内容，概念日只讲一项")
     seen = set()
     for item in items:
-        if not isinstance(item, dict) or set(item) - {"id", "title", "summary", "detail", "label", "related"}:
+        if not isinstance(item, dict) or set(item) - {
+            "id", "title", "summary", "detail", "judgment", "watch", "sources", "related"
+        }:
             raise ValueError("简报条目字段不正确")
         key = item.get("id")
         if not isinstance(key, str) or not SLUG.fullmatch(key) or key in seen:
             raise ValueError(f"事件 ID 缺失、重复或不符合英文短横线格式：{key}")
         seen.add(key)
-        for field in ("title", "summary", "detail"):
-            if not isinstance(item.get(field), str) or not item[field].strip():
-                raise ValueError(f"{key} 缺少 {field}")
-        if not isinstance(item.get("label", ""), str) or not SOURCE.search(item["detail"]):
-            raise ValueError(f"{key} 请检查标签并附上可核对的 Markdown 来源链接")
+        for field in ("title", "summary", "detail", "judgment", "watch"):
+            require_text(item, field)
+        if kind != "concept" and len(re.findall(r"^## \S", item["detail"], re.M)) < 2:
+            raise ValueError(f"{key} 请分节写出背景、原始材料和实质影响")
+        sources = item.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError(f"{key} 需要原始来源")
+        for source in sources:
+            if (not isinstance(source, dict) or set(source) != {"name", "url"}
+                    or not re.fullmatch(r"https?://[^\s/]+(?:/\S*)?", require_text(source, "url"))):
+                raise ValueError(f"{key} 来源需含 name 和有效网址 url")
+            require_text(source, "name")
         related = item.get("related", [])
         if not isinstance(related, list) or any(not isinstance(k, str) or not SLUG.fullmatch(k) for k in related):
             raise ValueError(f"{key} 的 related 需要事件 ID 数组")
@@ -104,12 +135,17 @@ def legacy_issue(path: Path, guide: dict) -> dict:
         summary = SOURCE.sub("", detail).replace("**", "").strip(" \n·")
         item = {"id": key, "title": headline, "detail": detail.strip(),
                 "summary": re.split(r"(?<=[。！？])", summary)[0]}
+        item.update(guide.get("edits", {}).get(day, {}).get(key, {}))
         if title.startswith("持续关注｜") or key in guide.get("repeats", {}).get(day, []):
             item["repeat"] = True
         if index + 1 in picks:
             item["pick"] = picks.index(index + 1) + 1
         items.append(item)
-    return {"kind": "daily", "date": day, "items": items, "legacy": True}
+    issue = {"kind": "daily", "date": day, "items": items, "legacy": True}
+    if day in guide.get("months", {}):
+        issue["month"] = guide["months"][day]
+        validate_review(issue["month"])
+    return issue
 
 
 def week_dates(sunday: date) -> list[str]:
@@ -160,11 +196,14 @@ def archive(local: bool) -> list[dict]:
         parse_day(path.stem)
         legacy = legacy_issue(path, guide)
         key = (path.stem, "daily")
-        # A curated replacement still leaves the original issue and all its stories accessible.
+        # Preserve the editorial version and keep any older links working in the archive.
         if key in editions:
             selected = editions[key]["items"]
             ids = {item["id"] for item in selected}
             extras = [item for item in legacy["items"] if item["id"] not in ids]
+            if not extras:
+                continue
+            legacy.update(editions[key])
             for item in extras:
                 item.pop("pick", None)
             legacy["items"] = [dict(item, pick=i+1) for i, item in enumerate(selected)] + extras
@@ -185,10 +224,9 @@ def prepare(sunday: date) -> None:
     file = WEEKS / f"{sunday}.json"
     write_json(file, bundle)
     print(file.relative_to(ROOT.parent))
-    for day in days:
-        old = LEGACY / f"{day}.md"
-        if old.is_file():
-            print(old.relative_to(ROOT.parent))
+    for issue in archive(False):
+        if issue.get("legacy") and issue["date"] in days:
+            print((LEGACY / (issue["date"] + ".md")).relative_to(ROOT.parent))
 
 
 def finish(sunday: date, live: list[dict]) -> None:

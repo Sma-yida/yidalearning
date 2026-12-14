@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { buildIndex, channel, editionDate, featured, headings, storyLink, issueLink, updates,
-  type Edition, type Entry, type Events } from '../../lib/briefs';
+  type Edition, type Entry, type Events, type Review } from '../../lib/briefs';
 import { sitePath } from '../../lib/site-path';
 import { changeDesk, useDeskState } from './state';
 
@@ -50,7 +50,8 @@ export function useBriefs() {
   const notice = error
     ? <p className="brief-notice" role="alert">简报暂时无法更新。 <button onClick={() => setRetry(retry + 1)}>重试</button></p>
     : !issues ? <p className="brief-notice" role="status">正在读取 AI 热点…</p> : null;
-  return { issues, events, latest, notice };
+  const week = issues?.find(i => i.kind === 'weekly');
+  return { issues, events, latest, week, notice };
 }
 
 export function StarButton({ entry }: { entry: Entry }) {
@@ -71,12 +72,15 @@ export function StarButton({ entry }: { entry: Entry }) {
   </button>;
 }
 
-export function BriefNav({ events, active }: { events: Events; active?: string }) {
+export function BriefNav({ events, active, week }: { events: Events; active?: string; week?: Edition }) {
   const saved = useDeskState().savedStories;
   const count = Object.entries(saved).filter(([id, mark]) =>
     updates(events.get(id) ?? []).some(entry => entry.issue.date > mark.seen)).length;
   return <nav className="brief-nav" aria-label="AI 热点导航">
-    {active && <a href={channel} aria-current={active === 'latest' ? 'page' : undefined}>最新</a>}
+    {active && (!week || local) && <a href={channel} aria-current={active === 'latest' ? 'page' : undefined}>最新</a>}
+    {week && <a href={issueLink(week)} aria-current={active === 'weekly' ? 'page' : undefined}>
+      {local ? '一周观察' : '周报与各期'}
+    </a>}
     <a href={channel + '/saved'} aria-current={active === 'saved' ? 'page' : undefined}>我的收藏
       {count > 0 && <span className="brief-unread"> · {count} 条新进展</span>}</a>
     <a href={channel + '/month'} aria-current={active === 'month' ? 'page' : undefined}>月度回顾</a>
@@ -84,39 +88,56 @@ export function BriefNav({ events, active }: { events: Events; active?: string }
   </nav>;
 }
 
-export function StoryRow({ entry, lead = false, meta }: {entry: Entry; lead?: boolean; meta?: string}) {
+export function StoryRow({ entry, lead = false, meta, compact }: {entry: Entry; lead?: boolean; meta?: string; compact?: boolean}) {
   const { story } = entry;
   return <article className={'brief-row' + (lead ? ' brief-lead' : '')}>
     <div className="brief-text">
       {meta && <small>{meta}</small>}
       <h3><a href={storyLink(entry)}>{story.title}</a></h3>
-      {story.summary && <p>{story.summary}</p>}
+      {!compact && story.summary && <p>{story.summary}</p>}
     </div>
     <StarButton entry={entry} />
   </article>;
 }
 
+export function ReviewText({ review, compact = false }: { review: Review; compact?: boolean }) {
+  const [first, ...rest] = review.overview.trim().split(/\n\s*\n/);
+  const body = <>
+    {rest.map((part, i) => <p key={i}>{part}</p>)}
+    <p className="brief-outlook"><b>我的预测</b>{review.outlook}</p>
+  </>;
+  return <section className="brief-review">
+    <h2>{review.title}</h2>
+    <p>{first}</p>
+    {compact ? <details>
+      <summary><span>展开本周分析与预测</span><span>收起周报</span></summary>
+      {body}
+    </details> : body}
+  </section>;
+}
+
 export default function BriefPanel() {
-  const { latest, events, notice } = useBriefs();
+  const { latest, events, notice, week } = useBriefs();
   const stories = latest ? featured(latest) : [];
   if (!latest || !stories.length) return notice;
-  const [lead, ...others] = stories;
+  const review = latest.kind === 'weekly' ? latest.review : undefined;
+  const side = stories.slice(review ? 0 : 1, review ? 3 : 4);
+  const rest = stories.slice(review ? 3 : 4);
   const title = headings[latest.kind];
   return <section className="brief-panel" aria-label={title}>
     {notice}
     <div className="brief-bar">
-      <h2><a href={issueLink(latest)}>{title}</a><time dateTime={latest.date}>{editionDate(latest)}</time></h2>
-      <BriefNav events={events} />
+      <h2>{title}<time dateTime={latest.date}>{editionDate(latest)} · {stories.length} 条</time></h2>
+      <BriefNav events={events} week={week} />
     </div>
-    <div className={'brief-hero' + (others.length ? '' : ' brief-single')}>
-      <StoryRow entry={lead} lead meta={lead.story.label} />
-      {others.length > 0 && <div className="brief-support">
-        {others.slice(0, 2).map(entry => <StoryRow key={entry.story.id} entry={entry} meta={entry.story.label} />)}
+    <div className={'brief-hero' + (side.length ? '' : ' brief-single')}>
+      {review ? <ReviewText key={latest.date} review={review} compact /> : <StoryRow entry={stories[0]} lead />}
+      {side.length > 0 && <div className="brief-support">
+        {side.map(entry => <StoryRow key={entry.story.id} entry={entry} />)}
       </div>}
     </div>
-    <a className="brief-all" href={issueLink(latest)}>
-      {latest.kind === 'weekly' ? '读周报和本周各期' : latest.kind === 'concept' ? '读完这个概念' : '查看本期精选'}
-      {stories.length > 3 && ' · 共 ' + stories.length + ' 条'}<ArrowRight size={14} />
-    </a>
+    {rest.length > 0 && <div className="brief-headlines">
+      {rest.map(entry => <StoryRow key={entry.story.id} entry={entry} compact />)}
+    </div>}
   </section>;
 }

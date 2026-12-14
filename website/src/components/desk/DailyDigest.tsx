@@ -3,45 +3,21 @@ import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { channel, editionDate, favoriteUpdates, featured, headings, isDay, issueLink,
   latestStories, monday, monthlyPicks, shortDay, storyLink, updates,
   type Edition, type Entry, type Events } from '../../lib/briefs';
-import { sitePath } from '../../lib/site-path';
 import Markdown from '../Markdown';
 import { changeDesk, useDeskState } from './state';
-import { BriefNav, StarButton, StoryRow, useBriefs } from './BriefPanel';
-
-function Original({ day }: { day: string }) {
-  const [text, setText] = useState('');
-  const [error, setError] = useState(false);
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    const path = import.meta.env.PUBLIC_LOCAL_DESK
-      ? '/api/x-digests?date=' + day : sitePath('/data/digests/' + day + '.json');
-    setError(false);
-    fetch(path, { signal: controller.signal, cache: 'no-cache' })
-      .then(response => {
-        if (!response.ok) throw Error();
-        return response.json();
-      })
-      .then(data => setText(data.issue.markdown))
-      .catch(() => { if (!controller.signal.aborted) setError(true); });
-    return () => controller.abort();
-  }, [day, attempt]);
-  if (error) return <p role="alert">原文暂时无法读取。<button onClick={() => retry(attempt + 1)}>重试</button></p>;
-  return text ? <Markdown className="digest-prose" text={text} /> : <p role="status">正在读取原文…</p>;
-}
+import { BriefNav, ReviewText, StarButton, StoryRow, useBriefs } from './BriefPanel';
 
 function Editions({ issues }: { issues: Edition[] }) {
   return <div className="brief-editions">
     {issues.map(issue => <a key={issueLink(issue)} href={issueLink(issue)}>
       <time dateTime={issue.date}>{shortDay(issue.date)}</time>
-      <span>{issue.kind === 'weekly' ? '周报 · ' : ''}{featured(issue)[0]?.story.title || '简报原文'}</span>
+      <span>{issue.kind === 'weekly' ? '周报 · ' : ''}{issue.review?.title ?? featured(issue)[0]?.story.title}</span>
       <ChevronRight size={14} />
     </a>)}
   </div>;
 }
 
 function IssueView({ issue, issues }: { issue: Edition; issues: Edition[] }) {
-  const [original, setOriginal] = useState(false);
   const items = featured(issue);
   const weekly = issue.kind === 'weekly';
   const days = weekly ? issues.filter(i => isDay(i) && i.date >= monday(issue.date) && i.date < issue.date) : [];
@@ -54,15 +30,13 @@ function IssueView({ issue, issues }: { issue: Edition; issues: Edition[] }) {
       </select>
     </div>
     {weekly && <p className="brief-caption">{editionDate(issue)}</p>}
-    {items.map((entry, index) => <StoryRow entry={entry} key={entry.story.id} lead={index === 0} meta={entry.story.label} />)}
+    {issue.review && <ReviewText review={issue.review} />}
+    {weekly && <h2 className="brief-subtitle">本周事件详读</h2>}
+    {items.map((entry, index) => <StoryRow entry={entry} key={entry.story.id} lead={!weekly && index === 0} />)}
     {weekly && days.length > 0 && <details className="brief-fold">
       <summary>本周各期 · {days.length}</summary>
       <Editions issues={days} />
     </details>}
-    {issue.legacy && (items.length ? <details className="brief-fold" onToggle={e => setOriginal(e.currentTarget.open)}>
-      <summary>查看当期完整原文</summary>
-      {original && <Original day={issue.date} />}
-    </details> : <Original day={issue.date} />)}
   </>;
 }
 
@@ -77,18 +51,30 @@ function StoryView({ entry, events }: { entry: Entry; events: Events }) {
   }, [story.id, issue.date, mark]);
   const history = (events.get(story.id) ?? []).filter(item =>
     item.story !== story && (!item.story.repeat || item.issue.date === mark?.date));
-  const related = (story.related ?? []).flatMap(id =>
-    (events.get(id) ?? []).filter(item => item.issue.date <= issue.date && isDay(item.issue)).slice(0, 1));
+  const related = (story.related ?? []).flatMap(id => {
+    const entries = (events.get(id) ?? []).filter(item => item.issue.date <= issue.date);
+    const best = entries.find(item => item.story.judgment) ?? entries[0];
+    return best ? [best] : [];
+  });
   return <article className="brief-story">
     <a className="brief-issue-link" href={issueLink(issue)}>{headings[issue.kind]} · {issue.date}</a>
     <div className="brief-select-row"><h1>{story.title}</h1><StarButton entry={entry} /></div>
-    {story.label && <small>{story.label}</small>}
     {story.summary && !story.detail.startsWith(story.summary) && <p className="brief-intro">{story.summary}</p>}
     <Markdown text={story.detail} className="digest-prose" />
-    {history.length > 0 && <section><h2>这件事的进展</h2>
+    {story.judgment && <section className="brief-verdict">
+      <h2>我的判断</h2>
+      <p>{story.judgment}</p>
+      {story.watch && <p><b>接着看</b>{story.watch}</p>}
+    </section>}
+    {story.sources && <footer className="brief-sources" aria-label="原始资料">
+      {story.sources.map(({ name, url }) =>
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
+    </footer>}
+    {history.length > 0 && <section><h2>这件事的来龙去脉</h2>
       {history.map(item => <a className="brief-history" href={storyLink(item)} key={storyLink(item)}>
-        <span>{item.issue.date} · {item.issue.kind === mark?.kind && mark.date === item.issue.date ? '收藏原文' : headings[item.issue.kind]}</span>
+        <span>{item.issue.date} · {item.issue.kind === mark?.kind && mark.date === item.issue.date ? '收藏时的报道' : headings[item.issue.kind]}</span>
         <strong>{item.story.title}</strong>
+        <p>{item.story.summary}</p>
       </a>)}
     </section>}
     {related.length > 0 && <section><h2>相关报道</h2>
@@ -112,7 +98,7 @@ function Favorites({ events }: { events: Events }) {
     {!rows.length && <p className="brief-notice">点亮新闻旁的星标，在这里跟进后续。<a href={channel}>去看精选 →</a></p>}
     {rows.map(({ latest, original, unread }) => <div className="brief-saved" key={latest.story.id}>
       <StoryRow entry={latest} meta={(unread ? '有进展 · ' : '') + latest.issue.date} />
-      {original && latest !== original && <a href={storyLink(original)}>回看 {original.issue.date} 收藏的原文 →</a>}
+      {original && latest !== original && <a href={storyLink(original)}>回看 {original.issue.date} 收藏的报道 →</a>}
     </div>)}
   </>;
 }
@@ -129,20 +115,28 @@ function MonthView({ issues, events, month, view }: { issues: Edition[]; events:
   const [limit, setLimit] = useState(8);
   const dates = issues.filter(i => i.date.startsWith(month));
   const archive = view === 'archive';
-  const final = dates.some(i => i.kind === 'monthly');
+  const final = dates.find(i => i.kind === 'monthly');
+  const asOf = final ?? dates.find(i => i.month);
+  const review = final?.review ?? asOf?.month;
   const items = archive ? latestStories(events, month) : monthlyPicks(issues, month);
-  const included = new Set(items.map(item => item.story.id));
-  const followups = favoriteUpdates(saved, events, month).filter(item => !included.has(item.story.id));
+  const followups = favoriteUpdates(saved, events, month).map(latest =>
+    final ? items.find(item => item.story.id === latest.story.id) ?? latest : latest);
+  const tracked = new Set(followups.map(entry => entry.story.id));
+  const picks = archive ? items : items.filter(entry => !tracked.has(entry.story.id));
   const editions = dates.filter(i => i.kind !== 'monthly');
   return <>
     <div className="brief-select-row">
       <h1>{archive ? '往期热点' : '月度回顾'}</h1><MonthPicker issues={issues} month={month} view={view} />
     </div>
-    {archive && <details className="brief-fold"><summary>按日期找原文 · {editions.length} 期</summary>
+    {archive && <details className="brief-fold"><summary>按日期回看 · {editions.length} 期</summary>
       <Editions issues={editions} /></details>}
-    <h2 className="brief-subtitle">{archive ? '按事件回看' : final ? '这个月，哪些事值得记住？' : '本月精选速览'}</h2>
-    {items.slice(0, archive ? limit : items.length).map(entry => <StoryRow entry={entry} key={entry.story.id}
-      meta={archive ? entry.issue.date + (updates(events.get(entry.story.id) ?? []).length > 1 ? ' · 有历史进展' : '') : entry.story.label} />)}
+    {!archive && review && asOf && <>
+      <p className="brief-caption">{final ? '全月回顾' : '截至 ' + shortDay(asOf.date)}</p>
+      <ReviewText review={review} />
+    </>}
+    {picks.length > 0 && <h2 className="brief-subtitle">{archive ? '按事件回看' : '本月值得记住的事'}</h2>}
+    {picks.slice(0, archive ? limit : picks.length).map(entry => <StoryRow entry={entry} key={entry.story.id}
+      meta={archive ? entry.issue.date + (updates(events.get(entry.story.id) ?? []).length > 1 ? ' · 有历史进展' : '') : undefined} />)}
     {archive && items.length > limit &&
       <button className="brief-all" onClick={() => setLimit(limit + 8)}>再看 {Math.min(8, items.length - limit)} 件旧闻</button>}
     {!archive && followups.length > 0 && <>
@@ -154,9 +148,9 @@ function MonthView({ issues, events, month, view }: { issues: Edition[]; events:
 }
 
 export default function DailyDigest({ route }: { route: string[] }) {
-  const { latest, issues, events, notice } = useBriefs();
+  const { latest, issues, events, notice, week } = useBriefs();
   const [view, key, day, kind] = route;
-  const active = ['saved', 'archive', 'month'].includes(view) ? view : 'latest';
+  const active = !view ? 'latest' : view;
   function content() {
     if (!issues) return null;
     if (!latest) return <p>第一期简报同步后会出现在这里。</p>;
@@ -164,7 +158,7 @@ export default function DailyDigest({ route }: { route: string[] }) {
     if (view === 'month' || view === 'archive') {
       const month = key ?? latest.date.slice(0, 7);
       if (issues.some(i => i.date.startsWith(month) && month.length === 7))
-        return <MonthView issues={issues} events={events} month={month} view={view} />;
+        return <MonthView key={month + view} issues={issues} events={events} month={month} view={view} />;
     } else if (view === 'story') {
       const entry = events.get(key)?.find(item => item.issue.date === day && item.issue.kind === kind);
       if (entry) return <StoryView entry={entry} events={events} />;
@@ -178,7 +172,7 @@ export default function DailyDigest({ route }: { route: string[] }) {
   return <div className="page daily-page">
     <div className="brief-bar">
       <a className="back-text" href="#home"><ArrowLeft size={15} /> 学习首页</a>
-      <BriefNav events={events} active={active} />
+      <BriefNav events={events} week={week} active={active} />
     </div>
     {notice}{content()}
   </div>;

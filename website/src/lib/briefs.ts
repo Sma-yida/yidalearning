@@ -3,16 +3,21 @@ export type Story = {
   title: string;
   summary: string;
   detail: string;
-  label?: string;
+  judgment?: string;
+  watch?: string;
+  sources?: { name: string; url: string }[];
   related?: string[];
   pick?: number;
   repeat?: boolean;
 };
+export type Review = { title: string; overview: string; outlook: string };
 export type Edition = {
   date: string;
   kind: 'daily' | 'concept' | 'weekly' | 'monthly';
   items: Story[];
   legacy?: boolean;
+  review?: Review;
+  month?: Review;
 };
 export type Entry = { issue: Edition; story: Story };
 export type SavedStory = { date: string; kind: Edition['kind']; seen: string };
@@ -87,10 +92,10 @@ export function monthlyPicks(issues: Edition[], month: string) {
   const current = issues.filter(issue => issue.date.startsWith(month));
   const summary = current.find(issue => issue.kind === 'monthly');
   if (summary) return featured(summary);
-  // Before the monthly edition is written, preview the week's leads and recent headlines.
-  const weekly = current.filter(issue => issue.kind === 'weekly');
-  const days = current.filter(isDay);
-  const leads = [...weekly, ...days].flatMap(issue => featured(issue).slice(0, 1));
+  // Include recent reporting first, then the themes selected in weekly reviews.
+  const lastSunday = current.find(i => i.kind === 'weekly')?.date ?? '';
+  const leads = current.flatMap(issue => issue.kind === 'weekly'
+    ? featured(issue) : issue.date > lastSunday ? featured(issue).slice(0, 1) : []);
   return leads.filter((entry, i) => leads.findIndex(other => other.story.id === entry.story.id) === i).slice(0, 5);
 }
 
